@@ -1,0 +1,27 @@
+# Core
+numpy
+pandas
+tqdm
+pyyaml
+openpyxl
+
+# Text processing
+nltk
+python-Levenshtein
+
+# Metrics
+rouge==1.0.1
+bert-score
+
+# Embeddings (Summary-Summary & SIDE)
+sentence-transformers
+
+# Deep learning backends
+torch
+tensorflow
+tensorflow-hub
+
+# call api model
+openai
+yq
+

@@ -1,0 +1,31 @@
+
+root: "path/to/root_dir"
+
+# ============================
+#  openrouter api-key 
+# ============================
+api_key : "your_openrouter_api_key"
+
+# ============================
+# Dataset Paths
+# ============================
+RTLLM_original: "${root}/data/RTLLM/original"
+RTLLM_golden: "${root}/data/RTLLM/golden"
+RTLLM_generation: "${root}/data/RTLLM/generation"
+
+VerilogEval_original: "${root}/data/VerilogEval/original"
+VerilogEval_golden: "${root}/data/VerilogEval/golden"
+VerilogEval_generation: "${root}/data/VerilogEval/generation"
+
+# ============================
+# Script Paths
+# ============================
+metrics_script: "${root}/src/allMetrics.py"
+prep_rtllm_script: "${root}/src/prepData_r.py"
+prep_verilogeval_script: "${root}/src/prepData_v.py"
+
+# ============================
+# Output Paths
+# ============================
+score_dir: "${root}/outputs/Score"
+summary_path: "${root}/outputs/Summary_Metrics.xlsx"
