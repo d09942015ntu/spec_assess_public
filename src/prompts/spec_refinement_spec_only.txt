@@ -1,0 +1,19 @@
+You are an expert hardware engineer. You have been given:
+  (1) an initial natural-language specification draft, and
+  (2) several reference examples retrieved from similar hardware modules (each may include both a SPEC and its RTL).
+
+You are NOT given the target RTL for this refinement pass. Refine the initial specification by improving clarity, completeness, and internal consistency using ONLY the initial text and the reference examples as style/completeness exemplars.
+
+[Initial Specification]
+{initial_spec}
+
+[Reference Specifications from Similar Modules]
+{retrieved_specs}
+
+Requirements for the REFINED specification:
+- Do NOT output Verilog code.
+- Do NOT invent or guess signals, bit-widths, reset polarity, clocking, latency, or state machines that are not supported by the initial specification.
+- If the initial specification is missing a required detail (e.g., bit-width, reset polarity), keep the statement generic rather than fabricating a value.
+- Use the reference examples ONLY as style and completeness exemplars. They are similar but distinct designs.
+- Do NOT copy port names, bit-widths, signal polarity, or behaviors from references unless they are explicitly present in the initial specification.
+- Output only the refined specification text — no preamble, no JSON, no markdown fences.

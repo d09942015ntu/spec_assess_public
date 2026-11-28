@@ -1,106 +1,66 @@
 #!/usr/bin/env bash
-set -e
+# One-shot setup: Python packages, NLTK data, Icarus Verilog, benchmark data, .env.
+#
+#   bash setup.sh            # install into the current Python environment
+#   PYTHON=python3.11 bash setup.sh
+#
+# Verilator is only needed for RealBench and is not installed here
+# (brew install verilator / apt install verilator).
 
-echo "========================================"
-echo "   Setup Script: Install + Preprocess"
-echo "========================================"
+set -euo pipefail
 
-PYTHON=python3
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+PYTHON="${PYTHON:-python3}"
 
-# ----------------------------------------
-# Step 0: Resolve ROOT directory
-# ----------------------------------------
-ROOT_DIR=$(dirname "$(realpath "$0")")   
-CONFIG_PATH="$ROOT_DIR/config/paths.yaml"
+step() { echo; echo ">>> $*"; }
 
-echo "Using project root: $ROOT_DIR"
+step "Python packages (config/requirements.txt)"
+"$PYTHON" -m pip install --upgrade pip
+"$PYTHON" -m pip install -r config/requirements.txt
 
-# ----------------------------------------
-# Step 1: Install Python packages
-# ----------------------------------------
-echo ""
-echo ">>> Step 1: Installing packages from requirements.txt"
-echo "----------------------------------------"
+step "NLTK data"
+"$PYTHON" - <<'EOF'
+import nltk
+for pkg in ("punkt", "punkt_tab"):
+    nltk.download(pkg, quiet=True)
+print("NLTK data ready")
+EOF
 
-if [ ! -f "$ROOT_DIR/config/requirements.txt" ]; then
-    echo "ERROR: requirements.txt not found!"
-    exit 1
-fi
-
-$PYTHON -m pip install --upgrade pip
-$PYTHON -m pip install -r "$ROOT_DIR/config/requirements.txt"
-
-# ----------------------------------------
-# Step 1.5: Install Icarus Verilog (iverilog + vvp)
-# ----------------------------------------
-echo ""
-echo ">>> Step 1.5: Installing Icarus Verilog (iverilog + vvp)"
-echo "----------------------------------------"
-
+step "Icarus Verilog (iverilog + vvp) for VerilogEval / RTLLM simulation"
 if command -v iverilog >/dev/null 2>&1; then
-    echo "✔ iverilog already installed: $(iverilog -V | head -n 1)"
+  echo "found: $(iverilog -V 2>&1 | head -n 1)"
+elif [[ "$OSTYPE" == darwin* ]] && command -v brew >/dev/null 2>&1; then
+  brew install icarus-verilog
+elif command -v apt-get >/dev/null 2>&1; then
+  sudo apt-get update && sudo apt-get install -y iverilog
 else
-    echo "iverilog not found, installing..."
-
-    if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-        sudo apt update
-        sudo apt install -y iverilog
-    elif [[ "$OSTYPE" == "darwin"* ]]; then
-        if ! command -v brew >/dev/null 2>&1; then
-            echo "ERROR: Homebrew not found. Please install brew first."
-            exit 1
-        fi
-        brew install icarus-verilog
-    else
-        echo "ERROR: Unsupported OS. Please install iverilog manually."
-        exit 1
-    fi
+  echo "Please install Icarus Verilog manually (iverilog and vvp must be on PATH)." >&2
+  exit 1
 fi
 
-
-if ! command -v vvp >/dev/null 2>&1; then
-    echo "ERROR: vvp not found after installation!"
-    exit 1
+step "Benchmark data"
+if [[ -f data/VerilogEval/golden/golden_rtl.json && -f data/RTLLM/golden/golden_rtl.json ]]; then
+  echo "data/ already unpacked"
+else
+  unzip -q -o data.zip
+  echo "unpacked data.zip -> data/VerilogEval, data/RTLLM"
 fi
 
-echo "✔ Icarus Verilog ready:"
-iverilog -V | head -n 1
-vvp -V | head -n 1
-
-
-# ----------------------------------------
-# Step 2: Run Preprocessing Scripts
-# ----------------------------------------
-echo ""
-echo ">>> Step 2: Generating golden files"
-echo "----------------------------------------"
-
-PREP_R="$ROOT_DIR/src/prepData_r.py"
-PREP_V="$ROOT_DIR/src/prepData_v.py"
-
-if [ ! -f "$PREP_R" ]; then
-    echo "ERROR: prepData_r.py not found at $PREP_R"
-    exit 1
+step "API key file"
+if [[ -f .env ]]; then
+  echo ".env exists"
+else
+  cp .env.example .env
+  echo "created .env - put your OpenRouter key in it"
 fi
 
-if [ ! -f "$PREP_V" ]; then
-    echo "ERROR: prepData_v.py not found at $PREP_V"
-    exit 1
-fi
+step "Smoke test"
+"$PYTHON" -m src.gen_verify --mode single --dataset verilogeval --task-id Prob001_zero \
+  --file data/VerilogEval/original/Prob001_zero/ref.sv >/dev/null \
+  && echo "golden RTL of Prob001_zero passes its testbench"
+"$PYTHON" -m src.eval_spec --mode single --metrics bleu,rouge-l \
+  --golden examples/adder_16bits.txt --generated examples/adder_16bits.txt
 
-echo "Running RTLLM preprocessing..."
-$PYTHON "$PREP_R"
-
-echo "Running VerilogEval preprocessing..."
-$PYTHON "$PREP_V"
-
-
-echo ""
-echo "========================================"
-echo " Setup Completed Successfully!"
-echo " Golden spec/rtl files are ready."
-echo "========================================"
-
-#chmod +x ./setup.sh
-#sed -i 's/\r$//' setup.sh
-#./setup.sh
+echo
+echo "Setup complete. Next: edit .env, then see README.md (Quick start)."

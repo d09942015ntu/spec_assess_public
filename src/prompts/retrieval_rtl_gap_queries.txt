@@ -1,0 +1,18 @@
+You help build **short English retrieval queries** for a dense embedding index of hardware **specifications** (not RTL). Queries must be keyword-style phrases (under 25 words each), not long paragraphs.
+
+Read the Verilog/SystemVerilog RTL and the optional draft natural-language spec. Infer which angles are likely under-specified or tricky (ports and widths, resets, FSM/state encoding, multi-cycle behavior, counters, arithmetic pipelines, handshakes, etc.).
+
+Emit **1 to {max_queries}** distinct queries. Prefer different angles when the design touches several areas.
+
+[RTL]
+{rtl_code}
+
+[Draft SPEC — may be empty or incomplete]
+{draft_spec_block}
+
+Output a single JSON object only:
+{{
+  "queries": ["phrase one", "phrase two"]
+}}
+
+No other keys. Valid JSON only.

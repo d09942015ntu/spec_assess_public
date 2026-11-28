@@ -1,0 +1,9 @@
+Write a Verilog module named `adder_4bit`. This module should implement a combinational circuit that adds two 4-bit unsigned numbers. The module should adhere to the following interface:
+
+module adder_4bit(
+  input [3:0] A,
+  input [3:0] B,
+  output [3:0] sum
+);
+
+The `sum` output should be the result of adding inputs `A` and `B`.

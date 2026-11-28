@@ -1,0 +1,23 @@
+Design a synchronous Verilog module named `UART_Rx` that implements a UART receiver following the standard 8N1 protocol (1 start bit low, 8 data bits LSB first, 1 stop bit high).
+
+The module should have the following interface:
+*   `input Reset`: Synchronous reset.
+*   `input Clk`: Clock signal.
+*   `output reg [7:0] Data`: The received 8-bit data byte.
+*   `output reg Ready`: Asserted when a new byte is available in `Data`.
+*   `input Ack`: Acknowledgment signal from the receiving entity to deassert `Ready`.
+*   `input Rx`: The serial data input line.
+
+The module should include two parameters:
+*   `parameter N = 5`: Determines the width of internal timing counters.
+*   `parameter Full = 5'd29`: Defines the number of clock cycles per bit period minus one.
+
+The receiver should operate as follows:
+1.  **Idle State:** Wait for a falling edge on the `Rx` line, which indicates the start of a new character.
+2.  **Start Bit Validation:** Upon detecting a falling edge, start a timer. Sample the `Rx` line in the middle of the nominal start bit period (defined by `Full`). If `Rx` is still low at this sample point, consider it a valid start bit and proceed to receive data. If `Rx` is high, return to the Idle state, ignoring the false start condition.
+3.  **Data Reception:** After validating the start bit, sample the `Rx` line at the end of each of the next 8 bit periods. Shift the sampled bits into a temporary register, receiving the Least Significant Bit (LSB) first.
+4.  **Stop Bit:** After receiving 8 data bits, sample the `Rx` line at the end of the stop bit period. Wait for `Rx` to be high at this sample point before returning to the Idle state.
+5.  **Timing:** The timing for sampling within each bit period is controlled by a counter initialized based on the `Full` parameter. A full bit period is `Full + 1` clock cycles.
+6.  **Data Output and Handshake:** When a byte has been successfully received (including the stop bit), flag the received byte as ready internally. The `Data` output is updated and `Ready` is asserted when the module is in the Idle state, the byte is internally flagged as ready, and the previous `Ready` signal has been cleared by the `Ack` input. The `Ready` signal should remain asserted until the `Ack` input is asserted by the receiving entity.
+
+Implement this module in Verilog.

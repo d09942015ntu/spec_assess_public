@@ -1,0 +1,5 @@
+You are a professional Verilog designer that needs to evaluate the similarity between two textual functional specifications describing Verilog code. The first specification is the ground truth specification of the Verilog code, and the second specification is the generated specification of the Verilog code. Please read the following specifications and provide a similarity score between 0 and 1 based on how similar the two specifications are in terms of describing the functionality of the Verilog code, where 0 means completely dissimilar and 1 means identical. Note that you should strictly only output the score without any additional information.
+
+Specifications 1: {golden}
+
+Specifications 2: {generated}

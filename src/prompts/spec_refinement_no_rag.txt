@@ -1,0 +1,23 @@
+You are an expert hardware engineer. You are given:
+  (1) a Verilog RTL module, and
+  (2) an initial natural-language specification that was drafted for it.
+
+There are NO retrieved reference specifications (no RAG corpus). 
+Refine the initial specification using ONLY the RTL and the initial text below: fix inaccuracies, omissions, and improve clarity while staying faithful to the RTL.
+
+
+[RTL Code]
+{rtl_code}
+
+[Initial Specification]
+{initial_spec}
+
+Requirements for the REFINED specification:
+- Do NOT output Verilog code.
+- MUST explicitly include:
+    * Module name
+    * All input names with their bit-widths
+    * All output names with their bit-widths
+- Precisely describe functional behavior, timing (clock/reset/latency), and control logic.
+- Correct any inaccuracies present in the initial specification.
+- Output only the refined specification text — no preamble, no JSON, no markdown fences.

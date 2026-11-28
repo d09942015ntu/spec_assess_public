@@ -1,0 +1,107 @@
+# SpecAssess configuration for the single-module benchmarks (VerilogEval-V2, RTLLM-2.0).
+#
+# API key: export OPENROUTER_API_KEY=sk-or-...   (or put it in a .env file at the repo root)
+#
+# Every LLM role below has its own block so that the generator, judges and the
+# RTL-reconstruction oracle can be swapped independently. The scripts in scripts/
+# write per-run copies of this file with the model fields overridden
+# (see scripts/make_config.py), so you normally only edit defaults here.
+
+paths:
+  data_dir: data/
+
+api:
+  base_url: https://openrouter.ai/api/v1
+  # Fallback model for any block whose cloud.model is empty.
+  judge_model: openai/gpt-5-codex
+
+# --------------------------------------------------------------------------- #
+# Spec generator (RTL -> SPEC), Sec. 3.2
+#   prompt: 1_minimal | 2_spec_aware | 3_multi_step   (Fig. 1a / 1b / 1c)
+# --------------------------------------------------------------------------- #
+rtl2spec:
+  mode: cloud
+  prompt: 3_multi_step
+  cloud:
+    model: qwen/qwen3-coder
+    max_tokens: 32768
+  local:                      # mode: local -> HuggingFace transformers
+    model_path: /path/to/local/model
+    max_new_tokens: 2048
+
+# --------------------------------------------------------------------------- #
+# RTL-reconstruction oracle (SPEC -> RTL) used by RR Score, Sec. 3.3.3
+# --------------------------------------------------------------------------- #
+spec2rtl:
+  prompt: spec2rtl            # spec2rtl_repo for RealBench (see config/realbench.yaml)
+  mode: cloud
+  cloud:
+    model: openai/gpt-5-codex
+    max_tokens: 65536
+  local:
+    model_path: /path/to/local/model
+    max_new_tokens: 2048
+
+# --------------------------------------------------------------------------- #
+# LLM-based metrics, Sec. 3.3.2
+# --------------------------------------------------------------------------- #
+metric:
+  gpt_score:
+    mode: cloud
+    cloud:
+      model: openai/gpt-5-codex
+      max_tokens: 1024
+
+  gpt_rtl_score:
+    # golden_spec: judge generated spec vs golden spec (paper, Fig. 2)
+    # golden_rtl : judge generated spec vs golden RTL (experimental variant)
+    reference: golden_spec
+    mode: cloud
+    cloud:
+      model: openai/gpt-5-codex
+      max_tokens: 2048
+
+# --------------------------------------------------------------------------- #
+# RAG-based refinement, Sec. 3.4 (gen_spec --with-rag-refinement)
+#
+# The refiner (Fig. 4) and the draft-vs-refined arbiter (Fig. 5) reuse the
+# generator's backend from `rtl2spec` because no `cloud:` block is given here.
+# --------------------------------------------------------------------------- #
+spec_refinement:
+  prompt: spec_refinement                       # Fig. 4
+  pick_best_via_llm: false                      # or pass --refinement-llm-pick-best
+  pick_best_prompt: spec_draft_vs_refined_judge # Fig. 5
+
+rag:
+  dataset: wilyub/VeriThoughtsTrainSet          # reference RTL-spec corpus (Sec. 4.1.3)
+  dataset_split: train
+  dataset_limit: null
+  embedder: intfloat/e5-base-v2
+  device: cuda                                  # cuda (auto-pick GPU, CPU fallback) | cuda:N | cpu
+  top_k: 1
+  # Retrieval query: the draft spec (paper) or the RTL; truncated to 4000 chars.
+  query_source: generated_spec                  # generated_spec | rtl
+  top_n_pool: 30
+  mmr_lambda: 0.5
+  return_with_rtl: true                         # retrieved entries carry their RTL
+  # single         : FAISS top-k retrieval (RAG setting)
+  # default_single : always use src/prompts/<default_example_stem>_{spec.txt,rtl.v}
+  #                  (the "Default" ablation in Sec. 4.5; no FAISS)
+  # hybrid_*/random_*: additional experimental retrieval modes, see src/gen_spec.py
+  retrieval_mode: single
+  default_example_stem: default_refinement_example_07
+  random_seed: 0
+  use_llm_rewrite: false
+  # Settings for the experimental hybrid_* retrieval modes (unused by the paper runs)
+  gap_query_threshold: 0.6
+  gap_query_max: 2
+  gap_query_use_llm: false
+  gap_query_llm_prompt: retrieval_gap_queries
+  rtl_gap_llm_prompt: retrieval_rtl_gap_queries
+  rtl_gap_include_draft_spec: true
+
+# Optional LLM judge used only by the experimental --with-rag-decision flag.
+# Not part of the paper pipeline; inherits the generator backend when unset.
+#  metric.rag_decision:
+#    prompt: rag_decision
+#    rag_benefit_threshold: 0.5

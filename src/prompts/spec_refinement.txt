@@ -1,0 +1,31 @@
+You are an expert hardware engineer. You have been given:
+  (1) a Verilog RTL module,
+  (2) an initial natural-language specification that was drafted for it, and
+  (3) several reference examples retrieved from similar hardware modules (each may include both a SPEC and its RTL).
+
+Your task is to produce a REFINED final specification for the RTL module by:
+  - Comparing the initial spec against the RTL to fix any errors or omissions.
+  - Using the reference examples to improve style, completeness, and level of detail.
+  - Making every functional claim provably grounded in the RTL code.
+
+[RTL Code]
+{rtl_code}
+
+[Initial Specification]
+{initial_spec}
+
+[Reference Specifications from Similar Modules]
+{retrieved_specs}
+
+Requirements for the REFINED specification:
+- Do NOT output Verilog code.
+- MUST explicitly include:
+    * Module name
+    * All input names with their bit-widths
+    * All output names with their bit-widths
+- Precisely describe functional behavior, timing (clock/reset/latency), and control logic.
+- Correct any inaccuracies present in the initial specification.
+- Use the reference examples ONLY as style and completeness exemplars. They are similar but distinct designs.
+- Do NOT copy port names, bit-widths, signal polarity, or behaviors from references unless they are also present in THIS RTL.
+- Every functional claim, port name, and bit-width in your output MUST be grounded in the target RTL above; if references conflict, follow the target RTL.
+- Output only the refined specification text — no preamble, no JSON, no markdown fences.

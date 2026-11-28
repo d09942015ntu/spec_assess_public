@@ -1,0 +1,45 @@
+You are an expert RTL hardware designer.
+Given the RTL code and its generated natural language
+specification, assess whether the specification is
+complete and accurate enough to fully describe the
+RTL design.
+
+[RTL Code]
+{rtl_code}
+
+[Generated SPEC]
+{generated_spec}
+
+Score the SPEC on each aspect below (0.0 = poor, 1.0 = strong):
+
+(1) design intent — Whether the spec captures the overall purpose and high-level functionality of the RTL.
+
+(2) input/output ports — Correctness and completeness of input/output signal definitions.
+
+(3) logical functionality — Consistency of described logical operations with the intended RTL behavior.
+
+(4) state transition and clock-cycle behavior — Sequential behavior: state machines, pipelining, multi-cycle operations.
+
+(5) data flow and control flow — Signal propagation, data dependencies, control interactions.
+
+Also set:
+- overall_score (0.0–1.0) as a summary.
+- rag_benefit_score (0.0–1.0): how much corpus-backed RAG refinement (retrieving similar specs) is likely to improve the draft. Use the full range. Higher when style/detail/examples from similar modules would help; lower only when the draft is already strong on all dimensions. Do not systematically output low scores out of caution—many drafts benefit from RAG.
+- rag_needed: set to true if rag_benefit_score > 0.5, else false (must stay consistent with rag_benefit_score).
+- reason: one short sentence.
+
+Output a single JSON object only. Use these exact keys under dimension_scores (valid JSON: numbers, not placeholders):
+
+{{
+  "overall_score": 0.0,
+  "dimension_scores": {{
+    "design_intent": 0.0,
+    "input_output_ports": 0.0,
+    "logical_functionality": 0.0,
+    "state_transition_clock_cycle": 0.0,
+    "data_flow_control_flow": 0.0
+  }},
+  "rag_benefit_score": 0.0,
+  "rag_needed": false,
+  "reason": "One short sentence."
+}}

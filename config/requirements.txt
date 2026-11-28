@@ -1,27 +1,24 @@
 # Core
 numpy
-pandas
-tqdm
 pyyaml
-openpyxl
+openai
 
-# Text processing
+# Text / semantic similarity metrics
 nltk
-python-Levenshtein
-
-# Metrics
 rouge==1.0.1
 bert-score
-
-# Embeddings (Summary-Summary & SIDE)
 sentence-transformers
-
-# Deep learning backends
 torch
-tensorflow
-tensorflow-hub
 
-# call api model
-openai
-yq
+# RAG refinement (Sec. 3.4): VeriThoughts corpus, e5-base-v2 embeddings, FAISS
+datasets
+faiss-cpu
+langchain-core
+langchain-openai
 
+# RealBench repository mode: Verilog parsing / module DAG
+pyverilog
+
+# Optional: local HuggingFace generator (rtl2spec.mode: local)
+transformers
+accelerate

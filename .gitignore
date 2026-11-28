@@ -1,0 +1,15 @@
+# Unzipped benchmark data (shipped as data.zip)
+data/
+# Run outputs, logs, local secrets
+outputs/
+logs/
+.env
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Simulator artifacts
+*.vvp
+simv*
+obj_dir/
+.DS_Store

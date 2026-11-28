@@ -1,0 +1,782 @@
+[
+  {
+    "task_id": "Prob001_zero",
+    "rtl": "module TopModule (\n  output zero\n);\n\n  assign zero = 1'b0;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with a single output port called `zero`. The module's only function is to continuously assign a constant logic low value (0) to this `zero` output."
+  },
+  {
+    "task_id": "Prob002_m2014_q4i",
+    "rtl": "module TopModule (\n  output out\n);\n\n  assign out = 1'b0;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that has a single output port called `out`. The module's only function is to permanently assign a constant logical value of 0 to this `out` port, meaning the output will always be low."
+  },
+  {
+    "task_id": "Prob003_step_one",
+    "rtl": "module TopModule (\n  output one\n);\n\n  assign one = 1'b1;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with a single output port called `one`. The module's only function is to continuously assign a constant value of 1 (a logical high) to this output."
+  },
+  {
+    "task_id": "Prob004_vector2",
+    "rtl": "module TopModule (\n  input [31:0] in,\n  output [31:0] out\n);\n\n  assign out = {in[7:0], in[15:8], in[23:16], in[31:24]};\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, performs a byte-swapping operation on a 32-bit word. It takes a 32-bit input `in` and reverses the order of its four bytes to produce the 32-bit output `out`. This is commonly used to convert data between big-endian and little-endian formats."
+  },
+  {
+    "task_id": "Prob005_notgate",
+    "rtl": "module TopModule (\n  input in,\n  output out\n);\n\n  assign out = ~in;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that functions as a simple logical inverter. It has a single input `in` and a single output `out`. The module continuously assigns the output `out` to be the logical NOT (inverse) of the input `in`."
+  },
+  {
+    "task_id": "Prob006_vectorr",
+    "rtl": "module TopModule (\n  input [7:0] in,\n  output [7:0] out\n);\n\n  assign {out[0],out[1],out[2],out[3],out[4],out[5],out[6],out[7]} = in;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with an 8-bit input `in` and an 8-bit output `out`. The module uses a continuous assignment to directly connect the input to the output. Essentially, this module acts as a simple 8-bit buffer or a set of parallel wires, where the output `out` is always an identical copy of the input `in`."
+  },
+  {
+    "task_id": "Prob007_wire",
+    "rtl": "module TopModule (\n  input in,\n  output out\n);\n\n  assign out = in;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with a single input `in` and a single output `out`. The module's only function is to continuously assign the value of the input `in` to the output `out`, effectively acting as a simple wire or a buffer."
+  },
+  {
+    "task_id": "Prob008_m2014_q4h",
+    "rtl": "module TopModule (\n  input in,\n  output out\n);\n\n  assign out = in;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule`. It has a single input `in` and a single output `out`. The module's function is to continuously assign the value of the input `in` to the output `out`, effectively acting as a simple wire or buffer."
+  },
+  {
+    "task_id": "Prob009_popcount3",
+    "rtl": "module TopModule (\n  input [2:0] in,\n  output [1:0] out\n);\n\n  assign out = in[0]+in[1]+in[2];\n\nendmodule",
+    "generated_spec": "The Verilog module, named `TopModule`, takes a 3-bit input `in` and produces a 2-bit output `out`. The module's logic continuously calculates the binary sum of the three individual input bits, which is equivalent to counting the number of '1's in the input vector."
+  },
+  {
+    "task_id": "Prob010_mt2015_q4a",
+    "rtl": "module TopModule (\n  input x,\n  input y,\n  output z\n);\n\n  assign z = (x^y) & x;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with two single-bit inputs, `x` and `y`, and one single-bit output, `z`. It implements a simple combinational logic function where the output `z` is assigned the result of `(x XOR y) AND x`. This means the output `z` will be high (1) only when input `x` is high and input `y` is low."
+  },
+  {
+    "task_id": "Prob011_norgate",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out\n);\n\n  assign out = ~(a | b);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule`. It implements a two-input NOR gate, where the output `out` is the result of performing a logical NOR operation on the inputs `a` and `b`. The output will be high (1) only when both inputs are low (0)."
+  },
+  {
+    "task_id": "Prob012_xnorgate",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out\n);\n\n  assign out = ~(a^b);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with two single-bit inputs (`a`, `b`) and one single-bit output (`out`). The module implements a 2-input XNOR gate, meaning the output `out` will be high (1) only when the inputs `a` and `b` are the same."
+  },
+  {
+    "task_id": "Prob013_m2014_q4e",
+    "rtl": "module TopModule (\n  input in1,\n  input in2,\n  output logic out\n);\n\n  assign out = ~(in1 | in2);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a two-input NOR gate. It takes two inputs, `in1` and `in2`, and produces a single output, `out`. The output `out` is the result of performing a logical NOR operation on the two inputs, meaning it will be high (1) only when both inputs are low (0)."
+  },
+  {
+    "task_id": "Prob014_andgate",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out\n);\n\n  assign out = a & b;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a simple two-input AND gate. It takes two single-bit inputs, `a` and `b`, and uses a continuous assignment to set the output `out` to the logical AND of these two inputs."
+  },
+  {
+    "task_id": "Prob015_vector1",
+    "rtl": "module TopModule (\n  input [15:0] in,\n  output [7:0] out_hi,\n  output [7:0] out_lo\n);\n\n  assign {out_hi, out_lo} = in;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, acts as a simple bus splitter. It takes a 16-bit input signal called `in` and divides it into two 8-bit outputs. The upper 8 bits of the input are assigned to the `out_hi` output, and the lower 8 bits are assigned to the `out_lo` output."
+  },
+  {
+    "task_id": "Prob016_m2014_q4j",
+    "rtl": "module TopModule (\n  input [3:0] x,\n  input [3:0] y,\n  output [4:0] sum\n);\n\n  assign sum = x+y;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a simple 4-bit adder. It takes two 4-bit inputs, `x` and `y`, and adds them together. The result is assigned to a 5-bit output named `sum`, where the 5th bit accommodates any potential carry-out from the addition."
+  },
+  {
+    "task_id": "Prob017_mux2to1v",
+    "rtl": "module TopModule (\n  input [99:0] a,\n  input [99:0] b,\n  input sel,\n  output [99:0] out\n);\n\n  assign out = sel ? b : a;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a 100-bit wide 2-to-1 multiplexer. It uses a single-bit select signal, `sel`, to choose between two 100-bit data inputs, `a` and `b`. If `sel` is 1, the output `out` is assigned the value of `b`; otherwise, it is assigned the value of `a`."
+  },
+  {
+    "task_id": "Prob018_mux256to1",
+    "rtl": "module TopModule (\n  input [255:0] in,\n  input [7:0] sel,\n  output  out\n);\n\n  assign out = in[sel];\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that functions as a 256-to-1 multiplexer. It uses the 8-bit input `sel` as an index to select one bit from the 256-bit input bus `in`. The selected bit is then assigned to the single-bit output `out`."
+  },
+  {
+    "task_id": "Prob019_m2014_q4f",
+    "rtl": "module TopModule (\n  input in1,\n  input in2,\n  output logic out\n);\n\n  assign out = in1 & ~in2;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with two single-bit inputs (`in1`, `in2`) and one single-bit output (`out`). The module implements a simple combinational logic function using a continuous assignment. The output `out` is assigned the value of `in1` ANDed with the inverse (NOT) of `in2`, meaning `out` will be high (1) only when `in1` is high and `in2` is low."
+  },
+  {
+    "task_id": "Prob020_mt2015_eq2",
+    "rtl": "module TopModule (\n  input [1:0] A,\n  input [1:0] B,\n  output z\n);\n\n  assign z = A[1:0]==B[1:0];\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a 2-bit equality comparator. It takes two 2-bit inputs, `A` and `B`, and compares them. The single-bit output `z` is asserted high (1) if the values of `A` and `B` are identical, and is low (0) otherwise."
+  },
+  {
+    "task_id": "Prob021_mux256to1v",
+    "rtl": "module TopModule (\n  input [1023:0] in,\n  input [7:0] sel,\n  output [3:0] out\n);\n\n  assign out = {in[sel*4+3], in[sel*4+2], in[sel*4+1], in[sel*4+0]};\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a large 256-to-1 multiplexer. It uses an 8-bit `sel` input to select a specific 4-bit chunk from a 1024-bit input bus named `in`. The selected 4-bit value is then assigned to the 4-bit output `out`."
+  },
+  {
+    "task_id": "Prob022_mux2to1",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input sel,\n  output out\n);\n\n  assign out = sel ? b : a;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that functions as a 2-to-1 multiplexer (MUX). It has two data inputs, `a` and `b`, and a select input, `sel`. The module assigns the value of input `b` to the output `out` if `sel` is high (1), otherwise it assigns the value of `a`."
+  },
+  {
+    "task_id": "Prob023_vector100r",
+    "rtl": "module TopModule (\n  input [99:0] in,\n  output reg [99:0] out\n);\n\n  always_comb\n    for (int i=0;i<$bits(out);i++)\n      out[i] = in[$bits(out)-i-1];\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a combinational circuit that takes a 100-bit input `in` and reverses its bit order. The resulting 100-bit reversed vector is then driven to the output `out`. For example, the input bit `in[99]` is mapped to the output bit `out[0]`, and `in[0]` is mapped to `out[99]`."
+  },
+  {
+    "task_id": "Prob024_hadd",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output sum,\n  output cout\n);\n\n  assign {cout, sum} = a+b;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a 1-bit half adder. It takes two single-bit inputs, `a` and `b`, and performs a binary addition. The result is continuously assigned to the two outputs: the 1-bit `sum` and the 1-bit carry-out, `cout`."
+  },
+  {
+    "task_id": "Prob025_reduction",
+    "rtl": "module TopModule (\n  input [7:0] in,\n  output parity\n);\n\n  assign parity = ^in;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements an 8-bit parity generator. It takes an 8-bit input `in` and uses the reduction XOR operator (`^`) to calculate its parity. The single-bit output `parity` will be '1' if the input has an odd number of '1's (odd parity), and '0' if it has an even number of '1's."
+  },
+  {
+    "task_id": "Prob026_alwaysblock1",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out_assign,\n  output reg out_alwaysblock\n);\n\n  assign out_assign = a & b;\n  always @(*) out_alwaysblock = a & b;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a simple two-input AND gate. It demonstrates two equivalent ways to describe this combinational logic: the output `out_assign` is driven by a continuous `assign` statement, while the output `out_alwaysblock` is driven by a combinational `always @(*)` block. Both outputs will have the same value, which is the logical AND of inputs `a` and `b`."
+  },
+  {
+    "task_id": "Prob027_fadd",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input cin,\n  output cout,\n  output sum\n);\n\n  assign {cout, sum} = a+b+cin;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a 1-bit full adder. It takes three single-bit inputs (`a`, `b`, and `cin`) and produces a `sum` bit and a `cout` (carry-out) bit. The single `assign` statement concisely performs the addition of the three inputs, assigning the 2-bit result directly to the `cout` and `sum` outputs."
+  },
+  {
+    "task_id": "Prob028_m2014_q4a",
+    "rtl": "module TopModule (\n  input d,\n  input ena,\n  output logic q\n);\n\n  always@(*) begin\n    if (ena)\n      q = d;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a transparent latch. When the enable input `ena` is high, the output `q` continuously follows the data input `d`. When `ena` goes low, the output `q` holds its last value, effectively latching the data."
+  },
+  {
+    "task_id": "Prob029_m2014_q4g",
+    "rtl": "module TopModule (\n  input in1,\n  input in2,\n  input in3,\n  output logic out\n);\n\n  assign out = (~(in1 ^ in2)) ^ in3;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a simple combinational logic circuit. It takes three single-bit inputs (`in1`, `in2`, `in3`) and produces one single-bit output (`out`). The output `out` is determined by first performing an XNOR operation on `in1` and `in2`, and then XORing that result with `in3`."
+  },
+  {
+    "task_id": "Prob030_popcount255",
+    "rtl": "module TopModule (\n  input [254:0] in,\n  output reg [7:0] out\n);\n\n  always_comb  begin\n    out = 0;\n    for (int i=0;i<255;i++)\n      out = out + in[i];\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a combinational circuit that performs a population count. It takes a 255-bit input vector `in` and calculates how many of its bits are set to '1'. The final 8-bit result, representing this total count, is driven to the output `out`."
+  },
+  {
+    "task_id": "Prob031_dff",
+    "rtl": "module TopModule (\n  input clk,\n  input d,\n  output reg q\n);\n\n  initial\n    q = 1'hx;\n\n  always @(posedge clk)\n    q <= d;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a simple D-type flip-flop (DFF). On every rising edge of the clock input `clk`, the module captures the value from the data input `d` and assigns it to the output `q`. The `initial` block sets the output `q` to an unknown state (`x`) at the beginning of a simulation to model an uninitialized register."
+  },
+  {
+    "task_id": "Prob032_vector0",
+    "rtl": "module TopModule (\n  input [2:0] vec,\n  output [2:0] outv,\n  output o2,\n  output o1,\n  output o0\n);\n\n  assign outv = vec;\n  assign {o2, o1, o0} = vec;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, takes a 3-bit input vector called `vec`. It then creates two sets of outputs from this input: it directly passes the entire 3-bit vector to the output `outv`, and it also splits the input vector into three individual bits, assigning them to the single-bit outputs `o2`, `o1`, and `o0`."
+  },
+  {
+    "task_id": "Prob033_ece241_2014_q1c",
+    "rtl": "module TopModule (\n  input [7:0] a,\n  input [7:0] b,\n  output [7:0] s,\n  output overflow\n);\n\n  wire [8:0] sum = a+b;\n  assign s = sum[7:0];\n  assign overflow = !(a[7]^b[7]) && (a[7] != s[7]);\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements an 8-bit signed adder. It takes two 8-bit inputs, `a` and `b`, and produces an 8-bit sum `s`. The module also includes an `overflow` output that is asserted (goes to 1) when the addition results in a signed arithmetic overflow, which occurs when the result is too large or too small to be represented in 8 bits."
+  },
+  {
+    "task_id": "Prob034_dff8",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] d,\n  output reg [7:0] q\n);\n\n  initial\n    q = 8'h0;\n\n  always @(posedge clk)\n    q <= d;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that functions as a simple 8-bit D-type register. On every rising edge of the clock signal (`clk`), it captures the value from the 8-bit input `d` and assigns it to the 8-bit output `q`. The `initial` block sets the register's value to zero at the beginning of a simulation."
+  },
+  {
+    "task_id": "Prob035_count1to10",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [3:0] q\n);\n\n  always @(posedge clk)\n    if (reset || q == 10)\n      q <= 1;\n    else\n      q <= q+1;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a synchronous 4-bit counter. On each rising edge of the clock, the counter increments its output `q` by one. The counter resets to a value of 1 if the `reset` input is high or when the count reaches 10, causing it to count from 1 to 10 repeatedly."
+  },
+  {
+    "task_id": "Prob036_ringer",
+    "rtl": "module TopModule (\n  input ring,\n  input vibrate_mode,\n  output ringer,\n  output motor\n);\n\n  assign ringer = ring & ~vibrate_mode;\n  assign motor = ring & vibrate_mode;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, acts as a simple controller for a device's alert system, like a mobile phone. When the `ring` input is active, it checks the `vibrate_mode` input to decide the alert type. If `vibrate_mode` is off, it activates the `ringer` output; if `vibrate_mode` is on, it activates the `motor` output instead."
+  },
+  {
+    "task_id": "Prob037_review2015_count1k",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [9:0] q\n);\n\n  always @(posedge clk)\n    if (reset || q == 999)\n      q <= 0;\n    else\n      q <= q+1;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a 10-bit synchronous counter. On each rising edge of the clock (`clk`), the output register `q` increments by one. The counter resets to zero when the `reset` input is high or when the count reaches its maximum value of 999, making it a modulo-1000 counter."
+  },
+  {
+    "task_id": "Prob038_count15",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [3:0] q\n);\n\n  always @(posedge clk)\n    if (reset)\n      q <= 0;\n    else\n      q <= q+1;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a 4-bit synchronous up-counter with a synchronous reset. On each positive edge of the clock (`clk`), the 4-bit output register `q` is incremented by one. If the `reset` input is high, the counter's value is reset to zero on the next rising clock edge."
+  },
+  {
+    "task_id": "Prob039_always_if",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input sel_b1,\n  input sel_b2,\n  output out_assign,\n  output reg out_always\n);\n\n  assign out_assign = (sel_b1 & sel_b2) ? b : a;\n  always @(*) out_always = (sel_b1 & sel_b2) ? b : a;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a 2-to-1 multiplexer. It selects between two inputs, `a` and `b`, using a select signal formed by the logical AND of `sel_b1` and `sel_b2`. The module demonstrates two identical implementations of this logic: one using a continuous `assign` statement for the `out_assign` output, and another using a combinational `always @(*)` block for the `out_always` output."
+  },
+  {
+    "task_id": "Prob040_count10",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [3:0] q\n);\n\n  always @(posedge clk)\n    if (reset || q == 9)\n      q <= 0;\n    else\n      q <= q+1;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a synchronous 4-bit decade (0-9) counter. On each positive clock edge, the output `q` increments by one. The counter resets to 0 when the `reset` input is high or when the count reaches 9."
+  },
+  {
+    "task_id": "Prob041_dff8r",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] d,\n  input reset,\n  output reg [7:0] q\n);\n\n  always @(posedge clk)\n    if (reset)\n      q <= 0;\n    else\n      q <= d;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements an 8-bit register with a synchronous reset. On each rising edge of the clock (`clk`), the output `q` is cleared to zero if the `reset` signal is high. Otherwise, the register captures and stores the value from the 8-bit input `d`."
+  },
+  {
+    "task_id": "Prob042_vector4",
+    "rtl": "module TopModule (\n  input [7:0] in,\n  output [31:0] out\n);\n\n  assign out = { {24{in[7]}}, in };\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, takes an 8-bit input (`in`) and produces a 32-bit output (`out`). It performs a sign extension by copying the original 8-bit input to the lower bits of the output and filling the upper 24 bits with the value of the input's most significant bit (`in[7]`). This operation effectively converts an 8-bit signed number into an equivalent 32-bit signed number."
+  },
+  {
+    "task_id": "Prob043_vector5",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  input e,\n  output [24:0] out\n);\n\n  assign out = ~{ {5{a}}, {5{b}}, {5{c}}, {5{d}}, {5{e}} } ^ {5{a,b,c,d,e}};\n\nendmodule",
+    "generated_spec": "This Verilog code defines a combinational logic module named `TopModule`. It takes five single-bit inputs (`a, b, c, d, e`) and produces a 25-bit output (`out`). The output is generated by performing a bitwise XOR between two 25-bit vectors: one created by inverting and replicating each input five times, and another created by replicating the 5-bit pattern `{a,b,c,d,e}` five times."
+  },
+  {
+    "task_id": "Prob044_vectorgates",
+    "rtl": "module TopModule (\n  input [2:0] a,\n  input [2:0] b,\n  output [2:0] out_or_bitwise,\n  output out_or_logical,\n  output [5:0] out_not\n);\n\n  assign out_or_bitwise = a | b;\n  assign out_or_logical = a || b;\n  assign out_not = {~b,~a};\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, takes two 3-bit inputs, `a` and `b`. It performs three concurrent operations: it calculates the 3-bit bitwise OR of the inputs (`out_or_bitwise`), the single-bit logical OR (`out_or_logical`), and a 6-bit output (`out_not`) created by inverting and concatenating the two inputs."
+  },
+  {
+    "task_id": "Prob045_edgedetect2",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] in,\n  output reg [7:0] anyedge\n);\n\n  reg [7:0] d_last;\n\n  always @(posedge clk) begin\n    d_last <= in;\n    anyedge <= in ^ d_last;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements an 8-bit \"any-edge\" detector. On every rising edge of the clock, it compares the current 8-bit input `in` with its value from the previous clock cycle. The output `anyedge` will have a '1' for each bit that has changed value (either from 0 to 1 or 1 to 0), and a '0' for any bit that has remained the same."
+  },
+  {
+    "task_id": "Prob046_dff8p",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] d,\n  input reset,\n  output reg [7:0] q\n);\n\n  always @(negedge clk)\n    if (reset)\n      q <= 8'h34;\n    else\n      q <= d;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements an 8-bit register with a synchronous reset. On the falling edge of the `clk` signal, if the `reset` input is high, the output `q` is loaded with the hexadecimal value `34`. Otherwise, the output `q` is updated with the value from the input `d`."
+  },
+  {
+    "task_id": "Prob047_dff8ar",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] d,\n  input areset,\n  output reg [7:0] q\n);\n\n  always @(posedge clk, posedge areset)\n    if (areset)\n      q <= 0;\n    else\n      q <= d;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements an 8-bit D-type register with an active-high asynchronous reset. When the `areset` input is high, the output `q` is immediately cleared to zero. Otherwise, on every positive edge of the clock `clk`, the register captures the value from the input `d` and stores it in the output `q`."
+  },
+  {
+    "task_id": "Prob048_m2014_q4c",
+    "rtl": "module TopModule (\n  input clk,\n  input d,\n  input r,\n  output logic q\n);\n\n  always@(posedge clk) begin\n    if (r)\n      q <= 0;\n    else\n      q <= d;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a D-type flip-flop with a synchronous, active-high reset. On the rising edge of the clock (`clk`), if the reset input `r` is high, the output `q` is set to 0. Otherwise, the output `q` is updated with the value of the data input `d`."
+  },
+  {
+    "task_id": "Prob049_m2014_q4b",
+    "rtl": "module TopModule (\n  input clk,\n  input d,\n  input ar,\n  output logic q\n);\n\n  always@(posedge clk or posedge ar) begin\n    if (ar)\n      q <= 0;\n    else\n      q <= d;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a D-type flip-flop with an active-high asynchronous reset. When the reset input `ar` is asserted high, the output `q` is immediately forced to 0. Otherwise, on the rising edge of the clock `clk`, the output `q` is updated with the value of the data input `d`."
+  },
+  {
+    "task_id": "Prob050_kmap1",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  output out\n);\n\n  assign out = (a | b | c);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that has three single-bit inputs (`a`, `b`, `c`) and one single-bit output (`out`). The module implements a 3-input OR gate, where the output `out` is the logical OR of the three inputs. This means the output will be high (1) if any of the inputs `a`, `b`, or `c` are high."
+  },
+  {
+    "task_id": "Prob051_gates4",
+    "rtl": "module TopModule (\n  input [3:0] in,\n  output out_and,\n  output out_or,\n  output out_xor\n);\n\n  assign out_and = &in;\n  assign out_or = |in;\n  assign out_xor = ^in;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, takes a 4-bit input vector `in` and computes three single-bit outputs using reduction operators. The `out_and` signal is '1' only if all bits of `in` are '1', `out_or` is '1' if any bit of `in` is '1', and `out_xor` is '1' if there is an odd number of '1's in the input (acting as a parity check)."
+  },
+  {
+    "task_id": "Prob052_gates100",
+    "rtl": "module TopModule (\n  input [99:0] in,\n  output out_and,\n  output out_or,\n  output out_xor\n);\n\n  assign out_and = &in;\n  assign out_or = |in;\n  assign out_xor = ^in;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, takes a 100-bit input vector called `in`. It then performs three different bitwise reduction operations on this input to produce three single-bit outputs. The `out_and` signal is the logical AND of all input bits, `out_or` is the logical OR of all bits, and `out_xor` is the logical XOR of all bits (which acts as a parity check)."
+  },
+  {
+    "task_id": "Prob053_m2014_q4d",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  output logic out\n);\n\n  initial\n    out = 0;\n\n  always@(posedge clk) begin\n    out <= in ^ out;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a T-type flip-flop. The output `out` is initialized to 0 and then, on every rising edge of the clock (`clk`), it either toggles its value if the input `in` is 1, or holds its current value if `in` is 0."
+  },
+  {
+    "task_id": "Prob054_edgedetect",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] in,\n  output reg [7:0] pedge\n);\n\n  reg [7:0] d_last;\n\n  always @(posedge clk) begin\n    d_last <= in;\n    pedge <= in & ~d_last;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a parallel rising-edge detector for an 8-bit input bus. On every positive clock edge, it compares the current input `in` with its value from the previous cycle. The output `pedge` will assert a '1' for a single clock cycle on any bit that has just transitioned from a 0 to a 1."
+  },
+  {
+    "task_id": "Prob055_conditional",
+    "rtl": "module TopModule (\n  input [7:0] a,\n  input [7:0] b,\n  input [7:0] c,\n  input [7:0] d,\n  output reg [7:0] min\n);\n\n  always_comb begin\n    min = a;\n    if (min > b) min = b;\n    if (min > c) min = c;\n    if (min > d) min = d;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, is a combinational circuit that finds the minimum value among four 8-bit inputs (`a`, `b`, `c`, and `d`). It works by sequentially comparing the inputs and continuously updating a register with the smallest value found so far, ultimately assigning the final minimum value to the 8-bit output `min`."
+  },
+  {
+    "task_id": "Prob056_ece241_2013_q7",
+    "rtl": "module TopModule (\n  input clk,\n  input j,\n  input k,\n  output reg Q\n);\n\n  always @(posedge clk)\n    Q <= j&~Q | ~k&Q;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a synchronous JK flip-flop. On every rising edge of the clock (`clk`), the output `Q` is updated based on the inputs `j` and `k`. The logic `Q <= j&~Q | ~k&Q;` causes the flip-flop to hold, reset (Q=0), set (Q=1), or toggle its state."
+  },
+  {
+    "task_id": "Prob057_kmap2",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output out\n);\n\n  assign out = (~c & ~b) | (~d&~a) | (a&c&d) | (b&c&d);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule`. It describes a simple combinational logic circuit with four single-bit inputs (`a`, `b`, `c`, `d`) and one single-bit output (`out`). The output `out` is continuously assigned the result of the Boolean logic expression `(~c & ~b) | (~d&~a) | (a&c&d) | (b&c&d)`."
+  },
+  {
+    "task_id": "Prob058_alwaysblock2",
+    "rtl": "module TopModule (\n  input clk,\n  input a,\n  input b,\n  output out_assign,\n  output reg out_always_comb,\n  output reg out_always_ff\n);\n\n  assign out_assign = a ^ b;\n  always @(*) out_always_comb = a ^ b;\n  always @(posedge clk) out_always_ff <= a ^ b;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, demonstrates three different ways to implement a bitwise XOR operation on inputs `a` and `b`.\n\n*   The output `out_assign` is driven by a continuous `assign` statement, creating simple combinational logic.\n*   The output `out_always_comb` uses a combinational `always @(*)` block, which behaves identically to the `assign` statement.\n*   The output `out_always_ff` uses a sequential `always @(posedge clk)` block, creating a flip-flop that registers the XOR result on each rising clock edge."
+  },
+  {
+    "task_id": "Prob059_wire4",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  output w,\n  output x,\n  output y,\n  output z\n);\n\n  assign {w,x,y,z} = {a,b,b,c};\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with three inputs (`a`, `b`, `c`) and four outputs (`w`, `x`, `y`, `z`). It uses a continuous assignment to directly connect the inputs to the outputs. Specifically, it assigns the value of input `a` to output `w`, the value of input `b` to both outputs `x` and `y`, and the value of input `c` to output `z`."
+  },
+  {
+    "task_id": "Prob060_m2014_q4k",
+    "rtl": "module TopModule (\n  input clk,\n  input resetn,\n  input in,\n  output out\n);\n\n  reg [3:0] sr;\n  always @(posedge clk) begin\n    if (~resetn)\n      sr <= '0;\n    else\n      sr <= {sr[2:0], in};\n  end\n\n  assign out = sr[3];\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a 4-bit serial-in shift register. On each positive clock edge, it shifts the value of the input `in` into the register. The module's output `out` is connected to the most significant bit of the register, which means the output reflects the input's value from four clock cycles ago."
+  },
+  {
+    "task_id": "Prob061_2014_q4a",
+    "rtl": "module TopModule (\n  input clk,\n  input w,\n  input R,\n  input E,\n  input L,\n  output reg Q\n);\n\n  always @(posedge clk)\n    if (L)\n      Q <= R;\n    else if (E)\n      Q <= w;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a synchronous register with a prioritized load and enable. On the rising edge of the clock (`clk`), if the load signal `L` is high, the output `Q` is loaded with the value of input `R`. If `L` is low but the enable signal `E` is high, `Q` is loaded with the value of input `w`; otherwise, `Q` retains its previous value."
+  },
+  {
+    "task_id": "Prob062_bugs_mux2",
+    "rtl": "module TopModule (\n  input sel,\n  input [7:0] a,\n  input [7:0] b,\n  output reg [7:0] out\n);\n\n  // assign out = (~sel & a) | (sel & b);\n  assign out = sel ? a : b;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements an 8-bit 2-to-1 multiplexer (MUX). It selects between two 8-bit inputs, `a` and `b`, based on the 1-bit select signal `sel`. When `sel` is high (1), the output `out` is assigned the value of input `a`; otherwise, it is assigned the value of input `b`."
+  },
+  {
+    "task_id": "Prob063_review2015_shiftcount",
+    "rtl": "module TopModule (\n  input clk,\n  input shift_ena,\n  input count_ena,\n  input data,\n  output reg [3:0] q\n);\n\n  always @(posedge clk) begin\n    if (shift_ena)\n      q <= { q[2:0], data };\n    else if (count_ena)\n      q <= q - 1'b1;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a 4-bit synchronous register `q` that can operate in two modes. When the `shift_ena` input is high, it functions as a shift register, shifting its contents and loading a new bit from the `data` input. If `shift_ena` is low and `count_ena` is high, it acts as a down-counter, decrementing its value by one on each positive clock edge."
+  },
+  {
+    "task_id": "Prob064_vector3",
+    "rtl": "module TopModule (\n  input [4:0] a,\n  input [4:0] b,\n  input [4:0] c,\n  input [4:0] d,\n  input [4:0] e,\n  input [4:0] f,\n  output [7:0] w,\n  output [7:0] x,\n  output [7:0] y,\n  output [7:0] z\n);\n\n  assign { w,x,y,z} = {a,b,c,d,e,f,2'b11};\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, takes six 5-bit inputs (`a` through `f`) and produces four 8-bit outputs (`w`, `x`, `y`, `z`). It concatenates all the inputs and a 2-bit constant value of `11` to form a single 32-bit bus. This 32-bit result is then split and assigned across the four 8-bit outputs, effectively rearranging and combining the input bits."
+  },
+  {
+    "task_id": "Prob065_7420",
+    "rtl": "module TopModule (\n  input p1a,\n  input p1b,\n  input p1c,\n  input p1d,\n  output p1y,\n  input p2a,\n  input p2b,\n  input p2c,\n  input p2d,\n  output p2y\n);\n\n  assign p1y = ~&( {p1a, p1b, p1c, p1d} );\n  assign p2y = ~&( {p2a, p2b, p2c, p2d} );\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements two independent 4-input NAND gates. The first gate takes inputs `p1a`, `p1b`, `p1c`, and `p1d` to produce the output `p1y`. The second gate performs the same logic for the `p2` signals, taking inputs `p2a` through `p2d` to create output `p2y`."
+  },
+  {
+    "task_id": "Prob066_edgecapture",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input [31:0] in,\n  output reg [31:0] out\n);\n\n  reg [31:0] d_last;\n\n  always @(posedge clk) begin\n    d_last <= in;\n    if (reset)\n      out <= '0;\n    else\n      out <= out | (~in & d_last);\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, is a synchronous 32-bit falling-edge detector. It continuously monitors the input `in` and sets the corresponding bit in the output register `out` to '1' whenever a bit in `in` transitions from 1 to 0. The output `out` is a \"sticky\" register, meaning once a bit is set, it remains set until the entire module is cleared by the synchronous `reset` signal."
+  },
+  {
+    "task_id": "Prob067_countslow",
+    "rtl": "module TopModule (\n  input clk,\n  input slowena,\n  input reset,\n  output reg [3:0] q\n);\n\n  always @(posedge clk)\n    if (reset)\n      q <= 0;\n    else if (slowena) begin\n      if (q == 9)\n        q <= 0;\n      else\n        q <= q+1;\n    end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a 4-bit synchronous decade (0-9) counter. It has an active-high synchronous `reset` that clears the output `q` to zero. When the `slowena` input is high and the circuit is not in reset, the counter increments on each rising clock edge, rolling over to 0 after reaching 9."
+  },
+  {
+    "task_id": "Prob068_countbcd",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output [3:1] ena,\n  output reg [15:0] q\n);\n\n  wire [3:0] enable = { q[11:0]==12'h999, q[7:0]==8'h99, q[3:0] == 4'h9, 1'b1};\n  assign ena = enable[3:1];\n  always @(posedge clk)\n    for (int i=0;i<4;i++) begin\n      if (reset || (q[i*4 +:4] == 9 && enable[i]))\n        q[i*4 +:4] <= 0;\n      else if (enable[i])\n        q[i*4 +:4] <= q[i*4 +:4]+1;\n    end\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a 4-digit BCD (Binary Coded Decimal) counter. The 16-bit register `q` holds the four digits, and on each clock cycle, it increments from 0000 up to 9999 before rolling over. The module has a synchronous reset to clear the count, and the `ena` output exposes the internal carry-enable signals for the upper three digits."
+  },
+  {
+    "task_id": "Prob069_truthtable1",
+    "rtl": "module TopModule (\n  input x3,\n  input x2,\n  input x1,\n  output f\n);\n\n  assign f = ( ~x3 & x2 & ~x1 ) |\n        ( ~x3 & x2 & x1 ) |\n        ( x3 & ~x2 & x1 ) |\n        ( x3 & x2 & x1 ) ;\n\nendmodule",
+    "generated_spec": "The Verilog code defines a module named `TopModule` that implements a combinational logic circuit. It takes three single-bit inputs (`x3`, `x2`, `x1`) and produces one single-bit output (`f`). The output `f` is set to '1' (true) if the input combination matches one of four specific cases defined by the Boolean sum-of-products expression."
+  },
+  {
+    "task_id": "Prob070_ece241_2013_q2",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output out_sop,\n  output out_pos\n);\n\n  wire pos0, pos1;\n  assign out_sop = c&d | ~a&~b&c;\n  assign pos0 = c & (~b|d)&(~a|b);\n  assign pos1 = c & (~b|d)&(~a|d);\n\n  assign out_pos = (pos0 == pos1) ? pos0 : 1'bx;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a combinational logic module named `TopModule` with four inputs and two outputs. The `out_sop` output implements a specific Boolean function in a Sum-of-Products (SOP) form. The `out_pos` output is generated by comparing two intermediate Product-of-Sums (POS) expressions; if they are equal, the output takes their value, otherwise, it is set to an unknown state ('x')."
+  },
+  {
+    "task_id": "Prob071_always_casez",
+    "rtl": "module TopModule (\n  input [7:0] in,\n  output reg [2:0] pos\n);\n\n  always @(*) begin\n    casez (in)\n      default : pos = 2'h0;\n      8'bzzzzzzz1: pos = 3'h0;\n      8'bzzzzzz1z: pos = 3'h1;\n      8'bzzzzz1zz: pos = 3'h2;\n      8'bzzzz1zzz: pos = 3'h3;\n      8'bzzz1zzzz: pos = 3'h4;\n      8'bzz1zzzzz: pos = 3'h5;\n      8'bz1zzzzzz: pos = 3'h6;\n      8'b1zzzzzzz: pos = 3'h7;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements an 8-to-3 priority encoder. It takes an 8-bit input `in` and uses a `casez` statement to find the position of the least significant '1' bit. The 3-bit output `pos` is assigned the binary value corresponding to that bit's index (e.g., if `in[0]` is the lowest '1', `pos` is 0). If the input is all zeros, the output `pos` is 0."
+  },
+  {
+    "task_id": "Prob072_thermostat",
+    "rtl": "module TopModule (\n  input mode,\n  input too_cold,\n  input too_hot,\n  input fan_on,\n  output heater,\n  output aircon,\n  output fan\n);\n\n  assign fan = (mode ? too_cold : too_hot) | fan_on;\n  assign heater = (mode & too_cold);\n  assign aircon = (~mode & too_hot);\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a simple climate control system. It uses a `mode` input to switch between heating and cooling; it turns on the `heater` when in heating mode and `too_cold`, or turns on the `aircon` when in cooling mode and `too_hot`. The `fan` is activated whenever the heater or air conditioner is running, and can also be turned on independently with the `fan_on` input."
+  },
+  {
+    "task_id": "Prob073_dff16e",
+    "rtl": "module TopModule (\n  input clk,\n  input resetn,\n  input [1:0] byteena,\n  input [15:0] d,\n  output reg [15:0] q\n);\n\n  always @(posedge clk) begin\n    if (!resetn)\n      q <= 0;\n    else begin\n      if (byteena[0])\n        q[7:0] <= d[7:0];\n      if (byteena[1])\n        q[15:8] <= d[15:8];\n    end\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a 16-bit register (`q`) with byte-level write enables. The register is updated on the positive edge of the clock and has an active-low synchronous reset that clears its value to zero. The 2-bit `byteena` input allows for selectively writing to the lower byte (`byteena[0]`) and the upper byte (`byteena[1]`) of the register from the input `d`."
+  },
+  {
+    "task_id": "Prob074_ece241_2014_q4",
+    "rtl": "module TopModule (\n  input clk,\n  input x,\n  output z\n);\n\n  reg [2:0] s = 0;\n\n  always @(posedge clk) begin\n    s <= { s[2] ^ x, ~s[1] & x, ~s[0] | x };\n  end\n\n  assign z = ~|s;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a synchronous finite state machine (FSM). It uses a 3-bit register `s` to hold the state, which updates on each rising edge of the clock `clk` based on its current value and the input `x`. The single-bit output `z` is high only when the state register `s` is zero (`000`), and low for all other states."
+  },
+  {
+    "task_id": "Prob075_counter_2bc",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input train_valid,\n  input train_taken,\n  output logic [1:0] state\n);\n\n  always @(posedge clk, posedge areset) begin\n    if (areset)\n      state <= 1;\n    else if (train_valid) begin\n      if(state < 3 && train_taken)\n        state <= state + 1;\n      else if(state > 0 && !train_taken)\n        state <= state - 1;\n    end\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a 2-bit saturating counter that models a simple branch predictor state machine. It has an asynchronous reset that initializes the `state` to 1. On each rising clock edge, if `train_valid` is high, the `state` increments when `train_taken` is true (up to a maximum of 3) and decrements when `train_taken` is false (down to a minimum of 0)."
+  },
+  {
+    "task_id": "Prob076_always_case",
+    "rtl": "module TopModule (\n  input [2:0] sel,\n  input [3:0] data0,\n  input [3:0] data1,\n  input [3:0] data2,\n  input [3:0] data3,\n  input [3:0] data4,\n  input [3:0] data5,\n  output reg [3:0] out\n);\n\n  always @(*) begin\n    case (sel)\n      3'h0: out = data0;\n      3'h1: out = data1;\n      3'h2: out = data2;\n      3'h3: out = data3;\n      3'h4: out = data4;\n      3'h5: out = data5;\n      default: out = 4'b0;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a 6-to-1 multiplexer. It uses a 3-bit select signal `sel` to choose one of six 4-bit data inputs (`data0` through `data5`) to pass to the 4-bit output `out`. If the `sel` input has a value greater than 5, the output defaults to zero."
+  },
+  {
+    "task_id": "Prob077_wire_decl",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output out,\n  output out_n\n);\n\n  wire w1, w2;\n  assign w1 = a&b;\n  assign w2 = c&d;\n  assign out = w1|w2;\n  assign out_n = ~out;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a simple combinational logic circuit. It takes four inputs (`a`, `b`, `c`, `d`) and calculates the result of `(a AND b) OR (c AND d)`, assigning it to the output `out`. The module also provides a second output, `out_n`, which is the logical inversion of the `out` signal."
+  },
+  {
+    "task_id": "Prob078_dualedge",
+    "rtl": "module TopModule (\n  input clk,\n  input d,\n  output reg q\n);\n\n  /*always @(posedge clk, negedge clk) begin\n    q <= d;\n  end*/\n\n  reg qp, qn;\n  always @(posedge clk)\n    qp <= d;\n  always @(negedge clk)\n    qn <= d;\n\n  // This causes q to change too early when clk changes. Need delay by\n  // delta cycle\n  // assign q = clk ? qp : qn;\n  always @(*)\n    q <= clk ? qp : qn;\n\nendmodule",
+    "generated_spec": "Based on the provided Verilog code, here is a description of what it does:\n\nThe Verilog module `TopModule` implements a double-edge-triggered D-type flip-flop. It captures the input `d` on both the positive and negative edges of the clock `clk` using two separate internal registers. A final combinational block then selects the appropriate captured value to drive the output `q`, causing it to update on both clock edges."
+  },
+  {
+    "task_id": "Prob079_fsm3onehot",
+    "rtl": "module TopModule (\n  input in,\n  input [3:0] state,\n  output reg [3:0] next_state,\n  output out\n);\n\n  parameter A=0, B=1, C=2, D=3;\n\n  assign next_state[A] = (state[A] | state[C]) & ~in;\n  assign next_state[B] = (state[A] | state[B] | state[D]) & in;\n  assign next_state[C] = (state[B] | state[D]) & ~in;\n  assign next_state[D] = state[C] & in;\n\n  assign out = (state[D]);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule`. It describes the combinational logic for a finite state machine (FSM) by calculating the `next_state` based on the current 4-bit `state` and a single-bit input `in`. The module also has a single-bit output `out`, which is directly assigned the value of the most significant bit of the current state, making it a Moore-type FSM output."
+  },
+  {
+    "task_id": "Prob080_timer",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [9:0] data,\n  output tc\n);\n\n  logic [9:0] count_value;\n\n  always @(posedge clk)\n    if(load) count_value <= data;\n    else if(count_value != 0) count_value <= count_value - 1;\n\n  assign tc = count_value == 0;\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` which implements a 10-bit synchronous down-counter with a parallel load. When the `load` input is high, the counter is loaded with the value from the `data` input on the next rising clock edge. Otherwise, the counter decrements its value by one on each clock cycle until it reaches zero. The output `tc` (terminal count) is asserted high when the counter's value is zero."
+  },
+  {
+    "task_id": "Prob081_7458",
+    "rtl": "module TopModule (\n  input p1a,\n  input p1b,\n  input p1c,\n  input p1d,\n  input p1e,\n  input p1f,\n  output p1y,\n  input p2a,\n  input p2b,\n  input p2c,\n  input p2d,\n  output p2y\n);\n\n  assign p1y = &{p1a, p1b, p1c} | &{p1d, p1e, p1f};\n  assign p2y = &{p2a, p2b} | &{p2c, p2d};\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements two separate pieces of combinational logic. The output `p1y` is asserted high if either all of the inputs `p1a, p1b, p1c` are high, OR if all of the inputs `p1d, p1e, p1f` are high. Similarly, the output `p2y` is asserted high if inputs `p2a` and `p2b` are both high, OR if inputs `p2c` and `p2d` are both high."
+  },
+  {
+    "task_id": "Prob082_lfsr32",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [31:0] q\n);\n\n  logic [31:0] q_next;\n  always@(q) begin\n    q_next = q[31:1];\n    q_next[31] = q[0];\n    q_next[21] ^= q[0];\n    q_next[1] ^= q[0];\n    q_next[0] ^= q[0];\n  end\n\n  always @(posedge clk) begin\n    if (reset)\n      q <= 32'h1;\n    else\n      q <= q_next;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a 32-bit synchronous register `q`. On a synchronous reset, the register is initialized to the value 1. On every positive clock edge, the register's value is updated based on a Galois Linear Feedback Shift Register (LFSR) algorithm: the value is rotated one bit to the right, and then specific taps (bits 21, 1, and 0) are XORed with the feedback bit. This circuit is designed to generate a 32-bit pseudo-random sequence."
+  },
+  {
+    "task_id": "Prob083_mt2015_q4b",
+    "rtl": "module TopModule (\n  input x,\n  input y,\n  output z\n);\n\n  assign z = ~(x^y);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a 2-input XNOR gate. It has two single-bit inputs, `x` and `y`, and one single-bit output, `z`. The `assign` statement continuously calculates the bitwise XNOR (`~(x^y)`) of the inputs and drives the result to the output `z`, meaning `z` will be high (1) only when `x` and `y` are equal."
+  },
+  {
+    "task_id": "Prob084_ece241_2013_q12",
+    "rtl": "module TopModule (\n  input clk,\n  input enable,\n  input S,\n  input A,\n  input B,\n  input C,\n  output reg Z\n);\n\n  reg [7:0] q;\n  always @(posedge clk) begin\n    if (enable)\n      q <= {q[6:0], S};\n  end\n\n  assign Z = q[ {A, B, C} ];\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule`. It implements an 8-bit serial-in shift register that loads the input bit `S` on each clock edge when `enable` is high. The module's output `Z` is then selected from one of the 8 bits of this shift register, using the inputs `A`, `B`, and `C` as a 3-bit select line for an 8-to-1 multiplexer."
+  },
+  {
+    "task_id": "Prob085_shift4",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input load,\n  input ena,\n  input [3:0] data,\n  output reg [3:0] q\n);\n\n  always @(posedge clk, posedge areset) begin\n    if (areset)\n      q <= 0;\n    else if (load)\n      q <= data;\n    else if (ena)\n      q <= q[3:1];\n  end\n\nendmodule",
+    "generated_spec": "The Verilog module `TopModule` describes a 4-bit multi-function register. It has an active-high asynchronous reset that sets the output `q` to zero. On a rising clock edge, the register will parallel load the `data` input if `load` is high, or perform a logical right shift on its current value if `ena` is high. If none of these control signals are active, the register holds its value."
+  },
+  {
+    "task_id": "Prob086_lfsr5",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [4:0] q\n);\n\n  logic [4:0] q_next;\n  always @(q) begin\n    q_next = q[4:1];\n    q_next[4] = q[0];\n    q_next[2] ^= q[0];\n  end\n\n  always @(posedge clk) begin\n    if (reset)\n      q <= 5'h1;\n    else\n      q <= q_next;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a 5-bit synchronous counter. The circuit has a synchronous reset that initializes the output register `q` to a value of 1. On each positive clock edge, the register's value is updated by performing a right-rotate operation combined with an XOR feedback tap, causing it to function as a 5-bit linear feedback shift register (LFSR) that cycles through a pseudo-random sequence."
+  },
+  {
+    "task_id": "Prob087_gates",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out_and,\n  output out_or,\n  output out_xor,\n  output out_nand,\n  output out_nor,\n  output out_xnor,\n  output out_anotb\n);\n\n  assign out_and = a&b;\n  assign out_or = a|b;\n  assign out_xor = a^b;\n  assign out_nand = ~(a&b);\n  assign out_nor = ~(a|b);\n  assign out_xnor = a^~b;\n  assign out_anotb = a & ~b;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, is a simple combinational circuit that takes two single-bit inputs, `a` and `b`. It concurrently performs several basic bitwise logic operations on these inputs, including AND, OR, XOR, NAND, NOR, XNOR, and 'A AND NOT B'. The result of each individual operation is then provided on a separate output port."
+  },
+  {
+    "task_id": "Prob088_ece241_2014_q5b",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input x,\n  output z\n);\n\n  parameter A=0,B=1;\n  reg state;\n  always @(posedge clk, posedge areset) begin\n    if (areset)\n      state <= A;\n    else begin\n      case (state)\n        A: state <= x ? B : A;\n        B: state <= B;\n      endcase\n    end\n  end\n\n  assign z = (state == A && x==1) | (state == B && x==0);\n\nendmodule",
+    "generated_spec": "The `TopModule` module implements a simple two-state finite state machine (FSM) with an asynchronous reset. The FSM is designed to detect the first time the input `x` is '1'. The output `z` will be high for the single clock cycle when this first '1' is detected; after that, the machine enters a permanent state where the output `z` is simply the inverse of the input `x` until the circuit is reset."
+  },
+  {
+    "task_id": "Prob089_ece241_2014_q5a",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input x,\n  output z\n);\n\n  parameter A=0,B=1,C=2;\n  reg [1:0] state;\n  always @(posedge clk, posedge areset) begin\n    if (areset)\n      state <= A;\n    else begin\n      case (state)\n        A: state <= x ? C : A;\n        B: state <= x ? B : C;\n        C: state <= x ? B : C;\n      endcase\n    end\n  end\n\n  assign z = (state == C);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a synchronous finite state machine (FSM) with three states: A, B, and C. The FSM transitions between states on the rising edge of the clock based on the input `x`. The output `z` is asserted high whenever the machine is in state C, and an asynchronous reset will force the FSM to its initial state, A."
+  },
+  {
+    "task_id": "Prob090_circuit1",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output q\n);\n\n  assign q = a&b;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that functions as a simple two-input AND gate. It takes two single-bit inputs, `a` and `b`, and continuously assigns their logical AND result to the single-bit output `q`."
+  },
+  {
+    "task_id": "Prob091_2012_q2b",
+    "rtl": "module TopModule (\n  input [5:0] y,\n  input w,\n  output Y1,\n  output Y3\n);\n\n  assign Y1 = y[0]&w;\n  assign Y3 = (y[1]|y[2]|y[4]|y[5]) & ~w;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a combinational logic module named `TopModule`. It takes a 6-bit input `y` and a 1-bit input `w` to produce two outputs, `Y1` and `Y3`. The output `Y1` is asserted high when both `y[0]` and `w` are high, while `Y3` is asserted high only when `w` is low and at least one of the bits `y[1]`, `y[2]`, `y[4]`, or `y[5]` is high."
+  },
+  {
+    "task_id": "Prob092_gatesv100",
+    "rtl": "module TopModule (\n  input  [99:0] in,\n  output [99:0] out_both,\n  output [99:0] out_any,\n  output [99:0] out_different\n);\n\n  assign out_both = { 1'b0, (in[98:0] & in[99:1]) };\n\n  assign out_any = { (in[98:0] | in[99:1]), 1'b0 };\n\n  assign out_different = in ^ { in[0], in[99:1] };\n\nendmodule",
+    "generated_spec": "The Verilog module, named `TopModule`, is a combinational circuit that takes a 100-bit input `in` and produces three 100-bit outputs based on comparisons between adjacent bits.\n\n*   The `out_both` output bit `i` is active ('1') if both `in[i]` and its neighbor `in[i-1]` are '1'.\n*   The `out_any` output bit `i` is active if either `in[i]` or `in[i-1]` is '1'.\n*   The `out_different` output bit `i` is active if `in[i]` is different from its neighbor `in[i+1]`, with the comparison wrapping around from bit 99 to bit 0."
+  },
+  {
+    "task_id": "Prob093_ece241_2014_q3",
+    "rtl": "module TopModule (\n  input c,\n  input d,\n  output [3:0] mux_in\n);\n\n  assign mux_in[0] = c | d;\n  assign mux_in[1] = 0;\n  assign mux_in[2] = ~d;\n  assign mux_in[3] = c&d;\n\nendmodule",
+    "generated_spec": "The Verilog module, named `TopModule`, defines a simple combinational logic circuit. It takes two single-bit inputs, `c` and `d`, and produces a 4-bit output called `mux_in`. Each bit of the output is generated by a different logical operation on the inputs: `mux_in[3]` is `c` AND `d`, `mux_in[2]` is NOT `d`, `mux_in[1]` is constant 0, and `mux_in[0]` is `c` OR `d`."
+  },
+  {
+    "task_id": "Prob094_gatesv",
+    "rtl": "module TopModule (\n  input  [3:0] in,\n  output [3:0] out_both,\n  output [3:0] out_any,\n  output [3:0] out_different\n);\n\n  assign out_both[2:0] = in[2:0] & in[3:1];\n  assign out_any[3:1]  = in[2:0] | in[3:1];\n  assign out_different = in^{in[0], in[3:1]};\n\n  // we don't care about out_both[3] or out_any[0]\n  assign out_both[3] = 1'bx;\n  assign out_any[0]  = 1'bx;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, takes a 4-bit input `in` and generates three 4-bit outputs by performing bitwise operations between adjacent bits of the input.\n\n*   `out_both` is the result of an AND operation, checking if two adjacent input bits are both 1.\n*   `out_any` is the result of an OR operation, checking if at least one of two adjacent input bits is 1.\n*   `out_different` is the result of an XOR operation, checking if adjacent input bits (with a wrap-around) are different."
+  },
+  {
+    "task_id": "Prob095_review2015_fsmshift",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output shift_ena\n);\n\n  parameter B0=0, B1=1, B2=2, B3=3, Done=4;\n\n  reg [2:0] state, next;\n\n  always_comb begin\n    case (state)\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = Done;\n      Done: next = Done;\n    endcase\n  end\n\n  always @(posedge clk)\n    if (reset) state <= B0;\n    else state <= next;\n\n  assign shift_ena = (state == B0 || state == B1 || state == B2 || state == B3);\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a simple finite state machine (FSM). After a reset, the FSM sequentially transitions through four states (`B0` to `B3`) on each clock cycle. The output `shift_ena` is asserted high during these first four states and then goes low permanently once the FSM reaches the final `Done` state."
+  },
+  {
+    "task_id": "Prob096_review2015_fsmseq",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input data,\n  output start_shifting\n);\n\n  parameter S=0, S1=1, S11=2, S110=3, Done=4;\n\n  reg [2:0] state, next;\n\n  always_comb begin\n    case (state)\n      S: next = data ? S1: S;\n      S1: next = data ? S11: S;\n      S11: next = data ? S11 : S110;\n      S110: next = data ? Done : S;\n      Done: next = Done;\n    endcase\n  end\n\n  always @(posedge clk)\n    if (reset) state <= S;\n    else state <= next;\n\n  assign start_shifting = state == Done;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a synchronous finite state machine (FSM) that functions as a sequence detector. It monitors the `data` input on each clock cycle to detect the specific non-overlapping bit sequence '1101'. Once this complete sequence is detected, the FSM enters a final state which asserts the `start_shifting` output to a high logic level."
+  },
+  {
+    "task_id": "Prob097_mux9to1v",
+    "rtl": "module TopModule (\n  input [15:0] a,\n  input [15:0] b,\n  input [15:0] c,\n  input [15:0] d,\n  input [15:0] e,\n  input [15:0] f,\n  input [15:0] g,\n  input [15:0] h,\n  input [15:0] i,\n  input [3:0] sel,\n  output logic [15:0] out\n);\n\n  always @(*) begin\n    out = '1;\n    case (sel)\n      4'h0: out = a;\n      4'h1: out = b;\n      4'h2: out = c;\n      4'h3: out = d;\n      4'h4: out = e;\n      4'h5: out = f;\n      4'h6: out = g;\n      4'h7: out = h;\n      4'h8: out = i;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a 16-bit, 9-to-1 multiplexer. Based on the 4-bit `sel` input, it selects one of the nine 16-bit data inputs (`a` through `i`) and passes it to the 16-bit output `out`. If the `sel` input is a value from 9 to 15, the output will default to all ones."
+  },
+  {
+    "task_id": "Prob098_circuit7",
+    "rtl": "module TopModule (\n  input clk,\n  input a,\n  output reg q\n);\n\n  always @(posedge clk)\n    q <= ~a;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule`. It describes a simple synchronous circuit that acts as an inverter. On every rising edge of the clock input `clk`, the output `q` is updated with the inverted value of the input `a`."
+  },
+  {
+    "task_id": "Prob099_m2014_q6c",
+    "rtl": "module TopModule (\n  input  [5:0] y,\n  input        w,\n  output       Y1,\n  output       Y3\n);\n\n  assign Y1 = y[0]&~w;\n  assign Y3 = (y[1]|y[2]|y[4]|y[5]) & w;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a combinational logic module named `TopModule`. It has a 6-bit input `y`, a 1-bit input `w`, and two 1-bit outputs, `Y1` and `Y3`. The output `Y1` is asserted high when `y[0]` is high and `w` is low, while `Y3` is asserted high when `w` is high and at least one of the bits `y[1]`, `y[2]`, `y[4]`, or `y[5]` is high."
+  },
+  {
+    "task_id": "Prob100_fsm3comb",
+    "rtl": "module TopModule (\n  input in,\n  input [1:0] state,\n  output reg [1:0] next_state,\n  output out\n);\n\n  parameter A=0, B=1, C=2, D=3;\n\n  always_comb begin\n    case (state)\n      A: next_state = in ? B : A;\n      B: next_state = in ? B : C;\n      C: next_state = in ? D : A;\n      D: next_state = in ? B : C;\n    endcase\n  end\n\n  assign out = (state==D);\n\nendmodule",
+    "generated_spec": "The Verilog module, named `TopModule`, implements the combinational logic for a four-state finite state machine (FSM). It calculates the `next_state` based on the current `state` and the input `in`. The module also defines an output `out` that is high (1) only when the FSM is in state `D`, making it a Moore-type output."
+  },
+  {
+    "task_id": "Prob101_circuit4",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output q\n);\n\n  assign q = c | b;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with four inputs (`a`, `b`, `c`, `d`) and one output (`q`). The module implements a simple combinational logic circuit where the output `q` is the result of a logical OR operation between the inputs `b` and `c`. The inputs `a` and `d` are declared but are not used in the logic."
+  },
+  {
+    "task_id": "Prob102_circuit3",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output q\n);\n\n  assign q = (a|b) & (c|d);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a simple combinational logic circuit. It takes four single-bit inputs (`a`, `b`, `c`, `d`) and produces one single-bit output (`q`). The output `q` is high only when (`a` OR `b`) is true AND (`c` OR `d`) is true."
+  },
+  {
+    "task_id": "Prob103_circuit2",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output q\n);\n\n  assign q = ~a^b^c^d;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a simple combinational logic circuit. It takes four single-bit inputs (`a`, `b`, `c`, `d`) and produces one single-bit output (`q`). The output `q` is the result of a bitwise XOR operation on the inverted input `a` and the inputs `b`, `c`, and `d`."
+  },
+  {
+    "task_id": "Prob104_mt2015_muxdff",
+    "rtl": "module TopModule (\n  input clk,\n  input L,\n  input q_in,\n  input r_in,\n  output reg Q\n);\n\n  initial Q=0;\n  always @(posedge clk)\n    Q <= L ? r_in : q_in;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a single-bit register `Q` with synchronous load control. On every rising edge of the clock (`clk`), the register's behavior is determined by the input `L`. If `L` is high, `Q` is loaded with the value from `r_in`; otherwise, it is loaded with the value from `q_in`."
+  },
+  {
+    "task_id": "Prob105_rotate100",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [1:0] ena,\n  input [99:0] data,\n  output reg [99:0] q\n);\n\n  always @(posedge clk) begin\n    if (load)\n      q <= data;\n    else if (ena == 2'h1)\n      q <= {q[0], q[99:1]};\n    else if (ena == 2'h2)\n      q <= {q[98:0], q[99]};\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a 100-bit synchronous register with parallel load and circular shift capabilities. On the rising edge of the clock, if the `load` signal is high, the register is loaded with the input `data`. Otherwise, if the `ena` input is 1, the register's contents are circularly shifted right by one bit; if `ena` is 2, the contents are circularly shifted left by one bit."
+  },
+  {
+    "task_id": "Prob106_always_nolatches",
+    "rtl": "module TopModule (\n  input [15:0] scancode,\n  output reg left,\n  output reg down,\n  output reg right,\n  output reg up\n);\n\n  always @(*) begin\n    {up, left, down, right} = 0;\n    case (scancode)\n      16'he06b: left = 1;\n      16'he072: down = 1;\n      16'he074: right = 1;\n      16'he075: up = 1;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, acts as a decoder for specific 16-bit keyboard scancodes. It takes a `scancode` as input and asserts one of its four outputs (`up`, `down`, `left`, or `right`) high if the input matches the corresponding arrow key's scancode. If the `scancode` does not match any of the arrow key codes, all outputs remain low."
+  },
+  {
+    "task_id": "Prob107_fsm1s",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input reset,\n  output out\n);\n\n  parameter A=0, B=1;\n  reg state;\n  reg next;\n\n    always_comb begin\n    case (state)\n      A: next = in ? A : B;\n      B: next = in ? B : A;\n    endcase\n    end\n\n    always @(posedge clk) begin\n    if (reset) state <= B;\n        else state <= next;\n  end\n\n  assign out = (state==B);\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a simple two-state finite state machine (FSM). The FSM toggles between state `A` and state `B` on each rising clock edge whenever the input `in` is low (0). The output `out` is high when the machine is in state `B`, and a synchronous `reset` signal can be used to force the state to `B`."
+  },
+  {
+    "task_id": "Prob108_rule90",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [511:0] data,\n  output reg [511:0] q\n);\n\n  always @(posedge clk) begin\n    if (load)\n      q <= data;\n    else begin\n      q <= q[$bits(q)-1:1] ^ {q[$bits(q)-2:0], 1'b0} ;\n    end\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a 512-bit register with two modes of operation, controlled by the `load` input. On a positive clock edge, if `load` is high, the register `q` is loaded with the value from the `data` input. If `load` is low, the register is updated based on a 1D cellular automaton (Rule 90), where the next state of each bit is the XOR of its immediate left and right neighbors."
+  },
+  {
+    "task_id": "Prob109_fsm1",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input areset,\n  output out\n);\n\n  parameter A=0, B=1;\n  reg state;\n  reg next;\n\n    always_comb begin\n    case (state)\n      A: next = in ? A : B;\n      B: next = in ? B : A;\n    endcase\n    end\n\n    always @(posedge clk, posedge areset) begin\n    if (areset) state <= B;\n        else state <= next;\n  end\n\n  assign out = (state==B);\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a simple two-state finite state machine (FSM). The FSM toggles its state on a rising clock edge whenever the input `in` is low (0), and holds its current state when `in` is high (1). The module has an asynchronous reset that forces the state to 'B', and the output `out` is high whenever the machine is in this 'B' state."
+  },
+  {
+    "task_id": "Prob110_fsm2",
+    "rtl": "module TopModule (\n  input clk,\n  input j,\n  input k,\n  input areset,\n  output out\n);\n\n  parameter A=0, B=1;\n  reg state;\n  reg next;\n\n    always_comb begin\n    case (state)\n      A: next = j ? B : A;\n      B: next = k ? A : B;\n    endcase\n    end\n\n    always @(posedge clk, posedge areset) begin\n    if (areset) state <= A;\n        else state <= next;\n  end\n\n  assign out = (state==B);\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a synchronous JK flip-flop with an asynchronous reset. The circuit has two states (A and B) and transitions between them on the rising edge of the clock (`clk`) based on the `j` and `k` inputs. The `areset` input asynchronously forces the state to A, and the output `out` is high when the flip-flop is in state B."
+  },
+  {
+    "task_id": "Prob111_fsm2s",
+    "rtl": "module TopModule (\n  input clk,\n  input j,\n  input k,\n  input reset,\n  output out\n);\n\n  parameter A=0, B=1;\n  reg state;\n  reg next;\n\n    always_comb begin\n    case (state)\n      A: next = j ? B : A;\n      B: next = k ? A : B;\n    endcase\n    end\n\n    always @(posedge clk) begin\n    if (reset) state <= A;\n        else state <= next;\n  end\n\n  assign out = (state==B);\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a synchronous JK flip-flop. It uses a two-state finite state machine where the `j` input controls the transition to the 'set' state (state B) and the `k` input controls the transition to the 'reset' state (state A). The module includes a synchronous reset, and the output `out` is high when the flip-flop is in the 'set' state."
+  },
+  {
+    "task_id": "Prob112_always_case2",
+    "rtl": "module TopModule (\n  input [3:0] in,\n  output reg [1:0] pos\n);\n\n  always @(*) begin\n    case (in)\n      4'h0: pos = 2'h0;\n      4'h1: pos = 2'h0;\n      4'h2: pos = 2'h1;\n      4'h3: pos = 2'h0;\n      4'h4: pos = 2'h2;\n      4'h5: pos = 2'h0;\n      4'h6: pos = 2'h1;\n      4'h7: pos = 2'h0;\n      4'h8: pos = 2'h3;\n      4'h9: pos = 2'h0;\n      4'ha: pos = 2'h1;\n      4'hb: pos = 2'h0;\n      4'hc: pos = 2'h2;\n      4'hd: pos = 2'h0;\n      4'he: pos = 2'h1;\n      4'hf: pos = 2'h0;\n      default: pos = 2'b0;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that functions as a 4-to-2 priority encoder. It takes a 4-bit input `in` and outputs a 2-bit value `pos` corresponding to the bit position of the least significant '1' in the input. If the input is all zeros, the output is also zero."
+  },
+  {
+    "task_id": "Prob113_2012_q1g",
+    "rtl": "module TopModule (\n  input [3:0] x,\n  output logic f\n);\n\n  always_comb begin\n    case (x)\n      4'h0: f = 1;\n      4'h1: f = 1;\n      4'h2: f = 0;\n      4'h3: f = 0;\n      4'h4: f = 1;\n      4'h5: f = 1;\n      4'h6: f = 1;\n      4'h7: f = 0;\n      4'h8: f = 0;\n      4'h9: f = 0;\n      4'ha: f = 0;\n      4'hb: f = 0;\n      4'hc: f = 1;\n      4'hd: f = 0;\n      4'he: f = 1;\n      4'hf: f = 1;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a combinational logic circuit. It takes a 4-bit input `x` and produces a single-bit output `f`. The `case` statement acts as a fixed lookup table, assigning the output `f` a specific value of '1' or '0' for each of the 16 possible values of the input `x`."
+  },
+  {
+    "task_id": "Prob114_bugs_case",
+    "rtl": "module TopModule (\n  input [7:0] code,\n  output reg [3:0] out,\n  output reg valid\n);\n\n  // uhh.. make a case statement: maps scancode to 0-9, but accidentally\n  // infer a latch? and have one of the entries be wrong? (duplicate\n  // case, using different base!)\n\n  always @(*) begin\n    out = 0;\n    valid = 1;\n    case (code)\n      8'h45: out = 0;\n      8'h16: out = 1;\n      8'h1e: out = 2;\n      8'h26: out = 3;\n      8'h25: out = 4;\n      8'h2e: out = 5;\n      8'h36: out = 6;\n      8'h3d: out = 7;\n      8'h3e: out = 8;\n      8'h46: out = 9;\n      default: valid = 0;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "Based on the provided Verilog code, here is a description of what it does:\n\nThe Verilog module `TopModule` implements a combinational decoder that maps specific 8-bit input values from `code` to a 4-bit decimal digit on the `out` port. An output signal, `valid`, is asserted high when the input `code` matches one of the predefined values in the case statement. If the `code` is not recognized, `valid` is set to low, and `out` defaults to zero."
+  },
+  {
+    "task_id": "Prob115_shift18",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input ena,\n  input [1:0] amount,\n  input [63:0] data,\n  output reg [63:0] q\n);\n\n  always @(posedge clk) begin\n    if (load)\n      q <= data;\n    else if (ena) case (amount)\n      2'b00: q <= {q[62:0], 1'b0};\n      2'b01: q <= {q[55:0], 8'b0};\n      2'b10: q <= {q[63], q[63:1]};\n      2'b11: q <= {{8{q[63]}}, q[63:8]};\n      default: q <= 64'hx;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a 64-bit synchronous register with multiple functions. On a rising clock edge, if `load` is high, the register `q` is loaded with the input `data`. If `load` is low and `ena` is high, the module performs a shift operation on `q` based on the `amount` input, supporting logical left shifts and arithmetic right shifts by 1 or 8 bits."
+  },
+  {
+    "task_id": "Prob116_m2014_q3",
+    "rtl": "module TopModule (\n  input [3:0] x,\n  output logic f\n);\n\n  always_comb begin\n    case (x)\n      4'h0: f = 1'bx;\n      4'h1: f = 1'bx;\n      4'h2: f = 0;\n      4'h3: f = 1'bx;\n      4'h4: f = 1;\n      4'h5: f = 1'bx;\n      4'h6: f = 1;\n      4'h7: f = 0;\n      4'h8: f = 0;\n      4'h9: f = 0;\n      4'ha: f = 1'bx;\n      4'hb: f = 1;\n      4'hc: f = 1;\n      4'hd: f = 1'bx;\n      4'he: f = 1;\n      4'hf: f = 1'bx;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a combinational logic circuit. It takes a 4-bit input `x` and produces a single-bit output `f`. The module uses a `case` statement to act as a lookup table, assigning the output `f` a specific value of 0, 1, or 'x' (don't care) for each of the 16 possible values of the input `x`."
+  },
+  {
+    "task_id": "Prob117_circuit9",
+    "rtl": "module TopModule (\n  input clk,\n  input a,\n  output reg [2:0] q\n);\n\n  always @(posedge clk)\n    if (a)\n      q <= 4;\n    else if (q == 6)\n      q <= 0;\n    else\n      q <= q + 1'b1;\n\nendmodule",
+    "generated_spec": "The Verilog module `TopModule` implements a 3-bit synchronous counter with a synchronous load. On each rising clock edge, if the input `a` is high, the output `q` is loaded with the value 4. If `a` is low, `q` increments, rolling over from 6 back to 0, effectively creating a modulo-7 counter."
+  },
+  {
+    "task_id": "Prob118_history_shift",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input predict_valid,\n  input predict_taken,\n  output logic [31:0] predict_history,\n\n  input train_mispredicted,\n  input train_taken,\n  input [31:0] train_history\n);\n\n  always@(posedge clk, posedge areset)\n    if (areset) begin\n      predict_history = 0;\n        end  else begin\n      if (train_mispredicted)\n        predict_history <= {train_history, train_taken};\n      else if (predict_valid)\n        predict_history <= {predict_history, predict_taken};\n    end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a 32-bit branch prediction history register. On each clock cycle, it speculatively updates the `predict_history` by shifting in the new prediction outcome (`predict_taken`) when `predict_valid` is high. If a branch misprediction occurs, the register is corrected by loading a new value based on the `train_history` and the actual branch outcome (`train_taken`). The register can also be asynchronously reset to zero."
+  },
+  {
+    "task_id": "Prob119_fsm3",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input areset,\n  output out\n);\n\n  parameter A=0, B=1, C=2, D=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  always_comb begin\n  case (state)\n    A: next = in ? B : A;\n    B: next = in ? B : C;\n    C: next = in ? D : A;\n    D: next = in ? B : C;\n  endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= A;\n      else state <= next;\n  end\n\n  assign out = (state==D);\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a four-state Moore finite state machine (FSM). The FSM transitions between states (A, B, C, D) on the rising edge of the clock based on the `in` signal, and it can be returned to the initial state 'A' with an asynchronous reset. The output `out` is asserted high only when the machine is in state 'D', indicating it has detected the input sequence \"101\"."
+  },
+  {
+    "task_id": "Prob120_fsm3s",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input reset,\n  output out\n);\n\n  parameter A=0, B=1, C=2, D=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  always_comb begin\n    case (state)\n      A: next = in ? B : A;\n      B: next = in ? B : C;\n      C: next = in ? D : A;\n      D: next = in ? B : C;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= A;\n      else state <= next;\n  end\n\n  assign out = (state==D);\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a synchronous finite state machine (FSM) with four states (A, B, C, and D). On each rising clock edge, the FSM transitions to a new state based on the current state and the value of the `in` signal. The output `out` is asserted high only when the machine is in state `D`, and the `reset` input forces the FSM back to its initial state `A`."
+  },
+  {
+    "task_id": "Prob121_2014_q3bfsm",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input x,\n  output reg z\n);\n\n  parameter A=0, B=1, C=2, D=3, E=4;\n  reg [2:0] state, next;\n\n  always @(posedge clk) begin\n    if (reset) state <= A;\n    else state <= next;\n  end\n\n  always_comb begin\n    case (state)\n      A: next = x ? B : A;\n      B: next = x ? E : B;\n      C: next = x ? B : C;\n      D: next = x ? C : B;\n      E: next = x ? E : D;\n      default: next = 'x;\n    endcase\n  end\n\n  assign z = (state == D) || (state == E);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a synchronous Finite State Machine (FSM) with five states (A, B, C, D, E). The FSM transitions between states on the positive edge of the clock based on the current state and the value of the input `x`. The output `z` is asserted high whenever the machine is in either state `D` or state `E`, and a reset signal initializes the FSM to state `A`."
+  },
+  {
+    "task_id": "Prob122_kmap4",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output reg out\n);\n\n  always @(*) begin\n    case({a,b,c,d})\n      4'h0: out = 0;\n      4'h1: out = 1;\n      4'h3: out = 0;\n      4'h2: out = 1;\n      4'h4: out = 1;\n      4'h5: out = 0;\n      4'h7: out = 1;\n      4'h6: out = 0;\n      4'hc: out = 0;\n      4'hd: out = 1;\n      4'hf: out = 0;\n      4'he: out = 1;\n      4'h8: out = 1;\n      4'h9: out = 0;\n      4'hb: out = 1;\n      4'ha: out = 0;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a 4-input combinatorial logic circuit. It takes four single-bit inputs (`a`, `b`, `c`, `d`) and uses a `case` statement to function as a complete truth table. The resulting logic is equivalent to a 4-input XOR gate, where the output `out` is set to 1 only when an odd number of inputs are high."
+  },
+  {
+    "task_id": "Prob123_bugs_addsubz",
+    "rtl": "module TopModule (\n  input do_sub,\n  input [7:0] a,\n  input [7:0] b,\n  output reg [7:0] out,\n  output reg result_is_zero\n);\n\n  always @(*) begin\n    case (do_sub)\n      0: out = a + b;\n      1: out = a - b;\n    endcase\n    result_is_zero = (out == 0);\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a simple 8-bit adder/subtractor. It takes two 8-bit numbers, `a` and `b`, and a control signal `do_sub`. If `do_sub` is 0, it calculates `a + b`; if `do_sub` is 1, it calculates `a - b`, placing the result in the `out` register. Additionally, it sets the `result_is_zero` output to 1 if the final result is zero."
+  },
+  {
+    "task_id": "Prob124_rule110",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [511:0] data,\n  output reg [511:0] q\n);\n\n  always @(posedge clk) begin\n    if (load)\n      q <= data;\n    else begin\n      q <=\n      ~((q[$bits(q)-1:1] & q[$bits(q)-1:0] & {q[$bits(q)-2:0], 1'b0}) |\n      (~q[$bits(q)-1:1] & ~q[$bits(q)-1:0] & ~{q[$bits(q)-2:0], 1'b0}) |\n      (q[$bits(q)-1:1] & ~q[$bits(q)-1:0] & ~{q[$bits(q)-2:0], 1'b0}) )\n      ;\n    end\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` which implements a 512-bit register with two modes of operation. When the `load` input is high, the register performs a parallel load from the `data` input. When `load` is low, the module behaves as a one-dimensional cellular automaton, where each bit is updated on every clock cycle according to Wolfram's Rule 110, based on its own value and the values of its immediate neighbors."
+  },
+  {
+    "task_id": "Prob125_kmap3",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output reg out\n);\n\n  always @(*) begin\n    case({a,b,c,d})\n      4'h0: out = 0;\n      4'h1: out = 0;\n      4'h3: out = 1;\n      4'h2: out = 1;\n      4'h4: out = 1'bx;\n      4'h5: out = 0;\n      4'h7: out = 0;\n      4'h6: out = 0;\n      4'hc: out = 1;\n      4'hd: out = 1'bx;\n      4'hf: out = 1;\n      4'he: out = 1;\n      4'h8: out = 1;\n      4'h9: out = 1'bx;\n      4'hb: out = 1;\n      4'ha: out = 1;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a 4-input combinational logic circuit. It takes four 1-bit inputs (`a`, `b`, `c`, `d`) and uses a `case` statement to function as a 4-input lookup table (LUT). Based on the 16 possible combinations of the inputs, it assigns a specific value of 0, 1, or 'x' (don't care) to the single output `out`."
+  },
+  {
+    "task_id": "Prob126_circuit6",
+    "rtl": "module TopModule (\n  input [2:0] a,\n  output reg [15:0] q\n);\n\n  always @(*)\n    case (a)\n      0: q = 4658;\n      1: q = 44768;\n      2: q = 10196;\n      3: q = 23054;\n      4: q = 8294;\n      5: q = 25806;\n      6: q = 50470;\n      7: q = 12057;\n    endcase\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a simple combinatorial circuit that functions as a Read-Only Memory (ROM). It uses the 3-bit input `a` as an address to select one of eight predefined 16-bit constant values. The selected constant is then assigned to the 16-bit output `q`."
+  },
+  {
+    "task_id": "Prob127_lemmings1",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input bump_left,\n  input bump_right,\n  output walk_left,\n  output walk_right\n);\n\n  parameter WL=0, WR=1;\n  reg state;\n  reg next;\n\n  always_comb begin\n    case (state)\n      WL: next = bump_left ? WR : WL;\n      WR: next = bump_right ? WL: WR;\n    endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= WL;\n      else state <= next;\n  end\n\n  assign walk_left = (state==WL);\n  assign walk_right = (state==WR);\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a simple two-state finite state machine. The machine controls two outputs, `walk_left` and `walk_right`, to model an object's movement. Upon reset, it begins in the \"walk left\" state and will switch to the \"walk right\" state if a `bump_left` input is detected; similarly, it switches from \"walk right\" to \"walk left\" upon a `bump_right` input."
+  },
+  {
+    "task_id": "Prob128_fsm_ps2",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] in,\n  input reset,\n  output done\n);\n\n  parameter BYTE1=0, BYTE2=1, BYTE3=2, DONE=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  wire in3 = in[3];\n\n  always_comb begin\n    case (state)\n      BYTE1: next = in3 ? BYTE2 : BYTE1;\n      BYTE2: next = BYTE3;\n      BYTE3: next = DONE;\n      DONE: next = in3 ? BYTE2 : BYTE1;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= BYTE1;\n      else state <= next;\n  end\n\n  assign done = (state==DONE);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a simple four-state finite state machine (FSM). Upon reset, the FSM waits in the `BYTE1` state until the fourth bit of the input (`in[3]`) is high. Once this condition is met, it sequences through the `BYTE2` and `BYTE3` states on subsequent clock cycles, finally asserting the `done` output signal when it reaches the `DONE` state."
+  },
+  {
+    "task_id": "Prob129_ece241_2013_q8",
+    "rtl": "module TopModule (\n  input clk,\n  input aresetn,\n  input x,\n  output reg z\n);\n\n  parameter S=0, S1=1, S10=2;\n  reg[1:0] state, next;\n\n  always@(posedge clk, negedge aresetn)\n    if (!aresetn)\n      state <= S;\n    else\n      state <= next;\n\n  always_comb begin\n    case (state)\n      S: next = x ? S1 : S;\n      S1: next = x ? S1 : S10;\n      S10: next = x ? S1 : S;\n      default: next = 'x;\n    endcase\n  end\n\n  always_comb begin\n    case (state)\n      S: z = 0;\n      S1: z = 0;\n      S10: z = x;\n      default: z = 'x;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a synchronous finite state machine (FSM) with an active-low asynchronous reset. The FSM is designed to detect the input sequence \"10\" on the single-bit input `x`. After detecting the \"10\" sequence, the output `z` will be asserted high for one clock cycle only if the next input bit (`x`) is a '1'."
+  },
+  {
+    "task_id": "Prob130_circuit5",
+    "rtl": "module TopModule (\n  input [3:0] a,\n  input [3:0] b,\n  input [3:0] c,\n  input [3:0] d,\n  input [3:0] e,\n  output reg [3:0] q\n);\n\n  always @(*)\n    case (c)\n      0: q = b;\n      1: q = e;\n      2: q = a;\n      3: q = d;\n      default: q = 4'hf;\n    endcase\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a 4-bit multiplexer-like circuit. It uses the 4-bit input `c` as a selector to route one of the four other 4-bit inputs (`a`, `b`, `d`, or `e`) to the 4-bit output `q`. If the selector `c` is not one of the specified cases (0, 1, 2, or 3), the output `q` defaults to all ones (`4'hf`)."
+  },
+  {
+    "task_id": "Prob131_mt2015_q4",
+    "rtl": "module TopModule (\n  input x,\n  input y,\n  output z\n);\n\n  assign z = x|~y;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` with two single-bit inputs, `x` and `y`, and one single-bit output, `z`. The module implements a simple combinational logic function. The output `z` is continuously assigned the result of the bitwise OR operation between input `x` and the bitwise NOT of input `y`."
+  },
+  {
+    "task_id": "Prob132_always_if2",
+    "rtl": "module TopModule (\n  input cpu_overheated,\n  output reg shut_off_computer,\n  input arrived,\n  input gas_tank_empty,\n  output reg keep_driving\n);\n\n  always @(*) begin\n    if (cpu_overheated)\n      shut_off_computer = 1;\n    else\n      shut_off_computer = 0;\n  end\n\n  always @(*) begin\n    if (~arrived)\n      keep_driving = !gas_tank_empty;\n    else\n      keep_driving = 1'b0;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes two separate pieces of combinational logic. First, it asserts the `shut_off_computer` output if the `cpu_overheated` input is high. Second, it asserts the `keep_driving` output only when the `arrived` input is false and the `gas_tank_empty` input is also false."
+  },
+  {
+    "task_id": "Prob133_2014_q3fsm",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input s,\n  input w,\n  output reg z\n);\n\n  parameter A=0, B=1, C=2, S10=3, S11=4, S20=5, S21=6, S22=7;\n  reg [2:0] state, next;\n\n  always @(posedge clk) begin\n    if (reset) state <= A;\n    else state <= next;\n  end\n\n  always_comb begin\n    case (state)\n      A: next = s ? B : A;\n      B: next = w ? S11 : S10;\n      C: next = w ? S11 : S10;\n      S10: next = w ? S21 : S20;\n      S11: next = w ? S22 : S21;\n      S20: next = B;\n      S21: next = w ? C : B;\n      S22: next = w ? B : C;\n      default: next = 'x;\n    endcase\n  end\n\n  assign z = (state == C);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a synchronous Finite State Machine (FSM) with eight states. The FSM transitions between states on the rising edge of the clock based on the inputs `s` and `w`, and it can be reset to an initial state `A`. The single output `z` is a Moore-type output that is asserted high only when the machine is in state `C`."
+  },
+  {
+    "task_id": "Prob134_2014_q3c",
+    "rtl": "module TopModule (\n  input clk,\n  input x,\n  input [2:0] y,\n  output reg Y0,\n  output reg z\n);\n\n  always_comb begin\n    case ({y[2:0], x})\n      4'h0: Y0 = 0;\n      4'h1: Y0 = 1;\n      4'h2: Y0 = 1;\n      4'h3: Y0 = 0;\n      4'h4: Y0 = 0;\n      4'h5: Y0 = 1;\n      4'h6: Y0 = 1;\n      4'h7: Y0 = 0;\n      4'h8: Y0 = 1;\n      4'h9: Y0 = 0;\n      default: Y0 = 1'bx;\n    endcase\n\n    case (y[2:0])\n      3'h0: z = 0;\n      3'h1: z = 0;\n      3'h2: z = 0;\n      3'h3: z = 1;\n      3'h4: z = 1;\n      default: z = 1'bx;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes a purely combinational logic circuit. It uses two `case` statements to define its outputs, `Y0` and `z`, based on its inputs. The output `Y0` is determined by the combined values of the 3-bit input `y` and the 1-bit input `x`, while the output `z` depends only on the value of the input `y`."
+  },
+  {
+    "task_id": "Prob135_m2014_q6b",
+    "rtl": "module TopModule (\n  input [2:0] y,\n  input w,\n  output reg Y1\n);\n\n  always_comb begin\n    case ({y, w})\n      4'h0: Y1 = 1'b0;\n      4'h1: Y1 = 1'b0;\n      4'h2: Y1 = 1'b1;\n      4'h3: Y1 = 1'b1;\n      4'h4: Y1 = 1'b0;\n      4'h5: Y1 = 1'b1;\n      4'h6: Y1 = 1'b0;\n      4'h7: Y1 = 1'b0;\n      4'h8: Y1 = 1'b0;\n      4'h9: Y1 = 1'b1;\n      4'ha: Y1 = 1'b1;\n      4'hb: Y1 = 1'b1;\n      default: Y1 = 1'bx;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code defines a combinational logic module named `TopModule`. It takes a 3-bit input `y` and a 1-bit input `w`, concatenates them into a 4-bit value, and uses a `case` statement to function as a lookup table. Based on this 4-bit input, the module sets the single-bit output `Y1` to a specific predefined value of 1 or 0."
+  },
+  {
+    "task_id": "Prob136_m2014_q6",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input w,\n  output z\n);\n\n  parameter A=0, B=1, C=2, D=3, E=4, F=5;\n  reg [2:0] state, next;\n\n  always @(posedge clk)\n    if (reset)\n      state <= A;\n    else\n      state <= next;\n\n  always_comb begin\n    case(state)\n      A: next = w ? A : B;\n      B: next = w ? D : C;\n      C: next = w ? D : E;\n      D: next = w ? A : F;\n      E: next = w ? D : E;\n      F: next = w ? D : C;\n      default: next = 'x;\n    endcase\n  end\n\n  assign z = (state == E || state == F);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a synchronous Moore-type Finite State Machine (FSM). The FSM has six states (A-F) and transitions between them on the rising edge of the clock based on the current state and the input `w`. The output `z` is asserted high whenever the machine is in state E or state F, and a reset signal will force the FSM to its initial state A."
+  },
+  {
+    "task_id": "Prob137_fsm_serial",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input reset,\n  output done\n);\n\n  parameter B0=0, B1=1, B2=2, B3=3, B4=4, B5=5, B6=6, B7=7, START=8, STOP=9, DONE=10, ERR=11;\n  reg [3:0] state;\n  reg [3:0] next;\n\n  always_comb begin\n    case (state)\n      START: next = in ? START : B0;  // start bit is 0\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = B4;\n      B4: next = B5;\n      B5: next = B6;\n      B6: next = B7;\n      B7: next = STOP;\n      STOP: next = in ? DONE : ERR;  // stop bit is 1. Idle state is 1.\n      DONE: next = in ? START : B0;\n      ERR: next = in ? START : ERR;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= START;\n      else state <= next;\n  end\n\n  assign done = (state==DONE);\n\nendmodule",
+    "generated_spec": "Based on the provided Verilog code, here is a description of what it does:\n\nThe Verilog module `TopModule` implements a finite state machine that recognizes a simple serial data frame. It waits for a start bit (when the `in` signal goes low), sequences through eight states representing data bits, and then checks for a stop bit (when `in` is high). If the frame is received correctly, it briefly enters a `DONE` state and asserts the `done` output to signal a successful reception."
+  },
+  {
+    "task_id": "Prob138_2012_q2fsm",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input w,\n  output z\n);\n\n  parameter A=0,B=1,C=2,D=3,E=4,F=5;\n  reg[2:0] state, next;\n\n  always @(posedge clk)\n    if (reset) state <= A;\n    else state <= next;\n\n  always_comb begin\n    case (state)\n      A: next = w ? B : A;\n      B: next = w ? C : D;\n      C: next = w ? E : D;\n      D: next = w ? F : A;\n      E: next = w ? E : D;\n      F: next = w ? C : D;\n      default: next = 'x;\n    endcase\n  end\n\n  assign z = (state == E) || (state == F);\n\nendmodule",
+    "generated_spec": "This Verilog code, in a module named `TopModule`, implements a synchronous Moore-type Finite State Machine (FSM). The FSM has six states (A-F) and transitions between them on each positive clock edge based on the input `w`. The output `z` is asserted high whenever the machine is in state `E` or state `F`, and the entire machine can be reset to state `A`."
+  },
+  {
+    "task_id": "Prob139_2013_q2bfsm",
+    "rtl": "module TopModule (\n  input clk,\n  input resetn,\n  input x,\n  input y,\n  output f,\n  output g\n);\n\n  parameter A=0, B=1, S0=2, S1=3, S10=4, G1=5, G2=6, P0=7, P1=8;\n  reg [3:0] state, next;\n\n  always @(posedge clk) begin\n    if (~resetn) state <= A;\n    else state <= next;\n  end\n\n  always_comb begin\n    case (state)\n      A: next = B;\n      B: next = S0;\n      S0: next = x ? S1 : S0;\n      S1: next = x ? S1 : S10;\n      S10: next = x? G1 : S0;\n      G1: next = y ? P1 : G2;\n      G2: next = y ? P1 : P0;\n      P0: next = P0;\n      P1: next = P1;\n      default: next = 'x;\n    endcase\n  end\n\n  assign f = (state == B);\n  assign g = (state == G1) || (state == G2) || (state == P1);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` which implements a synchronous finite state machine (FSM). Upon reset, it briefly pulses the output `f` high for one clock cycle. The FSM then waits to detect a specific sequence on input `x` (a `1`, then a `0`, then a `1`), at which point it asserts output `g`. The machine then uses the `y` input to decide whether `g` should remain asserted or be turned off permanently until the next system reset."
+  },
+  {
+    "task_id": "Prob140_fsm_hdlc",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input in,\n  output disc,\n  output flag,\n  output err\n);\n\n  parameter [3:0] S0=0, S1=1, S2=2, S3=3, S4=4, S5=5, S6=6, SERR=7, SDISC=8, SFLAG=9;\n  reg [3:0] state, next;\n\n  assign disc = state == SDISC;\n  assign flag = state == SFLAG;\n  assign err = state == SERR;\n\n  always @(posedge clk) begin\n    case (state)\n      S0: state <= in ? S1 : S0;\n      S1: state <= in ? S2 : S0;\n      S2: state <= in ? S3 : S0;\n      S3: state <= in ? S4 : S0;\n      S4: state <= in ? S5 : S0;\n      S5: state <= in ? S6 : SDISC;\n      S6: state <= in ? SERR : SFLAG;\n      SERR: state <= in ? SERR : S0;\n      SFLAG: state <= in ? S1 : S0;\n      SDISC: state <= in ? S1 : S0;\n      default: state <= 'x;\n    endcase\n\n    if (reset) state <= S0;\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code describes a synchronous Finite State Machine (FSM) named `TopModule` that acts as a sequence detector. It monitors the input `in` on every clock cycle to find specific bit patterns. The module asserts the `disc` output upon detecting the sequence `111110`, the `flag` output for `1111110`, and the `err` output if it sees seven or more consecutive ones (`1111111`)."
+  },
+  {
+    "task_id": "Prob141_count_clock",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input ena,\n  output reg pm,\n  output reg [7:0] hh,\n  output reg [7:0] mm,\n  output reg [7:0] ss\n);\n\n  wire [6:0] enable = {\n    {hh[7:0],mm[7:0],ss[7:0]}==24'h115959,\n    {hh[3:0],mm[7:0],ss[7:0]}==20'h95959,\n    {mm[7:0],ss[7:0]}==16'h5959,\n    {mm[3:0],ss[7:0]}==12'h959,\n    ss[7:0]==8'h59,\n    ss[3:0] == 4'h9,\n    1'b1};\n\n  always @(posedge clk)\n    if (reset)\n      {pm,hh,mm,ss} <= 25'h0120000;\n    else if (ena) begin\n      if (enable[0] && ss[3:0] == 9) ss[3:0] <= 0;\n      else if (enable[0]) ss[3:0] <= ss[3:0] + 1;\n\n      if (enable[1] && ss[7:4] == 4'h5) ss[7:4] <= 0;\n      else if (enable[1]) ss[7:4] <= ss[7:4] + 1;\n\n      if (enable[2] && mm[3:0] == 9) mm[3:0] <= 0;\n      else if (enable[2]) mm[3:0] <= mm[3:0] + 1;\n\n      if (enable[3] && mm[7:4] == 4'h5) mm[7:4] <= 0;\n      else if (enable[3]) mm[7:4] <= mm[7:4] + 1;\n\n      if (enable[4] && hh[3:0] == 4'h9) hh[3:0] <= 0;\n      else if (enable[4]) hh[3:0] <= hh[3:0] + 1;\n\n      if (enable[4] && hh[7:0] == 8'h12) hh[7:0] <= 8'h1;\n      else if (enable[5]) hh[7:4] <= hh[7:4] + 1;\n\n      if (enable[6]) pm <= ~pm;\n    end\n\nendmodule",
+    "generated_spec": "The `TopModule` module implements a 12-hour digital clock using Binary Coded Decimal (BCD) format for its outputs: `hh` (hours), `mm` (minutes), and `ss` (seconds), plus a `pm` indicator. When enabled, the clock increments every second, correctly handling rollovers from 59 to 00 and from 12:59:59 to 1:00:00. A reset signal initializes the time to 12:00:00."
+  },
+  {
+    "task_id": "Prob142_lemmings2",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input bump_left,\n  input bump_right,\n  input ground,\n  output walk_left,\n  output walk_right,\n  output aaah\n);\n\n  parameter WL=0, WR=1, FALLL=2, FALLR=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  always_comb begin\n    case (state)\n      WL: next = ground ? (bump_left ? WR : WL) : FALLL;\n      WR: next = ground ? (bump_right ? WL: WR) : FALLR;\n      FALLL: next = ground ? WL : FALLL;\n      FALLR: next = ground ? WR : FALLR;\n    endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= WL;\n      else state <= next;\n  end\n\n  assign walk_left = (state==WL);\n  assign walk_right = (state==WR);\n  assign aaah = (state == FALLL) || (state == FALLR);\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a finite state machine to control a simple walking robot. The robot walks left or right, turning around when it detects a \"bump\" on either side. If the `ground` sensor goes low, it enters a \"falling\" state and activates the `aaah` output until it lands on the ground again, at which point it resumes walking."
+  },
+  {
+    "task_id": "Prob143_fsm_onehot",
+    "rtl": "module TopModule (\n  input in,\n  input [9:0] state,\n  output [9:0] next_state,\n  output out1,\n  output out2\n);\n\n  assign out1 = state[8] | state[9];\n  assign out2 = state[7] | state[9];\n\n  assign next_state[0] = !in && (|state[4:0] | state[7] | state[8] | state[9]);\n  assign next_state[1] = in && (state[0] | state[8] | state[9]);\n  assign next_state[2] = in && state[1];\n  assign next_state[3] = in && state[2];\n  assign next_state[4] = in && state[3];\n  assign next_state[5] = in && state[4];\n  assign next_state[6] = in && state[5];\n  assign next_state[7] = in && (state[6] | state[7]);\n  assign next_state[8] = !in && state[5];\n  assign next_state[9] = !in && state[6];\n\nendmodule",
+    "generated_spec": "The Verilog module `TopModule` describes a purely combinational logic circuit, likely representing the next-state and output logic of a finite state machine. It takes a 10-bit `state` and a single input `in` to calculate a 10-bit `next_state`. Additionally, it generates two outputs, `out1` and `out2`, by performing logical OR operations on specific bits of the current `state`."
+  },
+  {
+    "task_id": "Prob144_conwaylife",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [255:0] data,\n  output reg [255:0] q\n);\n\n  logic [323:0] q_pad;\n  always@(*) begin\n    for (int i=0;i<16;i++)\n      q_pad[18*(i+1)+1 +: 16] = q[16*i +: 16];\n    q_pad[1 +: 16] = q[16*15 +: 16];\n    q_pad[18*17+1 +: 16] = q[0 +: 16];\n\n    for (int i=0; i<18; i++) begin\n      q_pad[i*18] = q_pad[i*18+16];\n      q_pad[i*18+17] = q_pad[i*18+1];\n    end\n  end\n\n  always @(posedge clk) begin\n    for (int i=0;i<16;i++)\n    for (int j=0;j<16;j++) begin\n      q[i*16+j] <=\n        ((q_pad[(i+1)*18+j+1 -1+18] + q_pad[(i+1)*18+j+1 +18] + q_pad[(i+1)*18+j+1 +1+18] +\n        q_pad[(i+1)*18+j+1 -1]                                + q_pad[(i+1)*18+j+1+1] +\n        q_pad[(i+1)*18+j+1 -1-18]   + q_pad[(i+1)*18+j+1 -18] + q_pad[(i+1)*18+j+1 +1-18]) & 3'h7 | q[i*16+j]) == 3'h3;\n    end\n\n    if (load)\n      q <= data;\n\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements Conway's Game of Life on a 16x16 grid. The 256-bit register `q` represents the grid's state, which is updated on each clock cycle according to the game's rules (survival with 2-3 neighbors, birth with 3 neighbors). The design features a toroidal, or \"wrapping,\" boundary, where the edges of the grid connect to the opposite sides. A new pattern can be synchronously loaded into the grid using the `load` and `data` inputs."
+  },
+  {
+    "task_id": "Prob145_circuit8",
+    "rtl": "module TopModule (\n  input clock,\n  input a,\n  output reg p,\n  output reg q\n);\n\n  always @(negedge clock)\n    q <= a;\n\n  always @(*)\n    if (clock)\n      p = a;\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements two different types of storage elements. The output `q` is a D-type flip-flop that captures the value of input `a` on the falling edge of the `clock`. The output `p` is a transparent latch that continuously follows the input `a` when the `clock` is high and holds its value when the `clock` is low."
+  },
+  {
+    "task_id": "Prob146_fsm_serialdata",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input reset,\n  output [7:0] out_byte,\n  output done\n);\n\n  parameter B0=0, B1=1, B2=2, B3=3, B4=4, B5=5, B6=6, B7=7, START=8, STOP=9, DONE=10, ERR=11;\n  reg [3:0] state;\n  reg [3:0] next;\n\n  reg [9:0] byte_r;\n\n  always_comb begin\n    case (state)\n      START: next = in ? START : B0;  // start bit is 0\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = B4;\n      B4: next = B5;\n      B5: next = B6;\n      B6: next = B7;\n      B7: next = STOP;\n      STOP: next = in ? DONE : ERR;  // stop bit is 1. Idle state is 1.\n      DONE: next = in ? START : B0;\n      ERR: next = in ? START : ERR;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= START;\n      else state <= next;\n  end\n\n  always @(posedge clk) begin\n    byte_r <= {in, byte_r[9:1]};\n  end\n\n  assign done = (state==DONE);\n  assign out_byte = done ? byte_r[8:1] : 8'hx;\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that functions as a simple serial data receiver. It uses a state machine to detect a start bit (a '0'), serially sample 8 data bits from the `in` port on subsequent clock cycles, and then check for a stop bit (a '1'). Upon successful reception of a full byte, it asserts the `done` signal and provides the assembled 8-bit parallel data on the `out_byte` output."
+  },
+  {
+    "task_id": "Prob147_circuit10",
+    "rtl": "module TopModule (\n  input clk,\n  input a,\n  input b,\n  output q,\n  output state\n);\n\n  reg c;\n  always @(posedge clk)\n    c <= a&b | a&c | b&c;\n\n  assign q = a^b^c;\n  assign state = c;\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, implements a serial full adder. On each positive clock edge, it adds the two single-bit inputs, `a` and `b`, with a carry-in bit `c` from the previous cycle. The resulting sum is assigned to the output `q`, and the new carry-out is stored back into the register `c` for the next operation, which is also exposed as the `state` output."
+  },
+  {
+    "task_id": "Prob148_2013_q2afsm",
+    "rtl": "module TopModule (\n  input clk,\n  input resetn,\n  input  [2:0] r,\n  output [2:0] g\n);\n\n  parameter A=0, B=1, C=2, D=3;\n  reg [1:0] state, next;\n\n  always @(posedge clk) begin\n    if (~resetn) state <= A;\n    else state <= next;\n  end\n\n  always@(state,r) begin\n    case (state)\n      A: if (r[0]) next = B;\n         else if (r[1]) next = C;\n         else if (r[2]) next = D;\n         else next = A;\n      B: next = r[0] ? B : A;\n      C: next = r[1] ? C : A;\n      D: next = r[2] ? D : A;\n      default: next = 'x;\n    endcase\n  end\n\n  assign g[0] = (state == B);\n  assign g[1] = (state == C);\n  assign g[2] = (state == D);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a four-state finite state machine (FSM). The FSM transitions from its initial state 'A' to state 'B', 'C', or 'D' based on a prioritized check of the 3-bit input `r`. It remains in an active state (B, C, or D) as long as the corresponding input bit is high, otherwise it returns to state 'A'. The 3-bit output `g` indicates which of these active states the machine is currently in."
+  },
+  {
+    "task_id": "Prob149_ece241_2013_q4",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input [2:0] s,\n  output reg fr2,\n  output reg fr1,\n  output reg fr0,\n  output reg dfr\n);\n\n  parameter A2=0, B1=1, B2=2, C1=3, C2=4, D1=5;\n  reg [2:0] state, next;\n\n  always @(posedge clk) begin\n    if (reset) state <= A2;\n    else state <= next;\n  end\n\n  always@(*) begin\n    case (state)\n      A2: next = s[0] ? B1 : A2;\n      B1: next = s[1] ? C1 : (s[0] ? B1 : A2);\n      B2: next = s[1] ? C1 : (s[0] ? B2 : A2);\n      C1: next = s[2] ? D1 : (s[1] ? C1 : B2);\n      C2: next = s[2] ? D1 : (s[1] ? C2 : B2);\n      D1: next = s[2] ? D1 : C2;\n      default: next = 'x;\n    endcase\n  end\n  reg [3:0] fr;\n  assign {fr2, fr1, fr0, dfr} = fr;\n  always_comb begin\n    case (state)\n      A2: fr = 4'b1111;\n      B1: fr = 4'b0110;\n      B2: fr = 4'b0111;\n      C1: fr = 4'b0010;\n      C2: fr = 4'b0011;\n      D1: fr = 4'b0000;\n      default: fr = 'x;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that implements a synchronous Moore-type Finite State Machine (FSM). The FSM transitions between six defined states based on the 3-bit input `s` on each rising edge of the clock. The four outputs (`fr2`, `fr1`, `fr0`, `dfr`) are determined solely by the machine's current state, and an active `reset` signal forces the FSM into its initial state."
+  },
+  {
+    "task_id": "Prob150_review2015_fsmonehot",
+    "rtl": "module TopModule (\n  input d,\n  input done_counting,\n  input ack,\n  input [9:0] state, // 10-bit one-hot current state\n  output B3_next,\n  output S_next,\n  output S1_next,\n  output Count_next,\n  output Wait_next,\n  output done,\n  output counting,\n  output shift_ena\n);\n\n  parameter S=0, S1=1, S11=2, S110=3, B0=4, B1=5, B2=6, B3=7, Count=8, Wait=9;\n\n  assign B3_next = state[B2];\n  assign S_next = state[S]&~d | state[S1]&~d | state[S110]&~d | state[Wait]&ack;\n  assign S1_next = state[S]&d;\n  assign Count_next = state[B3] | state[Count]&~done_counting;\n  assign Wait_next = state[Count]&done_counting | state[Wait]&~ack;\n\n  assign done = state[Wait];\n  assign counting = state[Count];\n  assign shift_ena = |state[B3:B0];\n\nendmodule",
+    "generated_spec": "This Verilog module, named `TopModule`, describes the combinational logic for a finite state machine (FSM). It takes the current 10-bit one-hot `state` and several inputs to calculate the signals for the next state (e.g., `S_next`, `Count_next`). Based on the current state, it also generates status and control outputs like `done`, `counting`, and `shift_ena`."
+  },
+  {
+    "task_id": "Prob151_review2015_fsm",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input data,\n  output reg shift_ena,\n  output reg counting,\n  input done_counting,\n  output reg done,\n  input ack\n);\n\n  typedef enum logic[3:0] {\n    S, S1, S11, S110, B0, B1, B2, B3, Count, Wait\n  } States;\n\n  States state, next;\n\n  always_comb begin\n    case (state)\n      S: next = States'(data ? S1: S);\n      S1: next = States'(data ? S11: S);\n      S11: next = States'(data ? S11 : S110);\n      S110: next = States'(data ? B0 : S);\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = Count;\n      Count: next = States'(done_counting ? Wait : Count);\n      Wait: next = States'(ack ? S : Wait);\n      default: next = States'(4'bx);\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= S;\n    else state <= next;\n  end\n\n  always_comb begin\n    shift_ena = 0; counting = 0; done = 0;\n    if (state == B0 || state == B1 || state == B2 || state == B3)\n      shift_ena = 1;\n    if (state == Count)\n      counting = 1;\n    if (state == Wait)\n      done = 1;\n\n    if (|state === 1'bx) begin\n      {shift_ena, counting, done} = 'x;\n    end\n\n  end\n\nendmodule",
+    "generated_spec": "Based on the provided Verilog code, here is a description of what it does:\n\nThe Verilog module `TopModule` implements a finite state machine that waits to detect the specific serial input sequence `1100` on the `data` line. Upon detection, it asserts the `shift_ena` output for four clock cycles, then asserts the `counting` output until an external `done_counting` signal is received. Finally, it asserts its `done` output and waits for an `ack` signal before returning to its initial state to repeat the process."
+  },
+  {
+    "task_id": "Prob152_lemmings3",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input bump_left,\n  input bump_right,\n  input ground,\n  input dig,\n  output walk_left,\n  output walk_right,\n  output aaah,\n  output digging\n);\n\n  parameter WL=0, WR=1, FALLL=2, FALLR=3, DIGL=4, DIGR=5;\n  reg [2:0] state;\n  reg [2:0] next;\n\n  always_comb begin\n    case (state)\n      WL: if (!ground) next = FALLL;\n        else if (dig) next = DIGL;\n        else if (bump_left) next = WR;\n        else next = WL;\n      WR:\n        if (!ground) next = FALLR;\n        else if (dig) next = DIGR;\n        else if (bump_right) next = WL;\n        else next = WR;\n      FALLL: next = ground ? WL : FALLL;\n      FALLR: next = ground ? WR : FALLR;\n      DIGL: next = ground ? DIGL : FALLL;\n      DIGR: next = ground ? DIGR : FALLR;\n    endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= WL;\n      else state <= next;\n  end\n\n  assign walk_left = (state==WL);\n  assign walk_right = (state==WR);\n  assign aaah = (state == FALLL) || (state == FALLR);\n  assign digging = (state == DIGL) || (state == DIGR);\n\nendmodule",
+    "generated_spec": "This Verilog code defines a module named `TopModule` that implements a finite state machine, likely to control a character in a simple game. The character walks left or right until it hits a bump (turning around), reaches an edge (falls), or is commanded to dig. The outputs `walk_left`, `walk_right`, `aaah` (for falling), and `digging` are asserted to indicate the character's current action based on its state."
+  },
+  {
+    "task_id": "Prob153_gshare",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n\n  input predict_valid,\n  input [6:0] predict_pc,\n  output predict_taken,\n  output [6:0] predict_history,\n\n  input train_valid,\n  input train_taken,\n  input train_mispredicted,\n  input [6:0] train_history,\n  input [6:0] train_pc\n);\n\n  parameter n = 7;\n  logic [1:0] pht [2**n-1:0];\n\n  parameter [1:0] SNT = 0, LNT = 1, LT = 2, ST = 3;\n\n  logic [n-1:0] predict_history_r;\n  wire [n-1:0] predict_index = predict_history_r ^ predict_pc;\n  wire [n-1:0] train_index = train_history ^ train_pc;\n\n  always@(posedge clk, posedge areset)\n    if (areset) begin\n      for (integer i=0; i<2**n; i=i+1)\n        pht[i] = LNT;\n      predict_history_r = 0;\n        end  else begin\n      if (predict_valid)\n        predict_history_r <= {predict_history_r, predict_taken};\n      if(train_valid) begin\n        if(pht[train_index] < 3 && train_taken)\n          pht[train_index] <= pht[train_index] + 1;\n        else if(pht[train_index] > 0 && !train_taken)\n          pht[train_index] <= pht[train_index] - 1;\n        if (train_mispredicted)\n          predict_history_r <= {train_history, train_taken};\n      end\n    end\n\n  assign predict_taken = predict_valid ? pht[predict_index][1] : 1'bx;\n  assign predict_history = predict_valid ? predict_history_r : {n{1'bx}};\n\nendmodule",
+    "generated_spec": "Based on the provided Verilog code, here is a description of what it does:\n\nThe Verilog module `TopModule` implements a \"gshare\" branch predictor for a processor. It uses a Pattern History Table (PHT) of 2-bit saturating counters, indexed by an XOR of the program counter and a global history register, to predict if a branch will be taken. The module updates these counters based on the actual outcome of branches, allowing it to \"learn\" from past behavior and improve future prediction accuracy."
+  },
+  {
+    "task_id": "Prob154_fsm_ps2data",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] in,\n  input reset,\n  output [23:0] out_bytes,\n  output done\n);\n\n  parameter BYTE1=0, BYTE2=1, BYTE3=2, DONE=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  wire in3 = in[3];\n\n  always_comb begin\n    case (state)\n      BYTE1: next = in3 ? BYTE2 : BYTE1;\n      BYTE2: next = BYTE3;\n      BYTE3: next = DONE;\n      DONE: next = in3 ? BYTE2 : BYTE1;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= BYTE1;\n      else state <= next;\n  end\n\n  assign done = (state==DONE);\n\n  reg [23:0] out_bytes_r;\n  always @(posedge clk)\n    out_bytes_r <= {out_bytes_r[15:0], in};\n\n  // Implementations may vary: Allow user to do anything while the output\n  // doesn't have to be valid.\n\n  assign out_bytes = done ? out_bytes_r : 'x;\n\nendmodule",
+    "generated_spec": "The Verilog module `TopModule` implements a finite state machine that captures three consecutive 8-bit input bytes to create a 24-bit word. The capture process begins when the input bit `in[3]` is high, after which it takes three clock cycles to load the three bytes. Once the three bytes are collected, the module asserts the `done` signal and presents the 24-bit result on the `out_bytes` output."
+  },
+  {
+    "task_id": "Prob155_lemmings4",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input bump_left,\n  input bump_right,\n  input ground,\n  input dig,\n  output walk_left,\n  output walk_right,\n  output aaah,\n  output digging\n);\n\n  parameter WL=0, WR=1, FALLL=2, FALLR=3, DIGL=4, DIGR=5, DEAD=6;\n  reg [2:0] state;\n  reg [2:0] next;\n\n  reg [4:0] fall_counter;\n\n  always_comb begin\n    case (state)\n      WL: if (!ground) next = FALLL;\n        else if (dig) next = DIGL;\n        else if (bump_left) next = WR;\n        else next = WL;\n      WR:\n        if (!ground) next = FALLR;\n        else if (dig) next = DIGR;\n        else if (bump_right) next = WL;\n        else next = WR;\n      FALLL: next = ground ? (fall_counter >= 20 ? DEAD : WL) : FALLL;\n      FALLR: next = ground ? (fall_counter >= 20 ? DEAD : WR) : FALLR;\n      DIGL: next = ground ? DIGL : FALLL;\n      DIGR: next = ground ? DIGR : FALLR;\n      DEAD: next = DEAD;\n    endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= WL;\n      else state <= next;\n  end\n\n  always @(posedge clk) begin\n    if (state == FALLL || state == FALLR) begin\n      if (fall_counter < 20)\n        fall_counter <= fall_counter + 1'b1;\n    end\n    else\n      fall_counter <= 0;\n  end\n\n  assign walk_left = (state==WL);\n  assign walk_right = (state==WR);\n  assign aaah = (state == FALLL) || (state == FALLR);\n  assign digging = (state == DIGL) || (state == DIGR);\n\nendmodule",
+    "generated_spec": "Based on the provided Verilog code:\n\nThe `TopModule` module implements a finite state machine (FSM) that controls the behavior of a character, like one in a simple platformer game. The character walks left or right until it hits a bump, at which point it turns around. If it loses contact with the ground, it enters a falling state (\"aaah\"), and if the fall is too long (over 20 clock cycles), it will enter a \"dead\" state upon landing. The FSM also handles states for digging, with outputs indicating the character's current action."
+  },
+  {
+    "task_id": "Prob156_review2015_fancytimer",
+    "rtl": "module TopModule (\n  input wire clk,\n  input wire reset,\n  input wire data,\n  output wire [3:0] count,\n  output reg counting,\n  output reg done,\n  input wire ack\n);\n\n  typedef enum logic[3:0] {\n    S, S1, S11, S110, B0, B1, B2, B3, Count, Wait\n  } States;\n\n  States state, next;\n\n  reg shift_ena;\n  reg [9:0] fcount;\n  reg [3:0] scount;\n  wire done_counting = (scount == 0) && (fcount == 999);\n\n  always_comb begin\n    case (state)\n      S: next = States'(data ? S1: S);\n      S1: next = States'(data ? S11: S);\n      S11: next = States'(data ? S11 : S110);\n      S110: next = States'(data ? B0 : S);\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = Count;\n      Count: next = States'(done_counting ? Wait : Count);\n      Wait: next = States'(ack ? S : Wait);\n      default: next = States'(4'bx);\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= S;\n    else state <= next;\n  end\n\n  always_comb begin\n    shift_ena = 0; counting = 0; done = 0;\n    if (state == B0 || state == B1 || state == B2 || state == B3)\n      shift_ena = 1;\n    if (state == Count)\n      counting = 1;\n    if (state == Wait)\n      done = 1;\n\n    if (|state === 1'bx) begin\n      {shift_ena, counting, done} = 'x;\n    end\n  end\n\n  // Shift register\n  always @(posedge clk) begin\n    if (shift_ena)\n      scount <= {scount[2:0], data};\n    else if (counting && fcount == 999)\n      scount <= scount - 1'b1;\n  end\n\n  // Fast counter\n  always @(posedge clk)\n    if (!counting)\n      fcount <= 10'h0;\n    else if (fcount == 999)\n      fcount <= 10'h0;\n    else\n      fcount <= fcount + 1'b1;\n\n  assign count = counting ? scount : 'x;\n\nendmodule",
+    "generated_spec": "This Verilog code describes a module named `TopModule` that functions as a configurable timer controlled by a state machine. It first waits to detect a specific start sequence (`1101`) on the `data` input. After detection, it loads the next 4 bits of data as an initial value, then counts down for a duration determined by that value. Finally, it signals completion with the `done` flag and waits for an external `ack` signal before looking for a new start sequence."
+  }
+]
