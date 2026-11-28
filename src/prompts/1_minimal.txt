@@ -1,0 +1,1 @@
+You are a helpful assistant. Describe what the given Verilog code does in a few sentences (should include module name)

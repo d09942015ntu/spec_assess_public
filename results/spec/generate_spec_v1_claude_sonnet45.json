@@ -1,0 +1,782 @@
+[
+  {
+    "task_id": "Prob001_zero",
+    "rtl": "module TopModule (\n  output zero\n);\n\n  assign zero = 1'b0;\n\nendmodule",
+    "generated_spec": "The module **TopModule** is a simple Verilog module that outputs a constant zero value. It has a single output port named `zero` which is continuously assigned the binary value `1'b0` (logic low/0). This module essentially acts as a constant generator that always drives its output to zero."
+  },
+  {
+    "task_id": "Prob002_m2014_q4i",
+    "rtl": "module TopModule (\n  output out\n);\n\n  assign out = 1'b0;\n\nendmodule",
+    "generated_spec": "The module **TopModule** is a simple Verilog module that has a single output port called `out`. The module continuously assigns a constant logic low value (1'b0, or binary 0) to the output. This effectively creates a module that always outputs 0, which could be used as a ground reference or a disabled signal in a larger digital design."
+  },
+  {
+    "task_id": "Prob003_step_one",
+    "rtl": "module TopModule (\n  output one\n);\n\n  assign one = 1'b1;\n\nendmodule",
+    "generated_spec": "The module **TopModule** is a simple Verilog module that outputs a constant logic high signal. It has one output port named `one` which is continuously assigned the value `1'b1` (binary 1, representing a logic high or '1'). This module essentially acts as a constant signal generator that always outputs a high/true value."
+  },
+  {
+    "task_id": "Prob004_vector2",
+    "rtl": "module TopModule (\n  input [31:0] in,\n  output [31:0] out\n);\n\n  assign out = {in[7:0], in[15:8], in[23:16], in[31:24]};\n\nendmodule",
+    "generated_spec": "The **TopModule** is a byte-swapping module that reverses the order of bytes in a 32-bit input word. It takes a 32-bit input and rearranges its four bytes by swapping their positions: the least significant byte (bits 7:0) becomes the most significant byte (bits 31:24), and vice versa, effectively converting between big-endian and little-endian byte ordering. This is commonly used in data format conversions and network protocol implementations."
+  },
+  {
+    "task_id": "Prob005_notgate",
+    "rtl": "module TopModule (\n  input in,\n  output out\n);\n\n  assign out = ~in;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a simple inverter (NOT gate). It takes a single input signal `in` and produces an output signal `out` that is the logical negation of the input. When `in` is high (1), `out` will be low (0), and vice versa."
+  },
+  {
+    "task_id": "Prob006_vectorr",
+    "rtl": "module TopModule (\n  input [7:0] in,\n  output [7:0] out\n);\n\n  assign {out[0],out[1],out[2],out[3],out[4],out[5],out[6],out[7]} = in;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple bit-reversal circuit that reverses the order of an 8-bit input vector. It takes an 8-bit input `in` and produces an 8-bit output `out` where the bits are reversed - the least significant bit of the input (in[0]) becomes the most significant bit of the output (out[7]), and vice versa. This is accomplished using a single continuous assignment statement that reorders the bits through concatenation."
+  },
+  {
+    "task_id": "Prob007_wire",
+    "rtl": "module TopModule (\n  input in,\n  output out\n);\n\n  assign out = in;\n\nendmodule",
+    "generated_spec": "The module **TopModule** is a simple pass-through or wire module. It takes a single input signal `in` and directly connects it to the output signal `out` using a continuous assignment. Essentially, this module acts as a buffer that forwards the input to the output without any modification or logic operations."
+  },
+  {
+    "task_id": "Prob008_m2014_q4h",
+    "rtl": "module TopModule (\n  input in,\n  output out\n);\n\n  assign out = in;\n\nendmodule",
+    "generated_spec": "The module **TopModule** is a simple pass-through or wire module. It takes a single input signal `in` and directly connects it to the output signal `out` using a continuous assignment. Essentially, this module acts as a buffer that forwards the input to the output without any modification or logic operations."
+  },
+  {
+    "task_id": "Prob009_popcount3",
+    "rtl": "module TopModule (\n  input [2:0] in,\n  output [1:0] out\n);\n\n  assign out = in[0]+in[1]+in[2];\n\nendmodule",
+    "generated_spec": "# Module Description: TopModule\n\nThe **TopModule** is a simple combinational circuit that implements a population count (popcount) function. It takes a 3-bit input vector `in` and produces a 2-bit output `out` that represents the count of '1' bits in the input. The module adds the three individual bits together (in[0], in[1], and in[2]), which effectively counts how many of them are high (logic '1'). The output can range from 0 to 3, requiring 2 bits to represent all possible values."
+  },
+  {
+    "task_id": "Prob010_mt2015_q4a",
+    "rtl": "module TopModule (\n  input x,\n  input y,\n  output z\n);\n\n  assign z = (x^y) & x;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a simple combinational logic circuit with two inputs (x and y) and one output (z).\n\nThe output z is computed by first performing an XOR operation between inputs x and y, then AND-ing the result with input x. In other words: z = (x XOR y) AND x.\n\nThis logic simplifies to: z is true only when x is true AND y is false (since x XOR y equals 1 when x=1 and y=0, and then AND-ing with x=1 gives 1)."
+  },
+  {
+    "task_id": "Prob011_norgate",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out\n);\n\n  assign out = ~(a | b);\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a NOR (NOT-OR) gate. It takes two input signals `a` and `b`, performs a logical OR operation on them, then inverts the result to produce the output `out`. In other words, the output is high (1) only when both inputs are low (0), and low (0) in all other cases."
+  },
+  {
+    "task_id": "Prob012_xnorgate",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out\n);\n\n  assign out = ~(a^b);\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements an XNOR (exclusive-NOR) gate. It takes two input signals `a` and `b`, and produces an output `out` that is the negation of their XOR operation. The output will be high (1) when both inputs are the same (both 0 or both 1), and low (0) when the inputs differ."
+  },
+  {
+    "task_id": "Prob013_m2014_q4e",
+    "rtl": "module TopModule (\n  input in1,\n  input in2,\n  output logic out\n);\n\n  assign out = ~(in1 | in2);\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a NOR (NOT-OR) gate. It takes two input signals (`in1` and `in2`) and produces one output signal (`out`). The output is the logical NOR of the two inputs, which means it first performs an OR operation on the inputs and then inverts the result - the output will be high (1) only when both inputs are low (0)."
+  },
+  {
+    "task_id": "Prob014_andgate",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out\n);\n\n  assign out = a & b;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a simple 2-input AND gate. It takes two input signals `a` and `b`, performs a bitwise AND operation on them, and produces the result on the output signal `out`. When both inputs are high (1), the output will be high (1); otherwise, the output will be low (0)."
+  },
+  {
+    "task_id": "Prob015_vector1",
+    "rtl": "module TopModule (\n  input [15:0] in,\n  output [7:0] out_hi,\n  output [7:0] out_lo\n);\n\n  assign {out_hi, out_lo} = in;\n\nendmodule",
+    "generated_spec": "The `TopModule` module is a simple 16-bit input splitter. It takes a 16-bit input signal `in` and splits it into two 8-bit output signals: `out_hi` (the upper/most significant 8 bits) and `out_lo` (the lower/least significant 8 bits). The module uses concatenation syntax to assign the input bits to the two output ports, where bits [15:8] go to `out_hi` and bits [7:0] go to `out_lo`."
+  },
+  {
+    "task_id": "Prob016_m2014_q4j",
+    "rtl": "module TopModule (\n  input [3:0] x,\n  input [3:0] y,\n  output [4:0] sum\n);\n\n  assign sum = x+y;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a simple 4-bit adder. It takes two 4-bit input values (`x` and `y`) and produces their sum as a 5-bit output (`sum`). The 5-bit output is used to accommodate potential overflow from adding two 4-bit numbers (maximum sum would be 15 + 15 = 30, which requires 5 bits to represent)."
+  },
+  {
+    "task_id": "Prob017_mux2to1v",
+    "rtl": "module TopModule (\n  input [99:0] a,\n  input [99:0] b,\n  input sel,\n  output [99:0] out\n);\n\n  assign out = sel ? b : a;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 100-bit wide 2-to-1 multiplexer. It takes two 100-bit input buses (`a` and `b`), along with a 1-bit select signal (`sel`), and produces a 100-bit output (`out`). When `sel` is high (1), the output is assigned the value of `b`; when `sel` is low (0), the output is assigned the value of `a`."
+  },
+  {
+    "task_id": "Prob018_mux256to1",
+    "rtl": "module TopModule (\n  input [255:0] in,\n  input [7:0] sel,\n  output  out\n);\n\n  assign out = in[sel];\n\nendmodule",
+    "generated_spec": "# Module Description: TopModule\n\nThe **TopModule** is a 256-to-1 multiplexer (MUX). It takes a 256-bit input vector `in` and an 8-bit select signal `sel`, then outputs a single bit `out`. The module selects and outputs the bit from the input vector `in` at the position specified by the `sel` signal. For example, if `sel` is 5, then `out` will be assigned the value of `in[5]`."
+  },
+  {
+    "task_id": "Prob019_m2014_q4f",
+    "rtl": "module TopModule (\n  input in1,\n  input in2,\n  output logic out\n);\n\n  assign out = in1 & ~in2;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a simple combinational logic circuit that performs an AND operation between `in1` and the inverted `in2`. \n\nSpecifically, it takes two input signals (`in1` and `in2`) and produces an output (`out`) that is high (1) only when `in1` is high AND `in2` is low. This effectively creates an AND gate with one inverted input, which can also be described as an \"AND-NOT\" or \"inhibit\" gate."
+  },
+  {
+    "task_id": "Prob020_mt2015_eq2",
+    "rtl": "module TopModule (\n  input [1:0] A,\n  input [1:0] B,\n  output z\n);\n\n  assign z = A[1:0]==B[1:0];\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 2-bit equality comparator. It takes two 2-bit input buses (A and B) and produces a single output (z) that indicates whether the two inputs are equal. The output z is set to 1 (true) when both bits of A match the corresponding bits of B, and 0 (false) otherwise."
+  },
+  {
+    "task_id": "Prob021_mux256to1v",
+    "rtl": "module TopModule (\n  input [1023:0] in,\n  input [7:0] sel,\n  output [3:0] out\n);\n\n  assign out = {in[sel*4+3], in[sel*4+2], in[sel*4+1], in[sel*4+0]};\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 4-bit wide multiplexer that selects a 4-bit value from a 1024-bit input vector.\n\nThe module takes a 1024-bit input (`in`), an 8-bit select signal (`sel`), and outputs a 4-bit result (`out`). The select signal acts as an index to choose one of 256 possible 4-bit groups from the input vector. Specifically, it extracts 4 consecutive bits starting at position `sel*4` and concatenates them to form the output, with bits arranged from `sel*4+3` (MSB) down to `sel*4+0` (LSB)."
+  },
+  {
+    "task_id": "Prob022_mux2to1",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input sel,\n  output out\n);\n\n  assign out = sel ? b : a;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a 2-to-1 multiplexer (MUX). It takes two data inputs (`a` and `b`), a select signal (`sel`), and produces one output (`out`). When `sel` is high (1), the output `out` is assigned the value of input `b`; when `sel` is low (0), the output `out` is assigned the value of input `a`."
+  },
+  {
+    "task_id": "Prob023_vector100r",
+    "rtl": "module TopModule (\n  input [99:0] in,\n  output reg [99:0] out\n);\n\n  always_comb\n    for (int i=0;i<$bits(out);i++)\n      out[i] = in[$bits(out)-i-1];\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a bit-reversal operation on a 100-bit input vector. It takes a 100-bit input signal `in` and produces a 100-bit output signal `out` where the bit order is reversed. Specifically, the least significant bit of the input becomes the most significant bit of the output, and vice versa, effectively mirroring the bit pattern (e.g., `in[0]` maps to `out[99]`, `in[1]` maps to `out[98]`, etc.)."
+  },
+  {
+    "task_id": "Prob024_hadd",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output sum,\n  output cout\n);\n\n  assign {cout, sum} = a+b;\n\nendmodule",
+    "generated_spec": "# Module Description: TopModule\n\nThe **TopModule** is a simple half adder circuit that takes two single-bit inputs (`a` and `b`) and produces their sum along with a carry output. \n\nThe module performs binary addition where:\n- `sum` represents the least significant bit of the addition result (a XOR b)\n- `cout` (carry out) represents the most significant bit of the addition result (a AND b)\n\nThe implementation uses a concatenation assignment `{cout, sum} = a+b` to capture both the carry bit and sum bit from the 2-bit addition result in a single operation."
+  },
+  {
+    "task_id": "Prob025_reduction",
+    "rtl": "module TopModule (\n  input [7:0] in,\n  output parity\n);\n\n  assign parity = ^in;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a parity generator circuit. It takes an 8-bit input vector `in` and produces a single-bit output `parity` that represents the XOR of all input bits. The `^` operator is a reduction XOR, which computes the parity by XORing all 8 bits together, resulting in `1` if there's an odd number of 1s in the input, and `0` if there's an even number of 1s."
+  },
+  {
+    "task_id": "Prob026_alwaysblock1",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out_assign,\n  output reg out_alwaysblock\n);\n\n  assign out_assign = a & b;\n  always @(*) out_alwaysblock = a & b;\n\nendmodule",
+    "generated_spec": "The `TopModule` is a simple combinational logic circuit that implements an AND gate in two different ways. It takes two input signals (`a` and `b`) and produces two outputs (`out_assign` and `out_alwaysblock`), both of which perform the same logical AND operation on the inputs. The module demonstrates two Verilog coding styles: `out_assign` uses continuous assignment with the `assign` statement, while `out_alwaysblock` uses a procedural `always` block with combinational logic (indicated by `always @(*)`). Both outputs will produce identical results, outputting `1` only when both inputs are `1`."
+  },
+  {
+    "task_id": "Prob027_fadd",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input cin,\n  output cout,\n  output sum\n);\n\n  assign {cout, sum} = a+b+cin;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a full adder circuit that performs binary addition of three single-bit inputs. It takes three inputs (`a`, `b`, and `cin` for carry-in) and produces two outputs: `sum` (the sum bit) and `cout` (the carry-out bit). The module uses a concatenation assignment to compute the 2-bit result of adding the three input bits, where the most significant bit becomes the carry-out and the least significant bit becomes the sum."
+  },
+  {
+    "task_id": "Prob028_m2014_q4a",
+    "rtl": "module TopModule (\n  input d,\n  input ena,\n  output logic q\n);\n\n  always@(*) begin\n    if (ena)\n      q = d;\n  end\n\nendmodule",
+    "generated_spec": "# Module Description: TopModule\n\nThe **TopModule** is a simple combinational logic circuit that implements a transparent latch (or level-sensitive latch). \n\nWhen the enable signal (`ena`) is high, the output `q` follows the input `d` directly. When `ena` is low, the output retains its previous value (though this behavior is implicit since no else clause is specified, which could lead to unintended latch inference). The module uses a combinational always block (`always@(*)`) to describe this behavior, making it a level-sensitive rather than edge-triggered circuit."
+  },
+  {
+    "task_id": "Prob029_m2014_q4g",
+    "rtl": "module TopModule (\n  input in1,\n  input in2,\n  input in3,\n  output logic out\n);\n\n  assign out = (~(in1 ^ in2)) ^ in3;\n\nendmodule",
+    "generated_spec": "# Module Description: TopModule\n\nThe **TopModule** is a combinational logic circuit that implements a specific Boolean function with three inputs and one output. \n\nThe module performs the following operation:\n1. Computes the XOR of `in1` and `in2`\n2. Inverts (NOT) the result from step 1\n3. XORs the inverted result with `in3` to produce the final output `out`\n\nIn simpler terms, this implements the logic function: `out = XNOR(in1, in2) XOR in3`, which is equivalent to checking if an odd number of inputs differ from the XNOR of the first two inputs."
+  },
+  {
+    "task_id": "Prob030_popcount255",
+    "rtl": "module TopModule (\n  input [254:0] in,\n  output reg [7:0] out\n);\n\n  always_comb  begin\n    out = 0;\n    for (int i=0;i<255;i++)\n      out = out + in[i];\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a population count (popcount) circuit that counts the number of '1' bits in a 255-bit input vector. It takes a 255-bit input signal `in` and produces an 8-bit output `out` that represents the total count of high bits. The module uses a combinational always block with a for-loop to iterate through each bit of the input and accumulate the sum, effectively implementing a bit-counting function."
+  },
+  {
+    "task_id": "Prob031_dff",
+    "rtl": "module TopModule (\n  input clk,\n  input d,\n  output reg q\n);\n\n  initial\n    q = 1'hx;\n\n  always @(posedge clk)\n    q <= d;\n\nendmodule",
+    "generated_spec": "The `TopModule` is a simple D flip-flop (data flip-flop) implementation. It has a clock input (`clk`), a data input (`d`), and a registered output (`q`). On every positive edge of the clock signal, the module captures the value present at the data input `d` and transfers it to the output `q`. The output is initialized to an unknown state (`x`) at the beginning of simulation."
+  },
+  {
+    "task_id": "Prob032_vector0",
+    "rtl": "module TopModule (\n  input [2:0] vec,\n  output [2:0] outv,\n  output o2,\n  output o1,\n  output o0\n);\n\n  assign outv = vec;\n  assign {o2, o1, o0} = vec;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple Verilog module that takes a 3-bit input vector `vec` and outputs it in two different ways. \n\nFirst, it directly assigns the input vector to a 3-bit output `outv`. Second, it unpacks the same input vector into three separate single-bit outputs (`o2`, `o1`, `o0`), where `o2` gets the most significant bit (bit 2), `o1` gets the middle bit (bit 1), and `o0` gets the least significant bit (bit 0). \n\nEssentially, this module demonstrates both vector-to-vector assignment and vector-to-individual-bit unpacking in Verilog."
+  },
+  {
+    "task_id": "Prob033_ece241_2014_q1c",
+    "rtl": "module TopModule (\n  input [7:0] a,\n  input [7:0] b,\n  output [7:0] s,\n  output overflow\n);\n\n  wire [8:0] sum = a+b;\n  assign s = sum[7:0];\n  assign overflow = !(a[7]^b[7]) && (a[7] != s[7]);\n\nendmodule",
+    "generated_spec": "The **TopModule** is an 8-bit adder with signed overflow detection. It takes two 8-bit inputs (`a` and `b`), adds them together to produce an 8-bit sum output (`s`), and includes an `overflow` flag that indicates when signed arithmetic overflow has occurred. The overflow detection works by checking if both input operands have the same sign (most significant bit) and if the result's sign differs from the inputs' sign, which indicates that the addition exceeded the representable range for signed 8-bit numbers."
+  },
+  {
+    "task_id": "Prob034_dff8",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] d,\n  output reg [7:0] q\n);\n\n  initial\n    q = 8'h0;\n\n  always @(posedge clk)\n    q <= d;\n\nendmodule",
+    "generated_spec": "The `TopModule` is an 8-bit D flip-flop register with synchronous operation. It captures the 8-bit input data `d` on the positive edge of the clock signal `clk` and stores it in the output register `q`. The module initializes `q` to zero (8'h0) at the start of simulation, and thereafter updates `q` with the value of `d` on every rising clock edge."
+  },
+  {
+    "task_id": "Prob035_count1to10",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [3:0] q\n);\n\n  always @(posedge clk)\n    if (reset || q == 10)\n      q <= 1;\n    else\n      q <= q+1;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a synchronous counter that counts from 1 to 10 in a repeating cycle. \n\nOn each rising edge of the clock, the 4-bit output `q` increments by 1. When `q` reaches 10 or when the `reset` signal is asserted, the counter resets back to 1 and begins counting again. This creates a modulo-10 counter with a range of 1-10 rather than the typical 0-9."
+  },
+  {
+    "task_id": "Prob036_ringer",
+    "rtl": "module TopModule (\n  input ring,\n  input vibrate_mode,\n  output ringer,\n  output motor\n);\n\n  assign ringer = ring & ~vibrate_mode;\n  assign motor = ring & vibrate_mode;\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a simple phone notification controller. It takes two inputs: `ring` (indicating an incoming call/notification) and `vibrate_mode` (indicating if vibrate mode is enabled). The module outputs two signals: `ringer` (active when ringing and NOT in vibrate mode) and `motor` (active when ringing AND in vibrate mode). Essentially, it ensures that when a call comes in, either the audible ringer or the vibration motor is activated, but not both, depending on the vibrate mode setting."
+  },
+  {
+    "task_id": "Prob037_review2015_count1k",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [9:0] q\n);\n\n  always @(posedge clk)\n    if (reset || q == 999)\n      q <= 0;\n    else\n      q <= q+1;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a **decade counter** (or more specifically, a modulo-1000 counter) that counts from 0 to 999.\n\nOn each rising edge of the clock (`clk`), the 10-bit output `q` increments by 1. When `q` reaches 999 or when the `reset` signal is asserted, the counter resets back to 0. This creates a repeating count sequence from 0 to 999, making it useful for applications requiring a three-digit decimal counter or timing applications with a 1000-cycle period."
+  },
+  {
+    "task_id": "Prob038_count15",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [3:0] q\n);\n\n  always @(posedge clk)\n    if (reset)\n      q <= 0;\n    else\n      q <= q+1;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 4-bit synchronous counter with an active-high reset. \n\nOn each rising edge of the clock, the module checks if the reset signal is asserted. If reset is high, the counter output `q` is cleared to 0. Otherwise, the counter increments by 1. Since `q` is a 4-bit register, it will count from 0 to 15 and then wrap around back to 0, creating a modulo-16 counter."
+  },
+  {
+    "task_id": "Prob039_always_if",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input sel_b1,\n  input sel_b2,\n  output out_assign,\n  output reg out_always\n);\n\n  assign out_assign = (sel_b1 & sel_b2) ? b : a;\n  always @(*) out_always = (sel_b1 & sel_b2) ? b : a;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 2-to-1 multiplexer with conditional selection logic. \n\nThe module selects between two inputs `a` and `b` based on the AND condition of two select signals (`sel_b1` and `sel_b2`). When both `sel_b1` AND `sel_b2` are high (1), output `b` is selected; otherwise, output `a` is selected. \n\nThe module implements this functionality in two equivalent ways: using continuous assignment (`assign`) for `out_assign` and using a combinational always block (`always @(*)`) for `out_always`, demonstrating two different Verilog coding styles that produce the same logic."
+  },
+  {
+    "task_id": "Prob040_count10",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [3:0] q\n);\n\n  always @(posedge clk)\n    if (reset || q == 9)\n      q <= 0;\n    else\n      q <= q+1;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a synchronous counter that counts from 0 to 9 and then wraps back to 0. \n\nOn each rising edge of the clock (`clk`), the 4-bit output `q` increments by 1. When `q` reaches 9 or when the `reset` signal is asserted, the counter resets to 0. This implements a modulo-10 (decimal) counter with synchronous reset functionality."
+  },
+  {
+    "task_id": "Prob041_dff8r",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] d,\n  input reset,\n  output reg [7:0] q\n);\n\n  always @(posedge clk)\n    if (reset)\n      q <= 0;\n    else\n      q <= d;\n\nendmodule",
+    "generated_spec": "The **TopModule** is an 8-bit D flip-flop register with synchronous active-high reset. \n\nOn each rising edge of the clock (`clk`), the module checks if `reset` is asserted (high). If reset is active, the output `q` is cleared to 0. Otherwise, the 8-bit input data `d` is loaded into the output register `q`. This is a common building block used for storing and synchronizing data in digital circuits."
+  },
+  {
+    "task_id": "Prob042_vector4",
+    "rtl": "module TopModule (\n  input [7:0] in,\n  output [31:0] out\n);\n\n  assign out = { {24{in[7]}}, in };\n\nendmodule",
+    "generated_spec": "# Module Description: TopModule\n\nThe **TopModule** performs sign extension on an 8-bit input to produce a 32-bit output. It takes an 8-bit input signal `in` and extends it to 32 bits by replicating the most significant bit (MSB) `in[7]` 24 times to fill the upper 24 bits, while preserving the original 8-bit value in the lower bits. This is a common operation for converting signed 8-bit values to signed 32-bit values while maintaining the correct sign representation in two's complement format."
+  },
+  {
+    "task_id": "Prob043_vector5",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  input e,\n  output [24:0] out\n);\n\n  assign out = ~{ {5{a}}, {5{b}}, {5{c}}, {5{d}}, {5{e}} } ^ {5{a,b,c,d,e}};\n\nendmodule",
+    "generated_spec": "# TopModule Description\n\nThe **TopModule** is a combinational logic circuit with 5 single-bit inputs (a, b, c, d, e) and a 25-bit output.\n\nThe module performs the following operations:\n1. **Replication and concatenation**: Each input bit is replicated 5 times and concatenated together to form a 25-bit value: `{5{a}, 5{b}, 5{c}, 5{d}, 5{e}}`\n2. **Bitwise inversion**: This 25-bit value is inverted using the NOT operator (~)\n3. **XOR operation**: The inverted value is XORed with a pattern where the 5-bit sequence `{a,b,c,d,e}` is replicated 5 times\n4. The final 25-bit result is assigned to the output\n\nIn essence, this module creates specific bit patterns from the inputs and combines them using bitwise NOT and XOR operations."
+  },
+  {
+    "task_id": "Prob044_vectorgates",
+    "rtl": "module TopModule (\n  input [2:0] a,\n  input [2:0] b,\n  output [2:0] out_or_bitwise,\n  output out_or_logical,\n  output [5:0] out_not\n);\n\n  assign out_or_bitwise = a | b;\n  assign out_or_logical = a || b;\n  assign out_not = {~b,~a};\n\nendmodule",
+    "generated_spec": "The **TopModule** performs logical and bitwise operations on two 3-bit input vectors `a` and `b`. It produces three outputs:\n\n1. **out_or_bitwise**: A 3-bit result of the bitwise OR operation between `a` and `b` (each bit is OR'd independently)\n2. **out_or_logical**: A single-bit result of the logical OR operation (returns 1 if either `a` or `b` is non-zero, 0 otherwise)\n3. **out_not**: A 6-bit result formed by concatenating the bitwise NOT of `b` and the bitwise NOT of `a` (inverts all bits of both inputs and combines them)"
+  },
+  {
+    "task_id": "Prob045_edgedetect2",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] in,\n  output reg [7:0] anyedge\n);\n\n  reg [7:0] d_last;\n\n  always @(posedge clk) begin\n    d_last <= in;\n    anyedge <= in ^ d_last;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is an edge detector circuit that identifies when any bit in an 8-bit input signal changes state. \n\nOn each clock cycle, it stores the previous input value in `d_last` and performs an XOR operation between the current input `in` and the previous value `d_last`. The XOR result is stored in the output `anyedge`, where a '1' in any bit position indicates that particular bit has changed (either 0→1 or 1→0 transition) since the last clock cycle. This effectively detects both rising and falling edges on all 8 input bits simultaneously."
+  },
+  {
+    "task_id": "Prob046_dff8p",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] d,\n  input reset,\n  output reg [7:0] q\n);\n\n  always @(negedge clk)\n    if (reset)\n      q <= 8'h34;\n    else\n      q <= d;\n\nendmodule",
+    "generated_spec": "The **TopModule** is an 8-bit register with synchronous reset that operates on the negative edge of the clock. When the reset signal is asserted, the output `q` is loaded with the hexadecimal value 0x34 (52 in decimal). Otherwise, on each negative clock edge, the module captures the 8-bit input `d` and stores it in the output register `q`. This implements a simple D flip-flop register with a preset value upon reset."
+  },
+  {
+    "task_id": "Prob047_dff8ar",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] d,\n  input areset,\n  output reg [7:0] q\n);\n\n  always @(posedge clk, posedge areset)\n    if (areset)\n      q <= 0;\n    else\n      q <= d;\n\nendmodule",
+    "generated_spec": "The **TopModule** is an 8-bit D flip-flop register with asynchronous active-high reset. \n\nOn the positive edge of the clock (`clk`), it captures the 8-bit input data `d` and stores it in the output register `q`. If the asynchronous reset signal (`areset`) goes high at any time, the output `q` is immediately cleared to zero, regardless of the clock signal. This makes it useful for synchronous data storage with the ability to reset the stored value asynchronously."
+  },
+  {
+    "task_id": "Prob048_m2014_q4c",
+    "rtl": "module TopModule (\n  input clk,\n  input d,\n  input r,\n  output logic q\n);\n\n  always@(posedge clk) begin\n    if (r)\n      q <= 0;\n    else\n      q <= d;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a D flip-flop with synchronous active-high reset. \n\nOn each rising edge of the clock (`clk`), the module checks if the reset signal (`r`) is asserted. If reset is high, the output `q` is cleared to 0. Otherwise, the output `q` captures and holds the value of the data input `d`. This implements a basic sequential storage element commonly used in digital designs for registering data with the ability to synchronously reset the stored value."
+  },
+  {
+    "task_id": "Prob049_m2014_q4b",
+    "rtl": "module TopModule (\n  input clk,\n  input d,\n  input ar,\n  output logic q\n);\n\n  always@(posedge clk or posedge ar) begin\n    if (ar)\n      q <= 0;\n    else\n      q <= d;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a D flip-flop with asynchronous active-high reset. \n\nOn the rising edge of the clock (`clk`), it captures the input `d` and outputs it to `q`. However, if the asynchronous reset signal `ar` goes high at any time (not just at clock edges), the output `q` is immediately reset to 0. This implements a basic sequential storage element commonly used in digital designs for registering data with the ability to reset the stored value asynchronously."
+  },
+  {
+    "task_id": "Prob050_kmap1",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  output out\n);\n\n  assign out = (a | b | c);\n\nendmodule",
+    "generated_spec": "# Module Description: TopModule\n\nThe **TopModule** is a simple combinational logic circuit that implements a 3-input OR gate. It takes three single-bit input signals (`a`, `b`, and `c`) and produces a single-bit output (`out`). The output is high (1) when at least one of the three inputs is high, and low (0) only when all three inputs are low. This is achieved using the bitwise OR operator (`|`) in the continuous assignment statement."
+  },
+  {
+    "task_id": "Prob051_gates4",
+    "rtl": "module TopModule (\n  input [3:0] in,\n  output out_and,\n  output out_or,\n  output out_xor\n);\n\n  assign out_and = &in;\n  assign out_or = |in;\n  assign out_xor = ^in;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple combinational logic circuit that performs three different reduction operations on a 4-bit input vector. \n\nThe module takes a 4-bit input `in` and produces three single-bit outputs:\n- `out_and`: performs a reduction AND operation (returns 1 only if all input bits are 1)\n- `out_or`: performs a reduction OR operation (returns 1 if any input bit is 1)\n- `out_xor`: performs a reduction XOR operation (returns 1 if an odd number of input bits are 1)\n\nThese reduction operators collapse all bits of the input vector into a single output bit using the respective logical operation."
+  },
+  {
+    "task_id": "Prob052_gates100",
+    "rtl": "module TopModule (\n  input [99:0] in,\n  output out_and,\n  output out_or,\n  output out_xor\n);\n\n  assign out_and = &in;\n  assign out_or = |in;\n  assign out_xor = ^in;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic module that performs three different reduction operations on a 100-bit input vector. It takes a 100-bit input (`in`) and produces three single-bit outputs:\n\n1. **out_and**: Performs a reduction AND operation, outputting 1 only if all 100 input bits are 1\n2. **out_or**: Performs a reduction OR operation, outputting 1 if any of the 100 input bits is 1\n3. **out_xor**: Performs a reduction XOR operation, outputting 1 if an odd number of the 100 input bits are 1\n\nThis module essentially implements three parallel bit-reduction functions commonly used for parity checking, zero detection, and all-ones detection."
+  },
+  {
+    "task_id": "Prob053_m2014_q4d",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  output logic out\n);\n\n  initial\n    out = 0;\n\n  always@(posedge clk) begin\n    out <= in ^ out;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple sequential circuit that implements a toggle or XOR-based feedback mechanism. On each positive edge of the clock signal, the module computes the XOR of the current input (`in`) and the previous output value (`out`), then stores this result back into `out`. The output is initialized to 0, and this circuit effectively creates a pattern where the output toggles (changes state) whenever the input is high, making it function similar to a T flip-flop or a parity accumulator."
+  },
+  {
+    "task_id": "Prob054_edgedetect",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] in,\n  output reg [7:0] pedge\n);\n\n  reg [7:0] d_last;\n\n  always @(posedge clk) begin\n    d_last <= in;\n    pedge <= in & ~d_last;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a positive edge detector circuit that identifies rising edges (0-to-1 transitions) on an 8-bit input signal.\n\nIt works by storing the previous value of the input (`in`) in a register (`d_last`) on each clock cycle. The output `pedge` is computed by performing a bitwise AND operation between the current input and the inverted previous input (`in & ~d_last`). This produces a '1' on any bit position where the input transitions from 0 to 1, effectively detecting positive edges on each of the 8 input bits independently."
+  },
+  {
+    "task_id": "Prob055_conditional",
+    "rtl": "module TopModule (\n  input [7:0] a,\n  input [7:0] b,\n  input [7:0] c,\n  input [7:0] d,\n  output reg [7:0] min\n);\n\n  always_comb begin\n    min = a;\n    if (min > b) min = b;\n    if (min > c) min = c;\n    if (min > d) min = d;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that finds the minimum value among four 8-bit input signals (a, b, c, and d). \n\nThe module uses a sequential comparison approach: it initially assumes 'a' is the minimum, then compares this value against 'b', 'c', and 'd' in order, updating the minimum whenever a smaller value is found. The final minimum value is output through the 8-bit 'min' signal."
+  },
+  {
+    "task_id": "Prob056_ece241_2013_q7",
+    "rtl": "module TopModule (\n  input clk,\n  input j,\n  input k,\n  output reg Q\n);\n\n  always @(posedge clk)\n    Q <= j&~Q | ~k&Q;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a JK flip-flop implementation. On each positive edge of the clock signal, it updates the output Q based on the JK flip-flop logic: when J=1 and K=0, Q is set to 1; when J=0 and K=1, Q is reset to 0; when both J and K are 1, Q toggles; and when both are 0, Q holds its previous value. The logic expression `j&~Q | ~k&Q` implements this behavior where the output either sets with J when Q is low, or holds/toggles based on K when Q is high."
+  },
+  {
+    "task_id": "Prob057_kmap2",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output out\n);\n\n  assign out = (~c & ~b) | (~d&~a) | (a&c&d) | (b&c&d);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that implements a specific Boolean function with four inputs (a, b, c, d) and one output (out).\n\nThe module calculates the output using the following logic expression:\n- out is HIGH when: (NOT c AND NOT b) OR (NOT d AND NOT a) OR (a AND c AND d) OR (b AND c AND d)\n\nThis is a sum-of-products (SOP) form Boolean expression that could represent a simplified logic function, possibly derived from a Karnaugh map or truth table for a specific digital logic application."
+  },
+  {
+    "task_id": "Prob058_alwaysblock2",
+    "rtl": "module TopModule (\n  input clk,\n  input a,\n  input b,\n  output out_assign,\n  output reg out_always_comb,\n  output reg out_always_ff\n);\n\n  assign out_assign = a ^ b;\n  always @(*) out_always_comb = a ^ b;\n  always @(posedge clk) out_always_ff <= a ^ b;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a Verilog module that demonstrates three different ways to implement the same XOR logic operation on two input signals `a` and `b`. \n\nIt produces three outputs:\n1. **out_assign** - Uses continuous assignment (`assign`) to compute the XOR of `a` and `b` combinationally\n2. **out_always_comb** - Uses a combinational always block (`always @(*)`) to compute the same XOR operation\n3. **out_always_ff** - Uses a sequential always block (`always @(posedge clk)`) to register the XOR result on the rising edge of the clock, creating a flip-flop output\n\nThis module is typically used for educational purposes to illustrate the different coding styles in Verilog for combinational versus sequential logic."
+  },
+  {
+    "task_id": "Prob059_wire4",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  output w,\n  output x,\n  output y,\n  output z\n);\n\n  assign {w,x,y,z} = {a,b,b,c};\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple combinational logic module that performs signal routing and duplication. It takes three input signals (a, b, c) and produces four output signals (w, x, y, z). The module uses concatenation to assign the outputs where: w gets the value of input a, both x and y get the value of input b (duplicating this signal), and z gets the value of input c."
+  },
+  {
+    "task_id": "Prob060_m2014_q4k",
+    "rtl": "module TopModule (\n  input clk,\n  input resetn,\n  input in,\n  output out\n);\n\n  reg [3:0] sr;\n  always @(posedge clk) begin\n    if (~resetn)\n      sr <= '0;\n    else\n      sr <= {sr[2:0], in};\n  end\n\n  assign out = sr[3];\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a 4-bit shift register with synchronous active-low reset. On each clock cycle, it shifts the input bit `in` into the least significant position while shifting existing bits left, and outputs the most significant bit (bit 3) as `out`. When `resetn` is low, the shift register is cleared to zero. This effectively creates a 4-clock cycle delay from input to output."
+  },
+  {
+    "task_id": "Prob061_2014_q4a",
+    "rtl": "module TopModule (\n  input clk,\n  input w,\n  input R,\n  input E,\n  input L,\n  output reg Q\n);\n\n  always @(posedge clk)\n    if (L)\n      Q <= R;\n    else if (E)\n      Q <= w;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a synchronous D flip-flop with load and enable controls. On each rising clock edge, it operates as follows:\n\n- If the load signal **L** is high, the output **Q** is loaded with the value of **R** (priority operation)\n- Otherwise, if the enable signal **E** is high, the output **Q** is loaded with the input **w**\n- If neither **L** nor **E** is asserted, **Q** retains its previous value\n\nThis module essentially implements a register with multiplexed input selection and conditional updating capability."
+  },
+  {
+    "task_id": "Prob062_bugs_mux2",
+    "rtl": "module TopModule (\n  input sel,\n  input [7:0] a,\n  input [7:0] b,\n  output reg [7:0] out\n);\n\n  // assign out = (~sel & a) | (sel & b);\n  assign out = sel ? a : b;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a 2-to-1 multiplexer (MUX) for 8-bit data buses. \n\nIt takes two 8-bit inputs (`a` and `b`) and a 1-bit select signal (`sel`). When `sel` is high (1), the output `out` is assigned the value of input `a`; when `sel` is low (0), the output is assigned the value of input `b`. The commented line shows an alternative implementation using bitwise logic operations that would achieve the same functionality."
+  },
+  {
+    "task_id": "Prob063_review2015_shiftcount",
+    "rtl": "module TopModule (\n  input clk,\n  input shift_ena,\n  input count_ena,\n  input data,\n  output reg [3:0] q\n);\n\n  always @(posedge clk) begin\n    if (shift_ena)\n      q <= { q[2:0], data };\n    else if (count_ena)\n      q <= q - 1'b1;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a dual-function register that can operate in two modes based on control signals. On each clock rising edge, it either:\n\n1. **Shift mode** (when `shift_ena` is high): Acts as a 4-bit shift register, shifting the existing bits left and loading new data from the `data` input into the least significant bit.\n\n2. **Count mode** (when `count_ena` is high and `shift_ena` is low): Acts as a 4-bit down counter, decrementing the value in register `q` by 1.\n\nThe module prioritizes shift operations over counting when both enables are asserted simultaneously."
+  },
+  {
+    "task_id": "Prob064_vector3",
+    "rtl": "module TopModule (\n  input [4:0] a,\n  input [4:0] b,\n  input [4:0] c,\n  input [4:0] d,\n  input [4:0] e,\n  input [4:0] f,\n  output [7:0] w,\n  output [7:0] x,\n  output [7:0] y,\n  output [7:0] z\n);\n\n  assign { w,x,y,z} = {a,b,c,d,e,f,2'b11};\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple concatenation module that takes six 5-bit input vectors (a, b, c, d, e, f) and combines them with a 2-bit constant value (2'b11) to produce four 8-bit output vectors (w, x, y, z).\n\nSpecifically, it concatenates all inputs in order: a (5 bits) + b (5 bits) + c (5 bits) + d (5 bits) + e (5 bits) + f (5 bits) + 2'b11 (2 bits) = 32 bits total, which are then split across the four 8-bit outputs {w, x, y, z}. The module essentially performs bit packing/reorganization of the input signals into a different output format."
+  },
+  {
+    "task_id": "Prob065_7420",
+    "rtl": "module TopModule (\n  input p1a,\n  input p1b,\n  input p1c,\n  input p1d,\n  output p1y,\n  input p2a,\n  input p2b,\n  input p2c,\n  input p2d,\n  output p2y\n);\n\n  assign p1y = ~&( {p1a, p1b, p1c, p1d} );\n  assign p2y = ~&( {p2a, p2b, p2c, p2d} );\n\nendmodule",
+    "generated_spec": "The **TopModule** implements two independent 4-input NAND gates.\n\nEach output is generated by performing a bitwise AND operation on four input signals, then inverting the result. Specifically:\n- `p1y` is the NAND of inputs `p1a`, `p1b`, `p1c`, and `p1d`\n- `p2y` is the NAND of inputs `p2a`, `p2b`, `p2c`, and `p2d`\n\nThe module uses the reduction AND operator (`&`) followed by the NOT operator (`~`) to implement the NAND functionality, where the output is low (0) only when all four corresponding inputs are high (1), and high (1) otherwise."
+  },
+  {
+    "task_id": "Prob066_edgecapture",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input [31:0] in,\n  output reg [31:0] out\n);\n\n  reg [31:0] d_last;\n\n  always @(posedge clk) begin\n    d_last <= in;\n    if (reset)\n      out <= '0;\n    else\n      out <= out | (~in & d_last);\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a sequential circuit that detects falling edges (transitions from 1 to 0) on a 32-bit input signal. \n\nOn each clock cycle, it compares the current input value with the previous cycle's value (stored in `d_last`). When a bit transitions from high to low (falling edge), that bit position is set in the output register `out` and remains set (sticky behavior) until reset. The reset signal clears the output to zero. Essentially, it accumulates a history of which bits have experienced falling edges since the last reset."
+  },
+  {
+    "task_id": "Prob067_countslow",
+    "rtl": "module TopModule (\n  input clk,\n  input slowena,\n  input reset,\n  output reg [3:0] q\n);\n\n  always @(posedge clk)\n    if (reset)\n      q <= 0;\n    else if (slowena) begin\n      if (q == 9)\n        q <= 0;\n      else\n        q <= q+1;\n    end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 4-bit decade counter (counts from 0 to 9) with synchronous reset and enable control. \n\nOn each rising clock edge, if the reset signal is asserted, the counter resets to 0. Otherwise, when the `slowena` (slow enable) signal is high, the counter increments by 1 until it reaches 9, at which point it wraps back to 0. When `slowena` is low, the counter holds its current value. The 4-bit output `q` represents the current count value."
+  },
+  {
+    "task_id": "Prob068_countbcd",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output [3:1] ena,\n  output reg [15:0] q\n);\n\n  wire [3:0] enable = { q[11:0]==12'h999, q[7:0]==8'h99, q[3:0] == 4'h9, 1'b1};\n  assign ena = enable[3:1];\n  always @(posedge clk)\n    for (int i=0;i<4;i++) begin\n      if (reset || (q[i*4 +:4] == 9 && enable[i]))\n        q[i*4 +:4] <= 0;\n      else if (enable[i])\n        q[i*4 +:4] <= q[i*4 +:4]+1;\n    end\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a 4-digit BCD (Binary-Coded Decimal) counter that counts from 0000 to 9999.\n\nThe module uses a 16-bit register `q` divided into four 4-bit BCD digits. It generates enable signals for each digit based on whether the lower digits have reached 9 (ones digit always enabled, tens enabled when ones=9, hundreds when tens and ones=99, thousands when all lower digits=999). On each clock cycle, enabled digits increment by 1, and when a digit reaches 9 while enabled, it rolls over to 0. The `reset` input asynchronously resets all digits to 0. The `ena` output provides the enable signals for the upper three digits."
+  },
+  {
+    "task_id": "Prob069_truthtable1",
+    "rtl": "module TopModule (\n  input x3,\n  input x2,\n  input x1,\n  output f\n);\n\n  assign f = ( ~x3 & x2 & ~x1 ) |\n        ( ~x3 & x2 & x1 ) |\n        ( x3 & ~x2 & x1 ) |\n        ( x3 & x2 & x1 ) ;\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a combinational logic circuit that computes a Boolean function `f` based on three input signals (`x3`, `x2`, `x1`). \n\nThe module calculates the output `f` as the OR of four specific minterms:\n- `~x3 & x2 & ~x1` (when x3=0, x2=1, x1=0)\n- `~x3 & x2 & x1` (when x3=0, x2=1, x1=1)\n- `x3 & ~x2 & x1` (when x3=1, x2=0, x1=1)\n- `x3 & x2 & x1` (when x3=1, x2=1, x1=1)\n\nIn essence, this module implements a sum-of-products (SOP) Boolean expression that outputs 1 for four specific input combinations and 0 otherwise."
+  },
+  {
+    "task_id": "Prob070_ece241_2013_q2",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output out_sop,\n  output out_pos\n);\n\n  wire pos0, pos1;\n  assign out_sop = c&d | ~a&~b&c;\n  assign pos0 = c & (~b|d)&(~a|b);\n  assign pos1 = c & (~b|d)&(~a|d);\n\n  assign out_pos = (pos0 == pos1) ? pos0 : 1'bx;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that implements Boolean functions in two different forms: Sum of Products (SOP) and Product of Sums (POS).\n\nThe module takes four inputs (a, b, c, d) and produces two outputs:\n- **out_sop**: Implements the sum-of-products expression `(c&d) | (~a&~b&c)`\n- **out_pos**: Implements a product-of-sums expression through two intermediate calculations (pos0 and pos1). The module compares these two POS implementations and outputs their value if they match, or outputs an unknown value ('x') if they differ, which serves as a consistency check.\n\nThe design appears to verify that different Boolean algebra representations of the same logic function produce equivalent results."
+  },
+  {
+    "task_id": "Prob071_always_casez",
+    "rtl": "module TopModule (\n  input [7:0] in,\n  output reg [2:0] pos\n);\n\n  always @(*) begin\n    casez (in)\n      default : pos = 2'h0;\n      8'bzzzzzzz1: pos = 3'h0;\n      8'bzzzzzz1z: pos = 3'h1;\n      8'bzzzzz1zz: pos = 3'h2;\n      8'bzzzz1zzz: pos = 3'h3;\n      8'bzzz1zzzz: pos = 3'h4;\n      8'bzz1zzzzz: pos = 3'h5;\n      8'bz1zzzzzz: pos = 3'h6;\n      8'b1zzzzzzz: pos = 3'h7;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a priority encoder that finds the position of the least significant bit (LSB) that is set to '1' in an 8-bit input vector.\n\nThe module takes an 8-bit input `in` and outputs a 3-bit value `pos` that indicates the bit position (0-7) of the first '1' bit found when scanning from the LSB (bit 0) to the MSB (bit 7). It uses a `casez` statement where 'z' acts as a don't-care condition, allowing it to match patterns regardless of the values in those positions. If bit 0 is '1', it outputs 0; if bit 0 is '0' but bit 1 is '1', it outputs 1, and so on. If no bits are set to '1', it defaults to outputting 0."
+  },
+  {
+    "task_id": "Prob072_thermostat",
+    "rtl": "module TopModule (\n  input mode,\n  input too_cold,\n  input too_hot,\n  input fan_on,\n  output heater,\n  output aircon,\n  output fan\n);\n\n  assign fan = (mode ? too_cold : too_hot) | fan_on;\n  assign heater = (mode & too_cold);\n  assign aircon = (~mode & too_hot);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple thermostat controller that manages heating, air conditioning, and fan operations based on temperature conditions and operating mode.\n\nThe module takes four inputs: a `mode` signal (likely indicating heating vs cooling mode), temperature status signals (`too_cold` and `too_hot`), and a manual `fan_on` control. It produces three outputs:\n\n1. **heater**: Activates when in heating mode AND it's too cold\n2. **aircon**: Activates when in cooling mode (mode=0) AND it's too hot  \n3. **fan**: Runs when either the temperature condition for the current mode is met (too cold in heating mode, or too hot in cooling mode) OR when manually turned on via `fan_on`\n\nThis implements basic climate control logic where the mode determines whether to respond to cold or hot conditions."
+  },
+  {
+    "task_id": "Prob073_dff16e",
+    "rtl": "module TopModule (\n  input clk,\n  input resetn,\n  input [1:0] byteena,\n  input [15:0] d,\n  output reg [15:0] q\n);\n\n  always @(posedge clk) begin\n    if (!resetn)\n      q <= 0;\n    else begin\n      if (byteena[0])\n        q[7:0] <= d[7:0];\n      if (byteena[1])\n        q[15:8] <= d[15:8];\n    end\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 16-bit register with byte-enable functionality and active-low asynchronous reset. \n\nOn each clock edge, if the reset signal (`resetn`) is low, the output `q` is cleared to zero. Otherwise, the module selectively updates the output register in byte-sized chunks based on the `byteena` control signals: when `byteena[0]` is high, the lower byte (bits 7:0) is loaded from input `d`, and when `byteena[1]` is high, the upper byte (bits 15:8) is loaded from input `d`. This allows independent updating of each byte of the 16-bit register."
+  },
+  {
+    "task_id": "Prob074_ece241_2014_q4",
+    "rtl": "module TopModule (\n  input clk,\n  input x,\n  output z\n);\n\n  reg [2:0] s = 0;\n\n  always @(posedge clk) begin\n    s <= { s[2] ^ x, ~s[1] & x, ~s[0] | x };\n  end\n\n  assign z = ~|s;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a sequential circuit that implements a 3-bit state register with combinational logic feedback. \n\nOn each clock cycle, the module updates its 3-bit state register `s` based on the input `x` and the current state values using three different logic operations: XOR for bit 2, AND for bit 1, and OR for bit 0. \n\nThe output `z` is asserted high (1) only when all three bits of the state register are zero (implemented using a NOR reduction operation `~|s`), otherwise it outputs low (0)."
+  },
+  {
+    "task_id": "Prob075_counter_2bc",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input train_valid,\n  input train_taken,\n  output logic [1:0] state\n);\n\n  always @(posedge clk, posedge areset) begin\n    if (areset)\n      state <= 1;\n    else if (train_valid) begin\n      if(state < 3 && train_taken)\n        state <= state + 1;\n      else if(state > 0 && !train_taken)\n        state <= state - 1;\n    end\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a 2-bit saturating counter, commonly used in branch prediction for processors. \n\nOn reset, the state initializes to 1. When `train_valid` is asserted, the counter increments (up to a maximum of 3) if `train_taken` is high, or decrements (down to a minimum of 0) if `train_taken` is low. The counter saturates at its boundaries, meaning it won't overflow past 3 or underflow below 0. This type of counter is typically used to track branch history and predict whether a conditional branch will be taken or not taken based on past behavior."
+  },
+  {
+    "task_id": "Prob076_always_case",
+    "rtl": "module TopModule (\n  input [2:0] sel,\n  input [3:0] data0,\n  input [3:0] data1,\n  input [3:0] data2,\n  input [3:0] data3,\n  input [3:0] data4,\n  input [3:0] data5,\n  output reg [3:0] out\n);\n\n  always @(*) begin\n    case (sel)\n      3'h0: out = data0;\n      3'h1: out = data1;\n      3'h2: out = data2;\n      3'h3: out = data3;\n      3'h4: out = data4;\n      3'h5: out = data5;\n      default: out = 4'b0;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The `TopModule` is a 6-to-1 multiplexer (MUX) that selects one of six 4-bit input data signals based on a 3-bit select signal. When `sel` has values from 0 to 5, the corresponding data input (`data0` through `data5`) is routed to the 4-bit output `out`. If `sel` has any other value (6 or 7), the output defaults to zero (4'b0)."
+  },
+  {
+    "task_id": "Prob077_wire_decl",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output out,\n  output out_n\n);\n\n  wire w1, w2;\n  assign w1 = a&b;\n  assign w2 = c&d;\n  assign out = w1|w2;\n  assign out_n = ~out;\n\nendmodule",
+    "generated_spec": "The `TopModule` module implements a simple combinational logic circuit with four inputs (a, b, c, d) and two outputs (out, out_n).\n\nThe module computes the logical OR of two AND operations: it first ANDs inputs `a` and `b` together, then ANDs inputs `c` and `d` together, and finally ORs these two results to produce the `out` signal. The expression can be written as: `out = (a & b) | (c & d)`.\n\nThe second output `out_n` is simply the inverted (negated) version of `out`."
+  },
+  {
+    "task_id": "Prob078_dualedge",
+    "rtl": "module TopModule (\n  input clk,\n  input d,\n  output reg q\n);\n\n  /*always @(posedge clk, negedge clk) begin\n    q <= d;\n  end*/\n\n  reg qp, qn;\n  always @(posedge clk)\n    qp <= d;\n  always @(negedge clk)\n    qn <= d;\n\n  // This causes q to change too early when clk changes. Need delay by\n  // delta cycle\n  // assign q = clk ? qp : qn;\n  always @(*)\n    q <= clk ? qp : qn;\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a dual-edge triggered D flip-flop that captures input data on both the rising and falling edges of the clock signal.\n\nThe module uses two separate flip-flops: `qp` captures the input `d` on the positive (rising) edge of `clk`, while `qn` captures `d` on the negative (falling) edge. The output `q` is then multiplexed between these two registers based on the current clock level - when `clk` is high, `q` outputs `qp`, and when `clk` is low, `q` outputs `qn`. This effectively creates a flip-flop that responds to both clock edges, doubling the sampling rate compared to a standard single-edge triggered flip-flop."
+  },
+  {
+    "task_id": "Prob079_fsm3onehot",
+    "rtl": "module TopModule (\n  input in,\n  input [3:0] state,\n  output reg [3:0] next_state,\n  output out\n);\n\n  parameter A=0, B=1, C=2, D=3;\n\n  assign next_state[A] = (state[A] | state[C]) & ~in;\n  assign next_state[B] = (state[A] | state[B] | state[D]) & in;\n  assign next_state[C] = (state[B] | state[D]) & ~in;\n  assign next_state[D] = state[C] & in;\n\n  assign out = (state[D]);\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a one-hot encoded finite state machine (FSM) with 4 states (A, B, C, D). \n\nThe module takes a single input bit `in` and the current 4-bit one-hot `state` as inputs, and produces the `next_state` (4-bit one-hot encoded) and an `out` signal. The state transitions are determined by the input `in`:\n\n- State A transitions to A (if in=0) or B (if in=1)\n- State B transitions to C (if in=0) or B (if in=1)  \n- State C transitions to A (if in=0) or D (if in=1)\n- State D transitions to C (if in=0) or B (if in=1)\n\nThe output `out` is high only when the FSM is in state D."
+  },
+  {
+    "task_id": "Prob080_timer",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [9:0] data,\n  output tc\n);\n\n  logic [9:0] count_value;\n\n  always @(posedge clk)\n    if(load) count_value <= data;\n    else if(count_value != 0) count_value <= count_value - 1;\n\n  assign tc = count_value == 0;\n\nendmodule",
+    "generated_spec": "The `TopModule` is a 10-bit down counter with synchronous load functionality and terminal count output.\n\nOn each clock edge, if `load` is asserted, the counter loads the input `data` value. Otherwise, if the counter is not zero, it decrements by 1. The `tc` (terminal count) output is asserted high when the counter reaches zero, providing a flag to indicate the count has completed."
+  },
+  {
+    "task_id": "Prob081_7458",
+    "rtl": "module TopModule (\n  input p1a,\n  input p1b,\n  input p1c,\n  input p1d,\n  input p1e,\n  input p1f,\n  output p1y,\n  input p2a,\n  input p2b,\n  input p2c,\n  input p2d,\n  output p2y\n);\n\n  assign p1y = &{p1a, p1b, p1c} | &{p1d, p1e, p1f};\n  assign p2y = &{p2a, p2b} | &{p2c, p2d};\n\nendmodule",
+    "generated_spec": "The **TopModule** implements two independent combinational logic circuits:\n\n1. **First circuit (p1y)**: Produces an output that is HIGH when either all three inputs (p1a, p1b, p1c) are HIGH OR all three inputs (p1d, p1e, p1f) are HIGH. This is a 3-input AND gate OR'd with another 3-input AND gate.\n\n2. **Second circuit (p2y)**: Produces an output that is HIGH when either both inputs (p2a, p2b) are HIGH OR both inputs (p2c, p2d) are HIGH. This is a 2-input AND gate OR'd with another 2-input AND gate.\n\nBoth circuits implement sum-of-products logic expressions using reduction AND operators (&) combined with OR operations (|)."
+  },
+  {
+    "task_id": "Prob082_lfsr32",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [31:0] q\n);\n\n  logic [31:0] q_next;\n  always@(q) begin\n    q_next = q[31:1];\n    q_next[31] = q[0];\n    q_next[21] ^= q[0];\n    q_next[1] ^= q[0];\n    q_next[0] ^= q[0];\n  end\n\n  always @(posedge clk) begin\n    if (reset)\n      q <= 32'h1;\n    else\n      q <= q_next;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a 32-bit Galois Linear Feedback Shift Register (LFSR).\n\nOn each clock cycle, the module performs a right shift operation where the LSB (bit 0) is used as feedback. The feedback bit is XORed with specific tap positions at bits 31, 21, 1, and 0 to generate the next state. When the reset signal is asserted, the register is initialized to 0x00000001. This type of LFSR is commonly used for pseudo-random number generation, CRC calculations, or scrambling applications in digital systems."
+  },
+  {
+    "task_id": "Prob083_mt2015_q4b",
+    "rtl": "module TopModule (\n  input x,\n  input y,\n  output z\n);\n\n  assign z = ~(x^y);\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements an XNOR (exclusive-NOR) gate. It takes two input signals `x` and `y`, and produces an output `z` that is the logical XNOR of the inputs. The output `z` is high (1) when both inputs are the same (both 0 or both 1), and low (0) when the inputs differ."
+  },
+  {
+    "task_id": "Prob084_ece241_2013_q12",
+    "rtl": "module TopModule (\n  input clk,\n  input enable,\n  input S,\n  input A,\n  input B,\n  input C,\n  output reg Z\n);\n\n  reg [7:0] q;\n  always @(posedge clk) begin\n    if (enable)\n      q <= {q[6:0], S};\n  end\n\n  assign Z = q[ {A, B, C} ];\n\nendmodule",
+    "generated_spec": "The **TopModule** is a shift register with dynamic output selection. \n\nOn each clock cycle when `enable` is high, it shifts the input bit `S` into an 8-bit register `q`, with new bits entering from the right and old bits shifting left. The output `Z` is dynamically selected from one of the 8 register bits, where the 3-bit address formed by concatenating inputs `{A, B, C}` determines which bit position (0-7) to output. Essentially, it combines a serial-to-parallel shift register with an 8-to-1 multiplexer."
+  },
+  {
+    "task_id": "Prob085_shift4",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input load,\n  input ena,\n  input [3:0] data,\n  output reg [3:0] q\n);\n\n  always @(posedge clk, posedge areset) begin\n    if (areset)\n      q <= 0;\n    else if (load)\n      q <= data;\n    else if (ena)\n      q <= q[3:1];\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 4-bit shift register with asynchronous reset and parallel load functionality.\n\nThe module operates as follows:\n- On asynchronous reset (`areset`), the output `q` is cleared to 0\n- When `load` is asserted, the 4-bit `data` input is loaded in parallel into the register\n- When `ena` (enable) is asserted and `load` is not active, the register performs a right shift operation by 1 bit, shifting `q[3:1]` into the lower positions (effectively a logical right shift with 0 filling the MSB)\n- All operations are synchronized to the positive edge of the clock (`clk`), except for the asynchronous reset"
+  },
+  {
+    "task_id": "Prob086_lfsr5",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output reg [4:0] q\n);\n\n  logic [4:0] q_next;\n  always @(q) begin\n    q_next = q[4:1];\n    q_next[4] = q[0];\n    q_next[2] ^= q[0];\n  end\n\n  always @(posedge clk) begin\n    if (reset)\n      q <= 5'h1;\n    else\n      q <= q_next;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a 5-bit Linear Feedback Shift Register (LFSR) with synchronous reset.\n\nOn each clock cycle, the register shifts right by one position, with the LSB (q[0]) fed back to the MSB position (q[4]). Additionally, the feedback bit is XORed with bit position 2, creating a characteristic polynomial for the LFSR. When the reset signal is asserted, the register initializes to 5'h1 (binary 00001). This configuration generates a pseudo-random sequence that will cycle through multiple states before repeating."
+  },
+  {
+    "task_id": "Prob087_gates",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output out_and,\n  output out_or,\n  output out_xor,\n  output out_nand,\n  output out_nor,\n  output out_xnor,\n  output out_anotb\n);\n\n  assign out_and = a&b;\n  assign out_or = a|b;\n  assign out_xor = a^b;\n  assign out_nand = ~(a&b);\n  assign out_nor = ~(a|b);\n  assign out_xnor = a^~b;\n  assign out_anotb = a & ~b;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic module that implements various 2-input logic gates. It takes two input signals (`a` and `b`) and produces seven different outputs corresponding to basic logic operations: AND (`out_and`), OR (`out_or`), XOR (`out_xor`), NAND (`out_nand`), NOR (`out_nor`), XNOR (`out_xnor`), and AND-NOT (`out_anotb`, which outputs `a AND NOT b`). This module essentially serves as a logic gate demonstration or multi-function logic unit that performs all common Boolean operations on two inputs simultaneously."
+  },
+  {
+    "task_id": "Prob088_ece241_2014_q5b",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input x,\n  output z\n);\n\n  parameter A=0,B=1;\n  reg state;\n  always @(posedge clk, posedge areset) begin\n    if (areset)\n      state <= A;\n    else begin\n      case (state)\n        A: state <= x ? B : A;\n        B: state <= B;\n      endcase\n    end\n  end\n\n  assign z = (state == A && x==1) | (state == B && x==0);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with asynchronous reset that implements a simple 2-state sequential circuit.\n\nThe module has two states (A and B). Starting from state A, it transitions to state B when input `x` is high, and once in state B, it remains there permanently. The asynchronous active-high reset (`areset`) forces the FSM back to state A.\n\nThe output `z` is high under two conditions: (1) when in state A and `x` is 1 (during the transition to B), or (2) when in state B and `x` is 0. This creates a pattern detector that responds to specific combinations of current state and input value."
+  },
+  {
+    "task_id": "Prob089_ece241_2014_q5a",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input x,\n  output z\n);\n\n  parameter A=0,B=1,C=2;\n  reg [1:0] state;\n  always @(posedge clk, posedge areset) begin\n    if (areset)\n      state <= A;\n    else begin\n      case (state)\n        A: state <= x ? C : A;\n        B: state <= x ? B : C;\n        C: state <= x ? B : C;\n      endcase\n    end\n  end\n\n  assign z = (state == C);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with asynchronous reset that implements a 3-state sequential circuit.\n\nThe module has three states (A, B, and C) and transitions between them based on the input `x`. When the asynchronous reset (`areset`) is asserted, the FSM returns to state A. The state transitions are:\n- From state A: goes to C if x=1, stays in A if x=0\n- From state B: stays in B if x=1, goes to C if x=0  \n- From state C: goes to B if x=1, stays in C if x=0\n\nThe output `z` is asserted high (1) only when the FSM is in state C, otherwise it's low (0)."
+  },
+  {
+    "task_id": "Prob090_circuit1",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  output q\n);\n\n  assign q = a&b;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a simple 2-input AND gate. It takes two input signals `a` and `b`, performs a bitwise AND operation on them, and produces the result on output `q`. When both inputs are high (1), the output will be high (1); otherwise, the output will be low (0)."
+  },
+  {
+    "task_id": "Prob091_2012_q2b",
+    "rtl": "module TopModule (\n  input [5:0] y,\n  input w,\n  output Y1,\n  output Y3\n);\n\n  assign Y1 = y[0]&w;\n  assign Y3 = (y[1]|y[2]|y[4]|y[5]) & ~w;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that takes a 6-bit input `y` and a single-bit input `w`, and produces two outputs `Y1` and `Y3`.\n\n- **Y1** is asserted (high) when both bit 0 of `y` (y[0]) and `w` are high.\n- **Y3** is asserted when `w` is low AND at least one of the bits y[1], y[2], y[4], or y[5] is high.\n\nThis module appears to implement conditional logic that selects between different states based on the control signal `w` and specific bits of the state vector `y`."
+  },
+  {
+    "task_id": "Prob092_gatesv100",
+    "rtl": "module TopModule (\n  input  [99:0] in,\n  output [99:0] out_both,\n  output [99:0] out_any,\n  output [99:0] out_different\n);\n\n  assign out_both = { 1'b0, (in[98:0] & in[99:1]) };\n\n  assign out_any = { (in[98:0] | in[99:1]), 1'b0 };\n\n  assign out_different = in ^ { in[0], in[99:1] };\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 100-bit vector processing module that performs three different bitwise comparison operations on adjacent bits:\n\n1. **out_both**: Outputs 1 when both the current bit and its left neighbor are 1 (bitwise AND of adjacent pairs), with the MSB set to 0.\n\n2. **out_any**: Outputs 1 when either the current bit or its left neighbor is 1 (bitwise OR of adjacent pairs), with the LSB set to 0.\n\n3. **out_different**: Outputs 1 when adjacent bits differ (bitwise XOR), comparing each bit with its right neighbor in a circular fashion (bit 0 wraps around to compare with bit 99)."
+  },
+  {
+    "task_id": "Prob093_ece241_2014_q3",
+    "rtl": "module TopModule (\n  input c,\n  input d,\n  output [3:0] mux_in\n);\n\n  assign mux_in[0] = c | d;\n  assign mux_in[1] = 0;\n  assign mux_in[2] = ~d;\n  assign mux_in[3] = c&d;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that takes two input signals (`c` and `d`) and produces a 4-bit output vector (`mux_in`). \n\nThe module performs the following operations:\n- `mux_in[0]` outputs the OR of `c` and `d`\n- `mux_in[1]` is hardwired to logic 0\n- `mux_in[2]` outputs the inverted (NOT) value of `d`\n- `mux_in[3]` outputs the AND of `c` and `d`\n\nThis appears to be generating multiple logic functions simultaneously, possibly to serve as inputs to a multiplexer (as suggested by the output name)."
+  },
+  {
+    "task_id": "Prob094_gatesv",
+    "rtl": "module TopModule (\n  input  [3:0] in,\n  output [3:0] out_both,\n  output [3:0] out_any,\n  output [3:0] out_different\n);\n\n  assign out_both[2:0] = in[2:0] & in[3:1];\n  assign out_any[3:1]  = in[2:0] | in[3:1];\n  assign out_different = in^{in[0], in[3:1]};\n\n  // we don't care about out_both[3] or out_any[0]\n  assign out_both[3] = 1'bx;\n  assign out_any[0]  = 1'bx;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that performs bitwise operations on a 4-bit input to generate three different 4-bit outputs:\n\n1. **out_both**: Performs bitwise AND between adjacent bits (in[2:0] & in[3:1]), checking where both consecutive bits are high. The MSB (bit 3) is set to don't care (x).\n\n2. **out_any**: Performs bitwise OR between adjacent bits (in[2:0] | in[3:1]), checking where at least one of two consecutive bits is high. The LSB (bit 0) is set to don't care (x).\n\n3. **out_different**: Performs bitwise XOR between the input and a rotated version of itself (rotated right by 1 position), detecting where adjacent bits differ from each other.\n\nThis module essentially implements edge detection logic that identifies transitions and patterns in the 4-bit input signal."
+  },
+  {
+    "task_id": "Prob095_review2015_fsmshift",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  output shift_ena\n);\n\n  parameter B0=0, B1=1, B2=2, B3=3, Done=4;\n\n  reg [2:0] state, next;\n\n  always_comb begin\n    case (state)\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = Done;\n      Done: next = Done;\n    endcase\n  end\n\n  always @(posedge clk)\n    if (reset) state <= B0;\n    else state <= next;\n\n  assign shift_ena = (state == B0 || state == B1 || state == B2 || state == B3);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) that implements a 4-cycle shift enable controller. \n\nThe module sequences through five states (B0 → B1 → B2 → B3 → Done) on each clock cycle, starting from B0 when reset is asserted. The `shift_ena` output is asserted high during the first four states (B0 through B3) and goes low when the FSM reaches the Done state, where it remains indefinitely. This is typically used to enable a shift register for exactly 4 clock cycles before disabling it permanently."
+  },
+  {
+    "task_id": "Prob096_review2015_fsmseq",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input data,\n  output start_shifting\n);\n\n  parameter S=0, S1=1, S11=2, S110=3, Done=4;\n\n  reg [2:0] state, next;\n\n  always_comb begin\n    case (state)\n      S: next = data ? S1: S;\n      S1: next = data ? S11: S;\n      S11: next = data ? S11 : S110;\n      S110: next = data ? Done : S;\n      Done: next = Done;\n    endcase\n  end\n\n  always @(posedge clk)\n    if (reset) state <= S;\n    else state <= next;\n\n  assign start_shifting = state == Done;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) that detects a specific bit sequence \"1101\" in a serial input data stream.\n\nThe module monitors the `data` input signal and transitions through five states (S, S1, S11, S110, Done) to recognize the pattern. It starts in state S and progresses through states as it detects consecutive '1's followed by a '0' and then another '1'. Once the complete \"1101\" sequence is detected, it reaches the Done state and asserts the `start_shifting` output signal high, which remains high until a reset occurs. The FSM is synchronous, operating on the positive edge of the clock, and can be reset to its initial state using the `reset` input."
+  },
+  {
+    "task_id": "Prob097_mux9to1v",
+    "rtl": "module TopModule (\n  input [15:0] a,\n  input [15:0] b,\n  input [15:0] c,\n  input [15:0] d,\n  input [15:0] e,\n  input [15:0] f,\n  input [15:0] g,\n  input [15:0] h,\n  input [15:0] i,\n  input [3:0] sel,\n  output logic [15:0] out\n);\n\n  always @(*) begin\n    out = '1;\n    case (sel)\n      4'h0: out = a;\n      4'h1: out = b;\n      4'h2: out = c;\n      4'h3: out = d;\n      4'h4: out = e;\n      4'h5: out = f;\n      4'h6: out = g;\n      4'h7: out = h;\n      4'h8: out = i;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 9-to-1 multiplexer that selects one of nine 16-bit input signals (a through i) based on a 4-bit select signal (sel). When sel is 0-8, the corresponding input is routed to the 16-bit output (out). If sel has any other value (9-15), the output defaults to all ones (16'hFFFF). The module uses a combinational always block with a case statement to implement the selection logic."
+  },
+  {
+    "task_id": "Prob098_circuit7",
+    "rtl": "module TopModule (\n  input clk,\n  input a,\n  output reg q\n);\n\n  always @(posedge clk)\n    q <= ~a;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple sequential logic circuit that implements a clocked inverter. On every positive edge of the clock signal (`clk`), it samples the input `a`, inverts its value, and stores the result in the output register `q`. Essentially, the output `q` will always hold the inverted (negated) value of input `a` from the previous clock cycle."
+  },
+  {
+    "task_id": "Prob099_m2014_q6c",
+    "rtl": "module TopModule (\n  input  [5:0] y,\n  input        w,\n  output       Y1,\n  output       Y3\n);\n\n  assign Y1 = y[0]&~w;\n  assign Y3 = (y[1]|y[2]|y[4]|y[5]) & w;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit with a 6-bit input `y`, a single-bit input `w`, and two single-bit outputs `Y1` and `Y3`.\n\n**Y1** is asserted when bit 0 of `y` is high AND `w` is low (inverted).\n\n**Y3** is asserted when any of bits 1, 2, 4, or 5 of `y` are high AND `w` is high. This module appears to implement conditional logic that selects different output behaviors based on the state of control signal `w` and specific bits of the `y` input vector."
+  },
+  {
+    "task_id": "Prob100_fsm3comb",
+    "rtl": "module TopModule (\n  input in,\n  input [1:0] state,\n  output reg [1:0] next_state,\n  output out\n);\n\n  parameter A=0, B=1, C=2, D=3;\n\n  always_comb begin\n    case (state)\n      A: next_state = in ? B : A;\n      B: next_state = in ? B : C;\n      C: next_state = in ? D : A;\n      D: next_state = in ? B : C;\n    endcase\n  end\n\n  assign out = (state==D);\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a Moore-type finite state machine (FSM) with 4 states (A, B, C, D). \n\nThe module takes a single input bit `in` and the current 2-bit `state` as inputs. It uses combinational logic to determine the `next_state` based on the current state and input value. The state transitions follow a specific pattern: from each state, the FSM transitions to different next states depending on whether the input is high (1) or low (0). \n\nThe output `out` is asserted (set to 1) only when the FSM is in state D, making this a Moore machine where the output depends solely on the current state rather than the inputs."
+  },
+  {
+    "task_id": "Prob101_circuit4",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output q\n);\n\n  assign q = c | b;\n\nendmodule",
+    "generated_spec": "The module **TopModule** is a simple combinational logic circuit that performs a logical OR operation. It takes four input signals (a, b, c, d) and produces one output signal (q). The output q is assigned the result of OR-ing inputs b and c together (q = b | c). Note that inputs a and d are declared but not used in the logic."
+  },
+  {
+    "task_id": "Prob102_circuit3",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output q\n);\n\n  assign q = (a|b) & (c|d);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that implements a specific Boolean function. It takes four input signals (a, b, c, d) and produces one output signal (q). The output q is the result of ANDing two OR operations: it computes (a OR b) AND (c OR d), meaning the output is high only when at least one of {a, b} is high AND at least one of {c, d} is high."
+  },
+  {
+    "task_id": "Prob103_circuit2",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output q\n);\n\n  assign q = ~a^b^c^d;\n\nendmodule",
+    "generated_spec": "# Module Description: TopModule\n\nThe **TopModule** is a combinational logic circuit that implements a specific Boolean function with four inputs (a, b, c, d) and one output (q).\n\nThe module performs the following operation:\n1. Inverts input `a` (using the `~` operator)\n2. XORs the inverted `a` with inputs `b`, `c`, and `d` (using the `^` XOR operator)\n\nThe output `q` equals `(NOT a) XOR b XOR c XOR d`. This effectively computes an XOR chain where the first input is inverted before being XORed with the remaining three inputs."
+  },
+  {
+    "task_id": "Prob104_mt2015_muxdff",
+    "rtl": "module TopModule (\n  input clk,\n  input L,\n  input q_in,\n  input r_in,\n  output reg Q\n);\n\n  initial Q=0;\n  always @(posedge clk)\n    Q <= L ? r_in : q_in;\n\nendmodule",
+    "generated_spec": "# TopModule Description\n\nThe **TopModule** is a simple D flip-flop with a 2-to-1 multiplexer at its input. On each positive edge of the clock (`clk`), the module samples one of two input signals based on a load control signal (`L`). \n\nWhen `L` is high (1), the output register `Q` captures the value from `r_in`; when `L` is low (0), it captures the value from `q_in`. The output `Q` is initialized to 0 at the start of simulation. This module is commonly used for implementing loadable shift registers or selectable data paths in digital circuits."
+  },
+  {
+    "task_id": "Prob105_rotate100",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [1:0] ena,\n  input [99:0] data,\n  output reg [99:0] q\n);\n\n  always @(posedge clk) begin\n    if (load)\n      q <= data;\n    else if (ena == 2'h1)\n      q <= {q[0], q[99:1]};\n    else if (ena == 2'h2)\n      q <= {q[98:0], q[99]};\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 100-bit shift register with parallel load capability. \n\nOn each clock edge, it can perform one of three operations based on control signals:\n1. **Load mode** (`load=1`): Loads the 100-bit `data` input into register `q`\n2. **Right shift mode** (`ena=2'h1`): Rotates/shifts the bits right by wrapping the LSB to the MSB position\n3. **Left shift mode** (`ena=2'h2`): Rotates/shifts the bits left by wrapping the MSB to the LSB position\n\nIf neither load nor a valid ena value is asserted, the register holds its current value."
+  },
+  {
+    "task_id": "Prob106_always_nolatches",
+    "rtl": "module TopModule (\n  input [15:0] scancode,\n  output reg left,\n  output reg down,\n  output reg right,\n  output reg up\n);\n\n  always @(*) begin\n    {up, left, down, right} = 0;\n    case (scancode)\n      16'he06b: left = 1;\n      16'he072: down = 1;\n      16'he074: right = 1;\n      16'he075: up = 1;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a scancode decoder that converts 16-bit keyboard scancodes into directional arrow key signals. It takes a 16-bit scancode as input and outputs four single-bit signals (left, down, right, up) corresponding to arrow key presses. The module uses a combinational always block with a case statement to detect specific scancodes (0xe06b for left, 0xe072 for down, 0xe074 for right, and 0xe075 for up) and asserts the corresponding output signal high while keeping all others low."
+  },
+  {
+    "task_id": "Prob107_fsm1s",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input reset,\n  output out\n);\n\n  parameter A=0, B=1;\n  reg state;\n  reg next;\n\n    always_comb begin\n    case (state)\n      A: next = in ? A : B;\n      B: next = in ? B : A;\n    endcase\n    end\n\n    always @(posedge clk) begin\n    if (reset) state <= B;\n        else state <= next;\n  end\n\n  assign out = (state==B);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple finite state machine (FSM) with two states (A and B) that implements a toggle-based detector circuit.\n\nThe module operates as follows:\n- It has two states: A and B, with B as the reset state\n- The state transitions depend on the input `in`: when `in` is high, the FSM stays in its current state; when `in` is low, it toggles to the opposite state\n- The output `out` is asserted (high) whenever the FSM is in state B\n- On reset, the FSM initializes to state B\n- All state updates occur on the positive edge of the clock\n\nThis circuit essentially detects patterns in the input signal and indicates when it's in state B through the output signal."
+  },
+  {
+    "task_id": "Prob108_rule90",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [511:0] data,\n  output reg [511:0] q\n);\n\n  always @(posedge clk) begin\n    if (load)\n      q <= data;\n    else begin\n      q <= q[$bits(q)-1:1] ^ {q[$bits(q)-2:0], 1'b0} ;\n    end\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 512-bit Galois Linear Feedback Shift Register (LFSR) with parallel load capability.\n\nOn each clock cycle, if the `load` signal is high, it loads the 512-bit `data` input into the register `q`. Otherwise, it performs an LFSR operation by XORing the current value of `q` with a left-shifted version of itself (shifted by 1 bit with a 0 inserted at the LSB). This creates a pseudo-random sequence generator that can be initialized with any 512-bit value."
+  },
+  {
+    "task_id": "Prob109_fsm1",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input areset,\n  output out\n);\n\n  parameter A=0, B=1;\n  reg state;\n  reg next;\n\n    always_comb begin\n    case (state)\n      A: next = in ? A : B;\n      B: next = in ? B : A;\n    endcase\n    end\n\n    always @(posedge clk, posedge areset) begin\n    if (areset) state <= B;\n        else state <= next;\n  end\n\n  assign out = (state==B);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with asynchronous reset that implements a simple 2-state Moore machine.\n\nThe module has two states (A and B) and transitions between them based on the input signal `in`. When `in` is high, the FSM stays in its current state; when `in` is low, it toggles to the other state. The asynchronous reset (`areset`) forces the state machine to state B when asserted. The output `out` is high when the FSM is in state B and low when in state A, making this a Moore machine where the output depends only on the current state."
+  },
+  {
+    "task_id": "Prob110_fsm2",
+    "rtl": "module TopModule (\n  input clk,\n  input j,\n  input k,\n  input areset,\n  output out\n);\n\n  parameter A=0, B=1;\n  reg state;\n  reg next;\n\n    always_comb begin\n    case (state)\n      A: next = j ? B : A;\n      B: next = k ? A : B;\n    endcase\n    end\n\n    always @(posedge clk, posedge areset) begin\n    if (areset) state <= A;\n        else state <= next;\n  end\n\n  assign out = (state==B);\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a 2-state finite state machine (FSM) with asynchronous reset. \n\nThe module has two states (A and B) and transitions between them based on inputs `j` and `k`: when in state A, it moves to state B if `j` is high; when in state B, it returns to state A if `k` is high. The FSM includes an asynchronous active-high reset (`areset`) that forces the state machine to state A. The output `out` is high when the FSM is in state B and low when in state A. This behavior resembles a JK flip-flop functionality implemented as a state machine."
+  },
+  {
+    "task_id": "Prob111_fsm2s",
+    "rtl": "module TopModule (\n  input clk,\n  input j,\n  input k,\n  input reset,\n  output out\n);\n\n  parameter A=0, B=1;\n  reg state;\n  reg next;\n\n    always_comb begin\n    case (state)\n      A: next = j ? B : A;\n      B: next = k ? A : B;\n    endcase\n    end\n\n    always @(posedge clk) begin\n    if (reset) state <= A;\n        else state <= next;\n  end\n\n  assign out = (state==B);\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a 2-state finite state machine (FSM) with JK-like control inputs. \n\nThe module has two states (A and B) and transitions between them based on inputs `j` and `k`: when in state A, it moves to state B if `j` is high; when in state B, it returns to state A if `k` is high. The FSM uses synchronous reset to initialize to state A on the positive clock edge. The output `out` is high (1) when the FSM is in state B and low (0) when in state A."
+  },
+  {
+    "task_id": "Prob112_always_case2",
+    "rtl": "module TopModule (\n  input [3:0] in,\n  output reg [1:0] pos\n);\n\n  always @(*) begin\n    case (in)\n      4'h0: pos = 2'h0;\n      4'h1: pos = 2'h0;\n      4'h2: pos = 2'h1;\n      4'h3: pos = 2'h0;\n      4'h4: pos = 2'h2;\n      4'h5: pos = 2'h0;\n      4'h6: pos = 2'h1;\n      4'h7: pos = 2'h0;\n      4'h8: pos = 2'h3;\n      4'h9: pos = 2'h0;\n      4'ha: pos = 2'h1;\n      4'hb: pos = 2'h0;\n      4'hc: pos = 2'h2;\n      4'hd: pos = 2'h0;\n      4'he: pos = 2'h1;\n      4'hf: pos = 2'h0;\n      default: pos = 2'b0;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a priority encoder that finds the position of the least significant bit (LSB) set to '1' in a 4-bit input vector.\n\nThe module takes a 4-bit input `in` and outputs a 2-bit value `pos` that indicates the position (0-3) of the lowest '1' bit. For example:\n- If bit 0 is '1' (odd numbers like 0x1, 0x3, 0x5, etc.), it outputs 0\n- If bit 0 is '0' but bit 1 is '1' (like 0x2, 0x6, 0xE), it outputs 1\n- If bits 0-1 are '0' but bit 2 is '1' (like 0x4, 0xC), it outputs 2\n- If bits 0-2 are '0' but bit 3 is '1' (0x8), it outputs 3\n\nThe implementation uses a combinational case statement to map each possible 4-bit input value to its corresponding LSB position."
+  },
+  {
+    "task_id": "Prob113_2012_q1g",
+    "rtl": "module TopModule (\n  input [3:0] x,\n  output logic f\n);\n\n  always_comb begin\n    case (x)\n      4'h0: f = 1;\n      4'h1: f = 1;\n      4'h2: f = 0;\n      4'h3: f = 0;\n      4'h4: f = 1;\n      4'h5: f = 1;\n      4'h6: f = 1;\n      4'h7: f = 0;\n      4'h8: f = 0;\n      4'h9: f = 0;\n      4'ha: f = 0;\n      4'hb: f = 0;\n      4'hc: f = 1;\n      4'hd: f = 0;\n      4'he: f = 1;\n      4'hf: f = 1;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The `TopModule` is a combinational logic circuit that implements a lookup table (LUT) for a single-bit Boolean function. It takes a 4-bit input `x` and produces a 1-bit output `f` based on a case statement that maps each of the 16 possible input values (0x0 through 0xF) to either 1 or 0. Specifically, the output `f` is 1 for input values 0, 1, 4, 5, 6, 12, 14, and 15, and 0 for all other input values (2, 3, 7, 8, 9, 10, 11, 13)."
+  },
+  {
+    "task_id": "Prob114_bugs_case",
+    "rtl": "module TopModule (\n  input [7:0] code,\n  output reg [3:0] out,\n  output reg valid\n);\n\n  // uhh.. make a case statement: maps scancode to 0-9, but accidentally\n  // infer a latch? and have one of the entries be wrong? (duplicate\n  // case, using different base!)\n\n  always @(*) begin\n    out = 0;\n    valid = 1;\n    case (code)\n      8'h45: out = 0;\n      8'h16: out = 1;\n      8'h1e: out = 2;\n      8'h26: out = 3;\n      8'h25: out = 4;\n      8'h2e: out = 5;\n      8'h36: out = 6;\n      8'h3d: out = 7;\n      8'h3e: out = 8;\n      8'h46: out = 9;\n      default: valid = 0;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a scancode-to-decimal decoder that converts PS/2 keyboard scancodes to their corresponding numeric values (0-9).\n\nThe module takes an 8-bit scancode input (`code`) and outputs a 4-bit value (`out`) representing digits 0-9, along with a `valid` flag that indicates whether the input scancode corresponds to a valid numeric key. The module uses a combinational case statement to map specific hexadecimal scancodes (like 0x45 for '0', 0x16 for '1', etc.) to their respective decimal digit values. If the input scancode doesn't match any of the defined numeric key scancodes, the `valid` output is set to 0 to indicate an invalid input."
+  },
+  {
+    "task_id": "Prob115_shift18",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input ena,\n  input [1:0] amount,\n  input [63:0] data,\n  output reg [63:0] q\n);\n\n  always @(posedge clk) begin\n    if (load)\n      q <= data;\n    else if (ena) case (amount)\n      2'b00: q <= {q[62:0], 1'b0};\n      2'b01: q <= {q[55:0], 8'b0};\n      2'b10: q <= {q[63], q[63:1]};\n      2'b11: q <= {{8{q[63]}}, q[63:8]};\n      default: q <= 64'hx;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 64-bit barrel shifter with load capability. \n\nOn each clock cycle, it either:\n1. Loads new data when `load` is asserted, or\n2. When `ena` is high, performs one of four shift operations based on the `amount` input:\n   - `2'b00`: Left shift by 1 bit (logical)\n   - `2'b01`: Left shift by 8 bits (logical)\n   - `2'b10`: Right shift by 1 bit (arithmetic, sign-extended)\n   - `2'b11`: Right shift by 8 bits (arithmetic, sign-extended)\n\nThe module supports both logical left shifts and arithmetic right shifts (preserving the sign bit at position 63)."
+  },
+  {
+    "task_id": "Prob116_m2014_q3",
+    "rtl": "module TopModule (\n  input [3:0] x,\n  output logic f\n);\n\n  always_comb begin\n    case (x)\n      4'h0: f = 1'bx;\n      4'h1: f = 1'bx;\n      4'h2: f = 0;\n      4'h3: f = 1'bx;\n      4'h4: f = 1;\n      4'h5: f = 1'bx;\n      4'h6: f = 1;\n      4'h7: f = 0;\n      4'h8: f = 0;\n      4'h9: f = 0;\n      4'ha: f = 1'bx;\n      4'hb: f = 1;\n      4'hc: f = 1;\n      4'hd: f = 1'bx;\n      4'he: f = 1;\n      4'hf: f = 1'bx;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The `TopModule` is a combinational logic module that implements a 4-input lookup table (LUT). It takes a 4-bit input `x` and produces a single-bit output `f` based on a case statement that maps each of the 16 possible input values (0x0 through 0xF) to either logic 0, logic 1, or don't-care (1'bx). The don't-care values (1'bx) indicate that for those specific input combinations, the output can be either 0 or 1, which allows for potential optimization during synthesis."
+  },
+  {
+    "task_id": "Prob117_circuit9",
+    "rtl": "module TopModule (\n  input clk,\n  input a,\n  output reg [2:0] q\n);\n\n  always @(posedge clk)\n    if (a)\n      q <= 4;\n    else if (q == 6)\n      q <= 0;\n    else\n      q <= q + 1'b1;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a synchronous counter with conditional reset functionality. \n\nOn each positive clock edge, the module checks if input `a` is high - if so, it resets the 3-bit counter `q` to 4. Otherwise, if the counter reaches 6, it wraps around to 0. In all other cases, the counter increments by 1. This creates a modified counting sequence that can be interrupted by the `a` signal to restart from 4, and naturally cycles from 0 through 6 before wrapping back to 0."
+  },
+  {
+    "task_id": "Prob118_history_shift",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input predict_valid,\n  input predict_taken,\n  output logic [31:0] predict_history,\n\n  input train_mispredicted,\n  input train_taken,\n  input [31:0] train_history\n);\n\n  always@(posedge clk, posedge areset)\n    if (areset) begin\n      predict_history = 0;\n        end  else begin\n      if (train_mispredicted)\n        predict_history <= {train_history, train_taken};\n      else if (predict_valid)\n        predict_history <= {predict_history, predict_taken};\n    end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a branch prediction history register that maintains a 32-bit shift register of branch outcomes for use in a processor's branch predictor.\n\nThe module operates as follows:\n\n1. **Asynchronous Reset**: When `areset` is asserted, the prediction history is cleared to 0.\n\n2. **Misprediction Recovery**: When `train_mispredicted` is high, the module restores the history to a previous correct state by loading `train_history` and appending the actual branch outcome (`train_taken`) to it.\n\n3. **Normal Prediction Update**: When a valid prediction occurs (`predict_valid` is high) and there's no misprediction, the module shifts in the predicted branch direction (`predict_taken`) into the least significant bit of the history register.\n\nThis implements a typical branch history table mechanism used in modern processors for dynamic branch prediction, where the history of recent branch directions is used to predict future branch behavior."
+  },
+  {
+    "task_id": "Prob119_fsm3",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input areset,\n  output out\n);\n\n  parameter A=0, B=1, C=2, D=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  always_comb begin\n  case (state)\n    A: next = in ? B : A;\n    B: next = in ? B : C;\n    C: next = in ? D : A;\n    D: next = in ? B : C;\n  endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= A;\n      else state <= next;\n  end\n\n  assign out = (state==D);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with asynchronous reset that implements a sequence detector. \n\nThe module has four states (A, B, C, D) and transitions between them based on the input signal `in`. The state transitions follow a specific pattern: from state A, it moves to B when `in` is high, otherwise stays in A; from B it stays or moves to C; from C it goes to D or back to A; and from D it goes to B or C. \n\nThe output `out` is asserted high only when the FSM is in state D, making this a Moore-type state machine. The FSM includes an asynchronous active-high reset (`areset`) that returns the machine to state A."
+  },
+  {
+    "task_id": "Prob120_fsm3s",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input reset,\n  output out\n);\n\n  parameter A=0, B=1, C=2, D=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  always_comb begin\n    case (state)\n      A: next = in ? B : A;\n      B: next = in ? B : C;\n      C: next = in ? D : A;\n      D: next = in ? B : C;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= A;\n      else state <= next;\n  end\n\n  assign out = (state==D);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with four states (A, B, C, D) that implements a sequence detector. \n\nThe module uses synchronous reset and transitions between states based on the input signal `in` on each clock edge. The state transitions follow a specific pattern: from state A, it moves to B when `in` is high, otherwise stays in A; from B it stays in B or moves to C; from C it goes to D or back to A; and from D it goes to B or C. The output `out` is asserted high only when the FSM is in state D, making this likely a pattern detector that recognizes a specific sequence of input values."
+  },
+  {
+    "task_id": "Prob121_2014_q3bfsm",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input x,\n  output reg z\n);\n\n  parameter A=0, B=1, C=2, D=3, E=4;\n  reg [2:0] state, next;\n\n  always @(posedge clk) begin\n    if (reset) state <= A;\n    else state <= next;\n  end\n\n  always_comb begin\n    case (state)\n      A: next = x ? B : A;\n      B: next = x ? E : B;\n      C: next = x ? B : C;\n      D: next = x ? C : B;\n      E: next = x ? E : D;\n      default: next = 'x;\n    endcase\n  end\n\n  assign z = (state == D) || (state == E);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with 5 states (A, B, C, D, E) that operates on a clock signal with synchronous reset. \n\nThe module takes an input signal `x` and produces an output `z` based on the current state. The FSM transitions between states according to the value of `x`: when `x` is high, it follows one transition path, and when `x` is low, it follows another path as defined in the combinational logic block. The output `z` is asserted (set to 1) whenever the FSM is in state D or state E, and is 0 otherwise."
+  },
+  {
+    "task_id": "Prob122_kmap4",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output reg out\n);\n\n  always @(*) begin\n    case({a,b,c,d})\n      4'h0: out = 0;\n      4'h1: out = 1;\n      4'h3: out = 0;\n      4'h2: out = 1;\n      4'h4: out = 1;\n      4'h5: out = 0;\n      4'h7: out = 1;\n      4'h6: out = 0;\n      4'hc: out = 0;\n      4'hd: out = 1;\n      4'hf: out = 0;\n      4'he: out = 1;\n      4'h8: out = 1;\n      4'h9: out = 0;\n      4'hb: out = 1;\n      4'ha: out = 0;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that implements a 4-input truth table using a case statement. \n\nThe module takes four single-bit inputs (a, b, c, d) and produces a single-bit output (out). It concatenates the four inputs into a 4-bit value and uses a case statement to map each of the 16 possible input combinations (0x0 through 0xF) to a specific output value (either 0 or 1). \n\nLooking at the pattern, the output appears to implement the logic function: **out = a XOR b XOR c XOR d** (an odd parity checker), where the output is 1 when an odd number of inputs are high, and 0 when an even number of inputs are high."
+  },
+  {
+    "task_id": "Prob123_bugs_addsubz",
+    "rtl": "module TopModule (\n  input do_sub,\n  input [7:0] a,\n  input [7:0] b,\n  output reg [7:0] out,\n  output reg result_is_zero\n);\n\n  always @(*) begin\n    case (do_sub)\n      0: out = a + b;\n      1: out = a - b;\n    endcase\n    result_is_zero = (out == 0);\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple 8-bit arithmetic logic unit (ALU) that performs either addition or subtraction based on a control signal.\n\nWhen `do_sub` is 0, the module adds the two 8-bit inputs `a` and `b`. When `do_sub` is 1, it subtracts `b` from `a`. The result is output on the 8-bit `out` signal. Additionally, the module includes a zero-detection feature that sets the `result_is_zero` flag high when the output equals zero, which can be useful for conditional operations or status checking."
+  },
+  {
+    "task_id": "Prob124_rule110",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [511:0] data,\n  output reg [511:0] q\n);\n\n  always @(posedge clk) begin\n    if (load)\n      q <= data;\n    else begin\n      q <=\n      ~((q[$bits(q)-1:1] & q[$bits(q)-1:0] & {q[$bits(q)-2:0], 1'b0}) |\n      (~q[$bits(q)-1:1] & ~q[$bits(q)-1:0] & ~{q[$bits(q)-2:0], 1'b0}) |\n      (q[$bits(q)-1:1] & ~q[$bits(q)-1:0] & ~{q[$bits(q)-2:0], 1'b0}) )\n      ;\n    end\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 512-bit cellular automaton implementation that operates on the positive edge of a clock signal. \n\nWhen the `load` signal is asserted, it loads a 512-bit input `data` value into the output register `q`. When `load` is deasserted, the module applies a cellular automaton rule to update each bit based on its current value and its two neighbors (left and right). The specific rule implemented appears to be Rule 110 or a similar elementary cellular automaton rule, where each bit's next state is determined by the inverted result of a Boolean function involving three consecutive bits: the bit itself, its left neighbor, and its right neighbor. The module continuously updates the state on each clock cycle when not loading new data."
+  },
+  {
+    "task_id": "Prob125_kmap3",
+    "rtl": "module TopModule (\n  input a,\n  input b,\n  input c,\n  input d,\n  output reg out\n);\n\n  always @(*) begin\n    case({a,b,c,d})\n      4'h0: out = 0;\n      4'h1: out = 0;\n      4'h3: out = 1;\n      4'h2: out = 1;\n      4'h4: out = 1'bx;\n      4'h5: out = 0;\n      4'h7: out = 0;\n      4'h6: out = 0;\n      4'hc: out = 1;\n      4'hd: out = 1'bx;\n      4'hf: out = 1;\n      4'he: out = 1;\n      4'h8: out = 1;\n      4'h9: out = 1'bx;\n      4'hb: out = 1;\n      4'ha: out = 1;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that implements a 4-input lookup table (LUT). It takes four single-bit inputs (a, b, c, d) and produces a single-bit output (out) based on a case statement that evaluates all 16 possible input combinations (0x0 through 0xF). The module uses a combinational always block to map specific input patterns to corresponding output values, where some combinations produce 0, others produce 1, and a few cases (0x4, 0x9, 0xD) produce don't-care values (1'bx). This appears to implement a custom Boolean function defined by the truth table encoded in the case statement."
+  },
+  {
+    "task_id": "Prob126_circuit6",
+    "rtl": "module TopModule (\n  input [2:0] a,\n  output reg [15:0] q\n);\n\n  always @(*)\n    case (a)\n      0: q = 4658;\n      1: q = 44768;\n      2: q = 10196;\n      3: q = 23054;\n      4: q = 8294;\n      5: q = 25806;\n      6: q = 50470;\n      7: q = 12057;\n    endcase\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic module that implements an 8-entry lookup table (LUT). It takes a 3-bit input `a` (which can represent values 0-7) and outputs a corresponding 16-bit value `q` based on the input. The module uses a case statement to map each possible input value to a specific predefined 16-bit constant, essentially functioning as a small read-only memory or decoder with custom output values."
+  },
+  {
+    "task_id": "Prob127_lemmings1",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input bump_left,\n  input bump_right,\n  output walk_left,\n  output walk_right\n);\n\n  parameter WL=0, WR=1;\n  reg state;\n  reg next;\n\n  always_comb begin\n    case (state)\n      WL: next = bump_left ? WR : WL;\n      WR: next = bump_right ? WL: WR;\n    endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= WL;\n      else state <= next;\n  end\n\n  assign walk_left = (state==WL);\n  assign walk_right = (state==WR);\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a simple finite state machine (FSM) that controls a walking direction behavior with two states: walk left (WL) and walk right (WR).\n\nThe module uses bump sensors (`bump_left` and `bump_right`) to change direction - when walking left and hitting a left bump, it switches to walking right, and vice versa. The state machine is synchronously clocked with an asynchronous active-high reset (`areset`) that initializes the system to the walk left state. The outputs `walk_left` and `walk_right` indicate the current walking direction based on the current state."
+  },
+  {
+    "task_id": "Prob128_fsm_ps2",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] in,\n  input reset,\n  output done\n);\n\n  parameter BYTE1=0, BYTE2=1, BYTE3=2, DONE=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  wire in3 = in[3];\n\n  always_comb begin\n    case (state)\n      BYTE1: next = in3 ? BYTE2 : BYTE1;\n      BYTE2: next = BYTE3;\n      BYTE3: next = DONE;\n      DONE: next = in3 ? BYTE2 : BYTE1;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= BYTE1;\n      else state <= next;\n  end\n\n  assign done = (state==DONE);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) that detects a specific 3-byte sequence based on bit 3 of the input byte.\n\nThe module progresses through four states (BYTE1, BYTE2, BYTE3, DONE):\n- It starts in BYTE1 and only advances to BYTE2 when `in[3]` is high\n- From BYTE2, it unconditionally moves to BYTE3\n- From BYTE3, it moves to DONE\n- Once in DONE, it restarts the sequence detection (going back to BYTE2 if `in[3]` is high, or BYTE1 if low)\n\nThe `done` output signal goes high when the state machine reaches the DONE state, indicating successful detection of the sequence. The module can be reset synchronously to return to the initial BYTE1 state."
+  },
+  {
+    "task_id": "Prob129_ece241_2013_q8",
+    "rtl": "module TopModule (\n  input clk,\n  input aresetn,\n  input x,\n  output reg z\n);\n\n  parameter S=0, S1=1, S10=2;\n  reg[1:0] state, next;\n\n  always@(posedge clk, negedge aresetn)\n    if (!aresetn)\n      state <= S;\n    else\n      state <= next;\n\n  always_comb begin\n    case (state)\n      S: next = x ? S1 : S;\n      S1: next = x ? S1 : S10;\n      S10: next = x ? S1 : S;\n      default: next = 'x;\n    endcase\n  end\n\n  always_comb begin\n    case (state)\n      S: z = 0;\n      S1: z = 0;\n      S10: z = x;\n      default: z = 'x;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) that detects a specific sequence pattern on its input `x`. \n\nThis module implements a Moore/Mealy hybrid FSM with three states (S, S1, S10) that recognizes the binary sequence \"101\". The state machine transitions through states based on the input `x`: starting from state S, it moves to S1 when it sees a '1', then to S10 when it sees a '0', and finally outputs `z=1` when it receives another '1' while in state S10 (completing the \"101\" pattern). The module uses asynchronous active-low reset (`aresetn`) to initialize the state machine to the starting state S. The output `z` is only high when the machine is in state S10 and receives a '1' input, effectively detecting the \"101\" sequence."
+  },
+  {
+    "task_id": "Prob130_circuit5",
+    "rtl": "module TopModule (\n  input [3:0] a,\n  input [3:0] b,\n  input [3:0] c,\n  input [3:0] d,\n  input [3:0] e,\n  output reg [3:0] q\n);\n\n  always @(*)\n    case (c)\n      0: q = b;\n      1: q = e;\n      2: q = a;\n      3: q = d;\n      default: q = 4'hf;\n    endcase\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 4-bit multiplexer (MUX) that selects one of four 4-bit input signals based on a control signal. \n\nThe module takes five 4-bit inputs (a, b, c, d, e) and produces one 4-bit output (q). Input `c` acts as the select signal that determines which input gets routed to the output: when c=0, output q gets b; when c=1, q gets e; when c=2, q gets a; when c=3, q gets d. For any other value of c, the output defaults to 4'hF (all ones). This is implemented using a combinational always block with a case statement."
+  },
+  {
+    "task_id": "Prob131_mt2015_q4",
+    "rtl": "module TopModule (\n  input x,\n  input y,\n  output z\n);\n\n  assign z = x|~y;\n\nendmodule",
+    "generated_spec": "The module **TopModule** implements a simple combinational logic circuit with two inputs and one output. It performs a logical OR operation between input `x` and the inverted (NOT) value of input `y`, then assigns the result to output `z`. In other words, the output `z` is high (1) when either `x` is high OR `y` is low."
+  },
+  {
+    "task_id": "Prob132_always_if2",
+    "rtl": "module TopModule (\n  input cpu_overheated,\n  output reg shut_off_computer,\n  input arrived,\n  input gas_tank_empty,\n  output reg keep_driving\n);\n\n  always @(*) begin\n    if (cpu_overheated)\n      shut_off_computer = 1;\n    else\n      shut_off_computer = 0;\n  end\n\n  always @(*) begin\n    if (~arrived)\n      keep_driving = !gas_tank_empty;\n    else\n      keep_driving = 1'b0;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** implements two independent combinational logic circuits:\n\n1. **Computer shutdown control**: It monitors a `cpu_overheated` signal and sets `shut_off_computer` to 1 (high) when the CPU is overheated, otherwise keeps it at 0.\n\n2. **Driving control**: It manages a `keep_driving` signal based on two conditions - the module keeps driving only if the destination has not been `arrived` at AND the `gas_tank_empty` is false (there's gas available). Once arrived or out of gas, it stops driving (sets `keep_driving` to 0).\n\nBoth outputs are implemented using combinational always blocks that respond immediately to input changes."
+  },
+  {
+    "task_id": "Prob133_2014_q3fsm",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input s,\n  input w,\n  output reg z\n);\n\n  parameter A=0, B=1, C=2, S10=3, S11=4, S20=5, S21=6, S22=7;\n  reg [2:0] state, next;\n\n  always @(posedge clk) begin\n    if (reset) state <= A;\n    else state <= next;\n  end\n\n  always_comb begin\n    case (state)\n      A: next = s ? B : A;\n      B: next = w ? S11 : S10;\n      C: next = w ? S11 : S10;\n      S10: next = w ? S21 : S20;\n      S11: next = w ? S22 : S21;\n      S20: next = B;\n      S21: next = w ? C : B;\n      S22: next = w ? B : C;\n      default: next = 'x;\n    endcase\n  end\n\n  assign z = (state == C);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with 8 states that processes two input signals `s` and `w` to generate an output `z`.\n\nThe module implements a sequential circuit that:\n- Starts in state A and waits for signal `s` to transition to state B\n- Progresses through intermediate states (S10, S11, S20, S21, S22) based on the value of input `w`\n- Eventually reaches state C, at which point output `z` becomes high (1)\n- Uses synchronous reset to return to the initial state A\n- The state transitions follow a specific pattern where the FSM appears to be checking or counting sequences of the `w` input before asserting the output signal\n\nThe output `z` is asserted only when the FSM is in state C, indicating that some specific sequence or condition has been satisfied."
+  },
+  {
+    "task_id": "Prob134_2014_q3c",
+    "rtl": "module TopModule (\n  input clk,\n  input x,\n  input [2:0] y,\n  output reg Y0,\n  output reg z\n);\n\n  always_comb begin\n    case ({y[2:0], x})\n      4'h0: Y0 = 0;\n      4'h1: Y0 = 1;\n      4'h2: Y0 = 1;\n      4'h3: Y0 = 0;\n      4'h4: Y0 = 0;\n      4'h5: Y0 = 1;\n      4'h6: Y0 = 1;\n      4'h7: Y0 = 0;\n      4'h8: Y0 = 1;\n      4'h9: Y0 = 0;\n      default: Y0 = 1'bx;\n    endcase\n\n    case (y[2:0])\n      3'h0: z = 0;\n      3'h1: z = 0;\n      3'h2: z = 0;\n      3'h3: z = 1;\n      3'h4: z = 1;\n      default: z = 1'bx;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic circuit that implements two lookup tables (LUTs) based on its inputs.\n\nThe module takes a clock signal `clk`, a single-bit input `x`, and a 3-bit input `y`, and produces two outputs: `Y0` and `z`. \n\nThe first combinational block generates output `Y0` based on a 4-bit concatenation of `y` and `x` (`{y[2:0], x}`), implementing a 16-entry lookup table where specific 4-bit input combinations map to predetermined output values (0 or 1).\n\nThe second combinational block generates output `z` based solely on the 3-bit input `y`, implementing an 8-entry lookup table. When `y` is 0-2, `z` outputs 0; when `y` is 3-4, `z` outputs 1; and for other values of `y`, both outputs produce undefined values (`x`).\n\nNote: The `clk` input is declared but not used in the module."
+  },
+  {
+    "task_id": "Prob135_m2014_q6b",
+    "rtl": "module TopModule (\n  input [2:0] y,\n  input w,\n  output reg Y1\n);\n\n  always_comb begin\n    case ({y, w})\n      4'h0: Y1 = 1'b0;\n      4'h1: Y1 = 1'b0;\n      4'h2: Y1 = 1'b1;\n      4'h3: Y1 = 1'b1;\n      4'h4: Y1 = 1'b0;\n      4'h5: Y1 = 1'b1;\n      4'h6: Y1 = 1'b0;\n      4'h7: Y1 = 1'b0;\n      4'h8: Y1 = 1'b0;\n      4'h9: Y1 = 1'b1;\n      4'ha: Y1 = 1'b1;\n      4'hb: Y1 = 1'b1;\n      default: Y1 = 1'bx;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a combinational logic module that implements a lookup table (LUT) or truth table. It takes a 3-bit input `y` and a 1-bit input `w` (combined to form a 4-bit value), and produces a single-bit output `Y1` based on a case statement. \n\nThe module concatenates the inputs `{y, w}` to create a 4-bit address and uses it to select one of 12 defined output values (0x0 through 0xb). For input combinations 0-11, it outputs specific binary values (either 0 or 1), while any other input combination results in an undefined output ('x'). This appears to be implementing a state machine's next-state logic or a custom Boolean function."
+  },
+  {
+    "task_id": "Prob136_m2014_q6",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input w,\n  output z\n);\n\n  parameter A=0, B=1, C=2, D=3, E=4, F=5;\n  reg [2:0] state, next;\n\n  always @(posedge clk)\n    if (reset)\n      state <= A;\n    else\n      state <= next;\n\n  always_comb begin\n    case(state)\n      A: next = w ? A : B;\n      B: next = w ? D : C;\n      C: next = w ? D : E;\n      D: next = w ? A : F;\n      E: next = w ? D : E;\n      F: next = w ? D : C;\n      default: next = 'x;\n    endcase\n  end\n\n  assign z = (state == E || state == F);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with 6 states (A through F) that processes an input signal `w` and produces an output `z`.\n\nThe module implements a synchronous sequential circuit that:\n- Transitions between states based on the current state and input `w` value on each clock edge\n- Has a synchronous active-high reset that returns the FSM to state A\n- Outputs `z = 1` when the FSM is in either state E or state F, and `z = 0` otherwise\n\nThe state transitions are defined combinationally, where each state has two possible next states depending on whether `w` is high or low. This appears to be a pattern detector or sequence recognizer circuit."
+  },
+  {
+    "task_id": "Prob137_fsm_serial",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input reset,\n  output done\n);\n\n  parameter B0=0, B1=1, B2=2, B3=3, B4=4, B5=5, B6=6, B7=7, START=8, STOP=9, DONE=10, ERR=11;\n  reg [3:0] state;\n  reg [3:0] next;\n\n  always_comb begin\n    case (state)\n      START: next = in ? START : B0;  // start bit is 0\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = B4;\n      B4: next = B5;\n      B5: next = B6;\n      B6: next = B7;\n      B7: next = STOP;\n      STOP: next = in ? DONE : ERR;  // stop bit is 1. Idle state is 1.\n      DONE: next = in ? START : B0;\n      ERR: next = in ? START : ERR;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= START;\n      else state <= next;\n  end\n\n  assign done = (state==DONE);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a serial data receiver state machine that implements a UART-like protocol detector. \n\nThe module monitors an input serial data line (`in`) and validates proper frame structure consisting of:\n- A start bit (logic 0)\n- 8 data bits (B0-B7)\n- A stop bit (logic 1)\n\nThe state machine sequences through these states on each clock cycle. If a valid stop bit is detected after the 8 data bits, it asserts the `done` output signal for one cycle. If the stop bit is invalid (logic 0 instead of 1), it enters an error state. The module includes a synchronous `reset` to return to the START state. This design appears to detect properly framed serial bytes but doesn't capture the actual data values."
+  },
+  {
+    "task_id": "Prob138_2012_q2fsm",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input w,\n  output z\n);\n\n  parameter A=0,B=1,C=2,D=3,E=4,F=5;\n  reg[2:0] state, next;\n\n  always @(posedge clk)\n    if (reset) state <= A;\n    else state <= next;\n\n  always_comb begin\n    case (state)\n      A: next = w ? B : A;\n      B: next = w ? C : D;\n      C: next = w ? E : D;\n      D: next = w ? F : A;\n      E: next = w ? E : D;\n      F: next = w ? C : D;\n      default: next = 'x;\n    endcase\n  end\n\n  assign z = (state == E) || (state == F);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with 6 states (A through F) that processes an input signal `w` and produces an output `z`.\n\nThe module implements a sequential circuit with synchronous reset that transitions between states based on the current state and the input `w` value. On each clock edge, the FSM moves to the next state according to the combinational logic defined in the case statement. The output `z` is asserted high (1) whenever the FSM is in state E or state F, and low (0) otherwise. This appears to be a pattern detector or sequence recognizer that signals when specific input sequences have been detected by reaching states E or F."
+  },
+  {
+    "task_id": "Prob139_2013_q2bfsm",
+    "rtl": "module TopModule (\n  input clk,\n  input resetn,\n  input x,\n  input y,\n  output f,\n  output g\n);\n\n  parameter A=0, B=1, S0=2, S1=3, S10=4, G1=5, G2=6, P0=7, P1=8;\n  reg [3:0] state, next;\n\n  always @(posedge clk) begin\n    if (~resetn) state <= A;\n    else state <= next;\n  end\n\n  always_comb begin\n    case (state)\n      A: next = B;\n      B: next = S0;\n      S0: next = x ? S1 : S0;\n      S1: next = x ? S1 : S10;\n      S10: next = x? G1 : S0;\n      G1: next = y ? P1 : G2;\n      G2: next = y ? P1 : P0;\n      P0: next = P0;\n      P1: next = P1;\n      default: next = 'x;\n    endcase\n  end\n\n  assign f = (state == B);\n  assign g = (state == G1) || (state == G2) || (state == P1);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) with 9 states that implements a sequence detector with two outputs.\n\nThe module takes two input signals `x` and `y`, along with clock and active-low reset. It progresses through an initialization sequence (states A→B→S0), then monitors input `x` to detect a specific pattern (looking for the sequence \"01\" through states S0, S1, S10). Once the pattern is detected, it transitions to states G1 and G2 where input `y` determines the final destination (either P0 or P1, which are terminal states).\n\nOutput `f` is asserted high only when in state B (during initialization), while output `g` is asserted high when in states G1, G2, or P1 (during and after the detection/decision phase)."
+  },
+  {
+    "task_id": "Prob140_fsm_hdlc",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input in,\n  output disc,\n  output flag,\n  output err\n);\n\n  parameter [3:0] S0=0, S1=1, S2=2, S3=3, S4=4, S5=5, S6=6, SERR=7, SDISC=8, SFLAG=9;\n  reg [3:0] state, next;\n\n  assign disc = state == SDISC;\n  assign flag = state == SFLAG;\n  assign err = state == SERR;\n\n  always @(posedge clk) begin\n    case (state)\n      S0: state <= in ? S1 : S0;\n      S1: state <= in ? S2 : S0;\n      S2: state <= in ? S3 : S0;\n      S3: state <= in ? S4 : S0;\n      S4: state <= in ? S5 : S0;\n      S5: state <= in ? S6 : SDISC;\n      S6: state <= in ? SERR : SFLAG;\n      SERR: state <= in ? SERR : S0;\n      SFLAG: state <= in ? S1 : S0;\n      SDISC: state <= in ? S1 : S0;\n      default: state <= 'x;\n    endcase\n\n    if (reset) state <= S0;\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) that detects specific bit patterns in a serial input stream, commonly used for HDLC (High-Level Data Link Control) protocol frame detection.\n\nThe module monitors the input signal `in` and transitions through states S0-S6 to count consecutive '1' bits. It generates three outputs:\n- **disc** (discard): Asserted when exactly six consecutive '1's are detected (abort sequence)\n- **flag**: Asserted when six consecutive '1's followed by a '0' are detected (0x7E flag pattern: 01111110)\n- **err** (error): Asserted when seven or more consecutive '1's are detected (invalid sequence)\n\nThe FSM resets to the initial state S0 on the reset signal or after detecting any of the special patterns, allowing continuous monitoring of the input stream."
+  },
+  {
+    "task_id": "Prob141_count_clock",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input ena,\n  output reg pm,\n  output reg [7:0] hh,\n  output reg [7:0] mm,\n  output reg [7:0] ss\n);\n\n  wire [6:0] enable = {\n    {hh[7:0],mm[7:0],ss[7:0]}==24'h115959,\n    {hh[3:0],mm[7:0],ss[7:0]}==20'h95959,\n    {mm[7:0],ss[7:0]}==16'h5959,\n    {mm[3:0],ss[7:0]}==12'h959,\n    ss[7:0]==8'h59,\n    ss[3:0] == 4'h9,\n    1'b1};\n\n  always @(posedge clk)\n    if (reset)\n      {pm,hh,mm,ss} <= 25'h0120000;\n    else if (ena) begin\n      if (enable[0] && ss[3:0] == 9) ss[3:0] <= 0;\n      else if (enable[0]) ss[3:0] <= ss[3:0] + 1;\n\n      if (enable[1] && ss[7:4] == 4'h5) ss[7:4] <= 0;\n      else if (enable[1]) ss[7:4] <= ss[7:4] + 1;\n\n      if (enable[2] && mm[3:0] == 9) mm[3:0] <= 0;\n      else if (enable[2]) mm[3:0] <= mm[3:0] + 1;\n\n      if (enable[3] && mm[7:4] == 4'h5) mm[7:4] <= 0;\n      else if (enable[3]) mm[7:4] <= mm[7:4] + 1;\n\n      if (enable[4] && hh[3:0] == 4'h9) hh[3:0] <= 0;\n      else if (enable[4]) hh[3:0] <= hh[3:0] + 1;\n\n      if (enable[4] && hh[7:0] == 8'h12) hh[7:0] <= 8'h1;\n      else if (enable[5]) hh[7:4] <= hh[7:4] + 1;\n\n      if (enable[6]) pm <= ~pm;\n    end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a 12-hour digital clock with AM/PM indicator implemented in Verilog.\n\nThe module counts time in BCD (Binary-Coded Decimal) format with outputs for hours (hh), minutes (mm), and seconds (ss), plus a PM indicator bit (pm). When reset, the clock initializes to 12:00:00 AM. When enabled (ena signal), it increments the time each clock cycle:\n\n- Seconds count from 00 to 59\n- Minutes count from 00 to 59  \n- Hours count from 01 to 12 (12-hour format)\n- The PM bit toggles when the time rolls over from 11:59:59 to 12:00:00\n\nThe enable wire creates a cascading enable signal that allows each digit to increment only when all lower-order digits have reached their maximum values (e.g., minutes only increment when seconds reach 59). This implements a proper BCD counter chain for timekeeping."
+  },
+  {
+    "task_id": "Prob142_lemmings2",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input bump_left,\n  input bump_right,\n  input ground,\n  output walk_left,\n  output walk_right,\n  output aaah\n);\n\n  parameter WL=0, WR=1, FALLL=2, FALLR=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  always_comb begin\n    case (state)\n      WL: next = ground ? (bump_left ? WR : WL) : FALLL;\n      WR: next = ground ? (bump_right ? WL: WR) : FALLR;\n      FALLL: next = ground ? WL : FALLL;\n      FALLR: next = ground ? WR : FALLR;\n    endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= WL;\n      else state <= next;\n  end\n\n  assign walk_left = (state==WL);\n  assign walk_right = (state==WR);\n  assign aaah = (state == FALLL) || (state == FALLR);\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a finite state machine (FSM) that controls a character's walking and falling behavior, similar to a simple platformer game character.\n\nThe module has four states: walking left (WL), walking right (WR), falling left (FALLL), and falling right (FALLR). The character walks in one direction until it bumps into something (bump_left or bump_right), which causes it to turn around and walk in the opposite direction. If the ground signal is deasserted (character walks off a ledge), the character enters a falling state while maintaining its directional orientation. When ground is reasserted (character lands), it resumes walking in the direction it was facing during the fall. The module uses asynchronous reset (areset) to initialize the state to walking left, and outputs three signals: walk_left, walk_right, and aaah (indicating the character is falling)."
+  },
+  {
+    "task_id": "Prob143_fsm_onehot",
+    "rtl": "module TopModule (\n  input in,\n  input [9:0] state,\n  output [9:0] next_state,\n  output out1,\n  output out2\n);\n\n  assign out1 = state[8] | state[9];\n  assign out2 = state[7] | state[9];\n\n  assign next_state[0] = !in && (|state[4:0] | state[7] | state[8] | state[9]);\n  assign next_state[1] = in && (state[0] | state[8] | state[9]);\n  assign next_state[2] = in && state[1];\n  assign next_state[3] = in && state[2];\n  assign next_state[4] = in && state[3];\n  assign next_state[5] = in && state[4];\n  assign next_state[6] = in && state[5];\n  assign next_state[7] = in && (state[6] | state[7]);\n  assign next_state[8] = !in && state[5];\n  assign next_state[9] = !in && state[6];\n\nendmodule",
+    "generated_spec": "# TopModule Description\n\nThe **TopModule** is a finite state machine (FSM) implementation with 10 states (represented by a 10-bit state vector). \n\n**Functionality:**\n- Takes a single input bit `in` and a 10-bit current `state` vector\n- Generates a 10-bit `next_state` vector based on the current state and input\n- Produces two output signals: `out1` (high when in state 8 or 9) and `out2` (high when in state 7 or 9)\n\n**State Transitions:**\n- When `in=1`: The FSM generally advances through states 0→1→2→3→4→5→6→7, with state 7 looping back to itself\n- When `in=0`: The FSM transitions to state 0 from multiple states (0-4, 7-9), or moves from state 5→8 or state 6→9\n\nThis appears to be a sequence detector or pattern recognition circuit that tracks input patterns and signals specific conditions through its outputs."
+  },
+  {
+    "task_id": "Prob144_conwaylife",
+    "rtl": "module TopModule (\n  input clk,\n  input load,\n  input [255:0] data,\n  output reg [255:0] q\n);\n\n  logic [323:0] q_pad;\n  always@(*) begin\n    for (int i=0;i<16;i++)\n      q_pad[18*(i+1)+1 +: 16] = q[16*i +: 16];\n    q_pad[1 +: 16] = q[16*15 +: 16];\n    q_pad[18*17+1 +: 16] = q[0 +: 16];\n\n    for (int i=0; i<18; i++) begin\n      q_pad[i*18] = q_pad[i*18+16];\n      q_pad[i*18+17] = q_pad[i*18+1];\n    end\n  end\n\n  always @(posedge clk) begin\n    for (int i=0;i<16;i++)\n    for (int j=0;j<16;j++) begin\n      q[i*16+j] <=\n        ((q_pad[(i+1)*18+j+1 -1+18] + q_pad[(i+1)*18+j+1 +18] + q_pad[(i+1)*18+j+1 +1+18] +\n        q_pad[(i+1)*18+j+1 -1]                                + q_pad[(i+1)*18+j+1+1] +\n        q_pad[(i+1)*18+j+1 -1-18]   + q_pad[(i+1)*18+j+1 -18] + q_pad[(i+1)*18+j+1 +1-18]) & 3'h7 | q[i*16+j]) == 3'h3;\n    end\n\n    if (load)\n      q <= data;\n\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** implements Conway's Game of Life on a 16x16 grid of cells (represented as a 256-bit vector `q`).\n\nThe module creates a padded version of the grid (`q_pad`) with wrapped edges to handle toroidal boundary conditions - the top/bottom and left/right edges wrap around to connect with opposite sides. \n\nOn each clock cycle, it calculates the next state of each cell by counting its 8 neighbors using the Game of Life rules: a cell becomes/stays alive if it has exactly 3 live neighbors, or stays alive with 2 neighbors if already alive. The `load` input allows initializing the grid with new data from the `data` input."
+  },
+  {
+    "task_id": "Prob145_circuit8",
+    "rtl": "module TopModule (\n  input clock,\n  input a,\n  output reg p,\n  output reg q\n);\n\n  always @(negedge clock)\n    q <= a;\n\n  always @(*)\n    if (clock)\n      p = a;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a simple sequential and combinational logic circuit with one input signal `a` and two output signals `p` and `q`, synchronized by a `clock` signal.\n\nThe module implements two distinct behaviors:\n1. **Sequential logic**: Output `q` is a register that captures the value of input `a` on the negative edge (falling edge) of the clock, creating a negative-edge-triggered flip-flop.\n2. **Combinational logic**: Output `p` is assigned the value of `a` when the clock is high (acts as a transparent latch when clock=1), and retains its previous value when clock is low."
+  },
+  {
+    "task_id": "Prob146_fsm_serialdata",
+    "rtl": "module TopModule (\n  input clk,\n  input in,\n  input reset,\n  output [7:0] out_byte,\n  output done\n);\n\n  parameter B0=0, B1=1, B2=2, B3=3, B4=4, B5=5, B6=6, B7=7, START=8, STOP=9, DONE=10, ERR=11;\n  reg [3:0] state;\n  reg [3:0] next;\n\n  reg [9:0] byte_r;\n\n  always_comb begin\n    case (state)\n      START: next = in ? START : B0;  // start bit is 0\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = B4;\n      B4: next = B5;\n      B5: next = B6;\n      B6: next = B7;\n      B7: next = STOP;\n      STOP: next = in ? DONE : ERR;  // stop bit is 1. Idle state is 1.\n      DONE: next = in ? START : B0;\n      ERR: next = in ? START : ERR;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= START;\n      else state <= next;\n  end\n\n  always @(posedge clk) begin\n    byte_r <= {in, byte_r[9:1]};\n  end\n\n  assign done = (state==DONE);\n  assign out_byte = done ? byte_r[8:1] : 8'hx;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a serial-to-parallel converter that implements a UART receiver with a state machine.\n\nThe module receives serial data on the `in` input and converts it into an 8-bit parallel output (`out_byte`). It uses a finite state machine to detect and process a standard UART frame format: a start bit (0), 8 data bits (B0-B7), and a stop bit (1). \n\nThe state machine waits for a low start bit, then sequentially shifts in 8 data bits into a shift register (`byte_r`), and finally checks for a high stop bit. If the stop bit is valid, it transitions to the DONE state and outputs the received byte. If the stop bit is invalid (low), it enters an error state (ERR). The `done` signal pulses high for one clock cycle when a valid byte has been successfully received. The module includes synchronous reset functionality to return to the START state."
+  },
+  {
+    "task_id": "Prob147_circuit10",
+    "rtl": "module TopModule (\n  input clk,\n  input a,\n  input b,\n  output q,\n  output state\n);\n\n  reg c;\n  always @(posedge clk)\n    c <= a&b | a&c | b&c;\n\n  assign q = a^b^c;\n  assign state = c;\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a single-bit full adder with registered carry. \n\nOn each rising clock edge, it calculates and stores the carry bit using the majority function (a&b | a&c | b&c) in register `c`. The module outputs the sum bit `q` as the XOR of the three inputs (a, b, and the previous carry c), and exposes the current carry state through the `state` output. This creates a sequential full adder where the carry propagates through time rather than space."
+  },
+  {
+    "task_id": "Prob148_2013_q2afsm",
+    "rtl": "module TopModule (\n  input clk,\n  input resetn,\n  input  [2:0] r,\n  output [2:0] g\n);\n\n  parameter A=0, B=1, C=2, D=3;\n  reg [1:0] state, next;\n\n  always @(posedge clk) begin\n    if (~resetn) state <= A;\n    else state <= next;\n  end\n\n  always@(state,r) begin\n    case (state)\n      A: if (r[0]) next = B;\n         else if (r[1]) next = C;\n         else if (r[2]) next = D;\n         else next = A;\n      B: next = r[0] ? B : A;\n      C: next = r[1] ? C : A;\n      D: next = r[2] ? D : A;\n      default: next = 'x;\n    endcase\n  end\n\n  assign g[0] = (state == B);\n  assign g[1] = (state == C);\n  assign g[2] = (state == D);\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) that implements a priority-based arbiter or resource allocator with 4 states (A, B, C, D).\n\nThe module takes a 3-bit request input `r` and produces a 3-bit grant output `g`. When in the idle state A, it transitions to states B, C, or D based on priority (r[0] has highest priority, then r[1], then r[2]). Once in states B, C, or D, the module remains in that state as long as the corresponding request bit stays high, and returns to state A when the request is deasserted. The grant output `g` is a one-hot encoded signal indicating which state (B, C, or D) is currently active, with state A producing no grants (g=000)."
+  },
+  {
+    "task_id": "Prob149_ece241_2013_q4",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input [2:0] s,\n  output reg fr2,\n  output reg fr1,\n  output reg fr0,\n  output reg dfr\n);\n\n  parameter A2=0, B1=1, B2=2, C1=3, C2=4, D1=5;\n  reg [2:0] state, next;\n\n  always @(posedge clk) begin\n    if (reset) state <= A2;\n    else state <= next;\n  end\n\n  always@(*) begin\n    case (state)\n      A2: next = s[0] ? B1 : A2;\n      B1: next = s[1] ? C1 : (s[0] ? B1 : A2);\n      B2: next = s[1] ? C1 : (s[0] ? B2 : A2);\n      C1: next = s[2] ? D1 : (s[1] ? C1 : B2);\n      C2: next = s[2] ? D1 : (s[1] ? C2 : B2);\n      D1: next = s[2] ? D1 : C2;\n      default: next = 'x;\n    endcase\n  end\n  reg [3:0] fr;\n  assign {fr2, fr1, fr0, dfr} = fr;\n  always_comb begin\n    case (state)\n      A2: fr = 4'b1111;\n      B1: fr = 4'b0110;\n      B2: fr = 4'b0111;\n      C1: fr = 4'b0010;\n      C2: fr = 4'b0011;\n      D1: fr = 4'b0000;\n      default: fr = 'x;\n    endcase\n  end\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) that implements a 6-state controller with specific output patterns.\n\nThe module takes a 3-bit input `s` and transitions through six states (A2, B1, B2, C1, C2, D1) based on individual bits of `s`. State transitions are triggered on the positive edge of the clock, with an asynchronous reset that returns the FSM to state A2. \n\nEach state produces a unique 4-bit output pattern assigned to `{fr2, fr1, fr0, dfr}`. For example, state A2 outputs `1111`, B1 outputs `0110`, and D1 outputs `0000`. The state transitions follow a progressive pattern where `s[0]` moves from A2 to B states, `s[1]` advances to C states, and `s[2]` reaches the D1 state, with some backward transitions possible when input bits are deasserted."
+  },
+  {
+    "task_id": "Prob150_review2015_fsmonehot",
+    "rtl": "module TopModule (\n  input d,\n  input done_counting,\n  input ack,\n  input [9:0] state, // 10-bit one-hot current state\n  output B3_next,\n  output S_next,\n  output S1_next,\n  output Count_next,\n  output Wait_next,\n  output done,\n  output counting,\n  output shift_ena\n);\n\n  parameter S=0, S1=1, S11=2, S110=3, B0=4, B1=5, B2=6, B3=7, Count=8, Wait=9;\n\n  assign B3_next = state[B2];\n  assign S_next = state[S]&~d | state[S1]&~d | state[S110]&~d | state[Wait]&ack;\n  assign S1_next = state[S]&d;\n  assign Count_next = state[B3] | state[Count]&~done_counting;\n  assign Wait_next = state[Count]&done_counting | state[Wait]&~ack;\n\n  assign done = state[Wait];\n  assign counting = state[Count];\n  assign shift_ena = |state[B3:B0];\n\nendmodule",
+    "generated_spec": "# TopModule Description\n\nThe **TopModule** implements a one-hot encoded finite state machine (FSM) with 10 states. \n\nThe module appears to be a sequence detector and counter controller. It:\n\n1. **Detects a specific bit pattern** (likely \"1101\") through states S, S1, S11, and S110, monitoring input `d`\n2. **Processes the detected sequence** through states B0-B3, during which it enables shifting (`shift_ena` is high)\n3. **Performs counting operations** in the Count state until `done_counting` signal is asserted\n4. **Waits for acknowledgment** in the Wait state, monitoring the `ack` signal before returning to the initial state S\n\nThe module outputs next-state logic for key states (B3_next, S_next, S1_next, Count_next, Wait_next) and status signals (`done`, `counting`, `shift_ena`) to coordinate with external logic. This appears to be part of a larger serial data processing or communication protocol system."
+  },
+  {
+    "task_id": "Prob151_review2015_fsm",
+    "rtl": "module TopModule (\n  input clk,\n  input reset,\n  input data,\n  output reg shift_ena,\n  output reg counting,\n  input done_counting,\n  output reg done,\n  input ack\n);\n\n  typedef enum logic[3:0] {\n    S, S1, S11, S110, B0, B1, B2, B3, Count, Wait\n  } States;\n\n  States state, next;\n\n  always_comb begin\n    case (state)\n      S: next = States'(data ? S1: S);\n      S1: next = States'(data ? S11: S);\n      S11: next = States'(data ? S11 : S110);\n      S110: next = States'(data ? B0 : S);\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = Count;\n      Count: next = States'(done_counting ? Wait : Count);\n      Wait: next = States'(ack ? S : Wait);\n      default: next = States'(4'bx);\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= S;\n    else state <= next;\n  end\n\n  always_comb begin\n    shift_ena = 0; counting = 0; done = 0;\n    if (state == B0 || state == B1 || state == B2 || state == B3)\n      shift_ena = 1;\n    if (state == Count)\n      counting = 1;\n    if (state == Wait)\n      done = 1;\n\n    if (|state === 1'bx) begin\n      {shift_ena, counting, done} = 'x;\n    end\n\n  end\n\nendmodule",
+    "generated_spec": "# TopModule Description\n\nThe **TopModule** is a finite state machine (FSM) that implements a serial data protocol detector and processor.\n\nThe module performs the following operations:\n\n1. **Pattern Detection**: It monitors the input `data` signal to detect a specific bit sequence \"1101\". The FSM transitions through states S, S1, S11, and S110 to recognize this pattern.\n\n2. **Data Shifting**: Once the pattern is detected, it enters states B0→B1→B2→B3, during which it asserts `shift_ena` for 4 clock cycles to enable shifting/capturing of 4 data bits.\n\n3. **Counting Phase**: After capturing data, it enters the `Count` state where it asserts the `counting` signal and waits for an external `done_counting` signal to indicate completion of some counting operation.\n\n4. **Handshake Completion**: Finally, it enters the `Wait` state where it asserts `done` and waits for an acknowledgment (`ack`) signal before returning to the idle state S to detect the next sequence.\n\nThe module operates synchronously on the positive edge of `clk` and can be reset to the initial state S using the `reset` input."
+  },
+  {
+    "task_id": "Prob152_lemmings3",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input bump_left,\n  input bump_right,\n  input ground,\n  input dig,\n  output walk_left,\n  output walk_right,\n  output aaah,\n  output digging\n);\n\n  parameter WL=0, WR=1, FALLL=2, FALLR=3, DIGL=4, DIGR=5;\n  reg [2:0] state;\n  reg [2:0] next;\n\n  always_comb begin\n    case (state)\n      WL: if (!ground) next = FALLL;\n        else if (dig) next = DIGL;\n        else if (bump_left) next = WR;\n        else next = WL;\n      WR:\n        if (!ground) next = FALLR;\n        else if (dig) next = DIGR;\n        else if (bump_right) next = WL;\n        else next = WR;\n      FALLL: next = ground ? WL : FALLL;\n      FALLR: next = ground ? WR : FALLR;\n      DIGL: next = ground ? DIGL : FALLL;\n      DIGR: next = ground ? DIGR : FALLR;\n    endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= WL;\n      else state <= next;\n  end\n\n  assign walk_left = (state==WL);\n  assign walk_right = (state==WR);\n  assign aaah = (state == FALLL) || (state == FALLR);\n  assign digging = (state == DIGL) || (state == DIGR);\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a finite state machine (FSM) that controls a character's movement and actions in what appears to be a game similar to Lemmings. \n\nThe module has 6 states: walking left (WL), walking right (WR), falling left (FALLL), falling right (FALLR), digging left (DIGL), and digging right (DIGR). The character walks in a direction until it hits a bump (causing it to turn around), falls when there's no ground beneath it, or starts digging when the dig input is asserted. The state machine transitions based on inputs like `bump_left`, `bump_right`, `ground`, and `dig`, with an asynchronous reset (`areset`) that returns the character to the walking left state. The outputs (`walk_left`, `walk_right`, `aaah` for falling, and `digging`) indicate the character's current action based on its state."
+  },
+  {
+    "task_id": "Prob153_gshare",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n\n  input predict_valid,\n  input [6:0] predict_pc,\n  output predict_taken,\n  output [6:0] predict_history,\n\n  input train_valid,\n  input train_taken,\n  input train_mispredicted,\n  input [6:0] train_history,\n  input [6:0] train_pc\n);\n\n  parameter n = 7;\n  logic [1:0] pht [2**n-1:0];\n\n  parameter [1:0] SNT = 0, LNT = 1, LT = 2, ST = 3;\n\n  logic [n-1:0] predict_history_r;\n  wire [n-1:0] predict_index = predict_history_r ^ predict_pc;\n  wire [n-1:0] train_index = train_history ^ train_pc;\n\n  always@(posedge clk, posedge areset)\n    if (areset) begin\n      for (integer i=0; i<2**n; i=i+1)\n        pht[i] = LNT;\n      predict_history_r = 0;\n        end  else begin\n      if (predict_valid)\n        predict_history_r <= {predict_history_r, predict_taken};\n      if(train_valid) begin\n        if(pht[train_index] < 3 && train_taken)\n          pht[train_index] <= pht[train_index] + 1;\n        else if(pht[train_index] > 0 && !train_taken)\n          pht[train_index] <= pht[train_index] - 1;\n        if (train_mispredicted)\n          predict_history_r <= {train_history, train_taken};\n      end\n    end\n\n  assign predict_taken = predict_valid ? pht[predict_index][1] : 1'bx;\n  assign predict_history = predict_valid ? predict_history_r : {n{1'bx}};\n\nendmodule",
+    "generated_spec": "# TopModule Description\n\nThe **TopModule** implements a **branch predictor** with a Pattern History Table (PHT) for predicting conditional branch outcomes in a processor pipeline.\n\n## Key Functionality:\n\n1. **Two-bit saturating counter predictor**: Uses a 128-entry PHT (2^7 entries) where each entry contains a 2-bit counter with states: Strongly Not Taken (SNT), Likely Not Taken (LNT), Likely Taken (LT), and Strongly Taken (ST).\n\n2. **Gshare-style indexing**: Combines the program counter (PC) with branch history using XOR to index into the PHT, allowing correlation between branch outcomes and history patterns.\n\n3. **Prediction phase**: When `predict_valid` is asserted, the module outputs whether a branch is predicted taken (based on the MSB of the 2-bit counter) and maintains a shift register of prediction history.\n\n4. **Training phase**: When `train_valid` is asserted, the module updates the corresponding PHT entry by incrementing the counter if the branch was taken or decrementing if not taken (saturating at boundaries). If a misprediction occurred, it corrects the history register.\n\n5. **Asynchronous reset**: Initializes all PHT entries to \"Likely Not Taken\" and clears the history register."
+  },
+  {
+    "task_id": "Prob154_fsm_ps2data",
+    "rtl": "module TopModule (\n  input clk,\n  input [7:0] in,\n  input reset,\n  output [23:0] out_bytes,\n  output done\n);\n\n  parameter BYTE1=0, BYTE2=1, BYTE3=2, DONE=3;\n  reg [1:0] state;\n  reg [1:0] next;\n\n  wire in3 = in[3];\n\n  always_comb begin\n    case (state)\n      BYTE1: next = in3 ? BYTE2 : BYTE1;\n      BYTE2: next = BYTE3;\n      BYTE3: next = DONE;\n      DONE: next = in3 ? BYTE2 : BYTE1;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= BYTE1;\n      else state <= next;\n  end\n\n  assign done = (state==DONE);\n\n  reg [23:0] out_bytes_r;\n  always @(posedge clk)\n    out_bytes_r <= {out_bytes_r[15:0], in};\n\n  // Implementations may vary: Allow user to do anything while the output\n  // doesn't have to be valid.\n\n  assign out_bytes = done ? out_bytes_r : 'x;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a state machine that collects three consecutive bytes of input data and signals when the collection is complete.\n\nThe module operates through four states (BYTE1, BYTE2, BYTE3, DONE) and waits for bit 3 of the input (`in[3]`) to be high before starting the byte collection sequence. Once triggered, it captures three 8-bit input values over three clock cycles, storing them in a 24-bit shift register (`out_bytes_r`). The `done` signal goes high when all three bytes have been collected (in the DONE state), and the complete 24-bit output is presented on `out_bytes`. The module can be reset to restart the collection process, and after completion, it waits for another trigger (when `in[3]` is high) to begin collecting the next set of three bytes."
+  },
+  {
+    "task_id": "Prob155_lemmings4",
+    "rtl": "module TopModule (\n  input clk,\n  input areset,\n  input bump_left,\n  input bump_right,\n  input ground,\n  input dig,\n  output walk_left,\n  output walk_right,\n  output aaah,\n  output digging\n);\n\n  parameter WL=0, WR=1, FALLL=2, FALLR=3, DIGL=4, DIGR=5, DEAD=6;\n  reg [2:0] state;\n  reg [2:0] next;\n\n  reg [4:0] fall_counter;\n\n  always_comb begin\n    case (state)\n      WL: if (!ground) next = FALLL;\n        else if (dig) next = DIGL;\n        else if (bump_left) next = WR;\n        else next = WL;\n      WR:\n        if (!ground) next = FALLR;\n        else if (dig) next = DIGR;\n        else if (bump_right) next = WL;\n        else next = WR;\n      FALLL: next = ground ? (fall_counter >= 20 ? DEAD : WL) : FALLL;\n      FALLR: next = ground ? (fall_counter >= 20 ? DEAD : WR) : FALLR;\n      DIGL: next = ground ? DIGL : FALLL;\n      DIGR: next = ground ? DIGR : FALLR;\n      DEAD: next = DEAD;\n    endcase\n  end\n\n  always @(posedge clk, posedge areset) begin\n    if (areset) state <= WL;\n      else state <= next;\n  end\n\n  always @(posedge clk) begin\n    if (state == FALLL || state == FALLR) begin\n      if (fall_counter < 20)\n        fall_counter <= fall_counter + 1'b1;\n    end\n    else\n      fall_counter <= 0;\n  end\n\n  assign walk_left = (state==WL);\n  assign walk_right = (state==WR);\n  assign aaah = (state == FALLL) || (state == FALLR);\n  assign digging = (state == DIGL) || (state == DIGR);\n\nendmodule",
+    "generated_spec": "The **TopModule** implements a finite state machine (FSM) that controls a character's movement and actions in what appears to be a Lemmings-style game. \n\nThe module manages seven states: walking left (WL), walking right (WR), falling left (FALLL), falling right (FALLR), digging left (DIGL), digging right (DIGR), and dead (DEAD). The character walks in either direction until it hits a bump (causing it to turn around) or loses ground contact (causing it to fall). While on the ground, the character can dig if the dig input is asserted. \n\nA key feature is the fall counter that tracks how long the character has been falling - if it falls for 20 or more clock cycles before hitting the ground, the character dies and enters the DEAD state permanently. The module outputs signals indicating the current action: walk_left, walk_right, aaah (falling), or digging. The FSM resets to the walk left state when the asynchronous reset (areset) is asserted."
+  },
+  {
+    "task_id": "Prob156_review2015_fancytimer",
+    "rtl": "module TopModule (\n  input wire clk,\n  input wire reset,\n  input wire data,\n  output wire [3:0] count,\n  output reg counting,\n  output reg done,\n  input wire ack\n);\n\n  typedef enum logic[3:0] {\n    S, S1, S11, S110, B0, B1, B2, B3, Count, Wait\n  } States;\n\n  States state, next;\n\n  reg shift_ena;\n  reg [9:0] fcount;\n  reg [3:0] scount;\n  wire done_counting = (scount == 0) && (fcount == 999);\n\n  always_comb begin\n    case (state)\n      S: next = States'(data ? S1: S);\n      S1: next = States'(data ? S11: S);\n      S11: next = States'(data ? S11 : S110);\n      S110: next = States'(data ? B0 : S);\n      B0: next = B1;\n      B1: next = B2;\n      B2: next = B3;\n      B3: next = Count;\n      Count: next = States'(done_counting ? Wait : Count);\n      Wait: next = States'(ack ? S : Wait);\n      default: next = States'(4'bx);\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (reset) state <= S;\n    else state <= next;\n  end\n\n  always_comb begin\n    shift_ena = 0; counting = 0; done = 0;\n    if (state == B0 || state == B1 || state == B2 || state == B3)\n      shift_ena = 1;\n    if (state == Count)\n      counting = 1;\n    if (state == Wait)\n      done = 1;\n\n    if (|state === 1'bx) begin\n      {shift_ena, counting, done} = 'x;\n    end\n  end\n\n  // Shift register\n  always @(posedge clk) begin\n    if (shift_ena)\n      scount <= {scount[2:0], data};\n    else if (counting && fcount == 999)\n      scount <= scount - 1'b1;\n  end\n\n  // Fast counter\n  always @(posedge clk)\n    if (!counting)\n      fcount <= 10'h0;\n    else if (fcount == 999)\n      fcount <= 10'h0;\n    else\n      fcount <= fcount + 1'b1;\n\n  assign count = counting ? scount : 'x;\n\nendmodule",
+    "generated_spec": "The **TopModule** is a finite state machine (FSM) that detects a specific serial bit pattern (110), captures a 4-bit value, and then counts down for a specified duration.\n\nHere's what it does:\n\n1. **Pattern Detection**: The FSM monitors the serial `data` input to detect the sequence \"110\", which serves as a start pattern (states S, S1, S11, S110).\n\n2. **Data Capture**: After detecting \"110\", it shifts in the next 4 bits of serial data into a shift register `scount` (states B0-B3).\n\n3. **Countdown Timer**: Once the 4-bit value is captured, the module enters a counting phase where it counts down from the captured value. Each count represents 1000 clock cycles (using a fast counter `fcount` that counts 0-999).\n\n4. **Completion Handshake**: When counting completes (reaches zero), the `done` flag is asserted and the module waits in the Wait state until an acknowledgment (`ack`) is received before returning to the idle state.\n\nThe module outputs the current count value, a `counting` status flag, and a `done` flag to indicate completion."
+  }
+]

@@ -1,0 +1,17 @@
+You should evaluate the consistency between the golden specification and the generated specification with respect to the following key aspects:
+
+(1) design intent: Evaluates whether the generated specification accurately captures the overall purpose and high-level functionality of the RTL design.
+
+(2) input/output ports: Assesses the correctness and completeness of input/output signal definitions.
+
+(3) logical functionality: Measures the consistency of described logical operations with the intended RTL behavior.
+
+(4) state transition and clock-cycle behavior: Evaluates how well the specification represents sequential behavior, including state machines, pipelining, or multi-cycle operations.
+
+(5) data flow and control flow: Checks whether the specification correctly describes signal propagation, data dependencies, and control signal interactions.
+
+For each aspect, assign a consistency score between 0 and 1. Note that you should strictly only output the JSON format of score without any additional information.
+
+Golden RTL: {golden}
+
+Generated Specification: {generated_spec}

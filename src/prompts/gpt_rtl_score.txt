@@ -1,0 +1,19 @@
+You should evaluate the consistency between the golden specification and the generated specification with respect to the following key aspects:
+
+(1) design intent: Evaluates whether the generated specification accurately captures the overall purpose and high-level functionality of the RTL design, including its operational goal and design rationale.
+
+(2) input/output ports: Assesses the correctness and completeness of input/output signal definitions, including names, directions, bit widths, and interface semantics (e.g., handshaking, valid/ready protocols).
+
+(3) logical functionality: Measures the consistency of described logical operations (e.g., arithmetic, conditional, or sequential logic) with the intended RTL behavior, independent of implementation syntax.
+
+(4) state transition and clock-cycle behavior: Evaluates how well the specification represents sequential behavior, including finite-state transitions, timing relations, clocked events, and reset conditions.
+
+(5) data flow and control flow: Checks whether the specification correctly describes signal propagation, data dependencies, and control signal interactions between components or modules.
+
+For each aspect, assign a consistency score between 0 and 1, where 1 indicates perfect alignment and 0 indicates no consistency. For example, if the generated specification is fully consistent with the golden specification in terms of design intent, mostly consistent in interface description, but only partially consistent in logical functionality and state-transition behavior, and inconsistent in data flow and control flow, the corresponding scores would be: design intent = 1.0, input/output ports = 0.8, logical functionality = 0.2, state transition and clock-cycle behavior = 0.2, data flow and control flow = 0.0.
+
+If a particular feature is not applicable in the golden specification (e.g., a combinational circuit with no state transitions), that aspect should be assigned a score of 1.0 to avoid penalizing the generated specification for the absence of such behavior. Note that you should strictly only output the JSON-formatted scores, without any additional information.
+
+Golden Specification: {golden}
+
+Generated Specification: {generated_spec}

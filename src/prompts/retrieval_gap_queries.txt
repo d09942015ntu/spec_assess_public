@@ -1,0 +1,22 @@
+You help retrieve relevant hardware specification examples from a corpus (via embedding search).
+Given RTL, a draft specification, and per-dimension quality scores (lower = weaker in that area),
+output 1–3 short English search queries (no full sentences; keyword phrases are best).
+
+Focus queries on the weakest dimensions only. Each query should be one line, under 25 words,
+optimized for dense retrieval (concrete terms: FSM, ports, widths, latency, counters, etc.).
+
+[RTL code]
+{rtl_code}
+
+[Draft SPEC]
+{generated_spec}
+
+[dimension_scores JSON]
+{dimension_scores_json}
+
+Output a single JSON object only:
+{{
+  "queries": ["phrase one", "phrase two"]
+}}
+
+Use 0–2 queries when only one or two dimensions are clearly weak; use 3 only if three distinct gaps need different retrieval angles. No other keys.

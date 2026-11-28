@@ -1,0 +1,76 @@
+# SpecAssess configuration for RealBench (repository-level, Sec. 4.1.2).
+#
+# Pipeline (gen_spec --mode repo):
+#   1. Build the module DAG of each system (AES / E203 / SD card) from the RTL.
+#   2. Bottom-up: for every module, generate a spec from its RTL plus the specs
+#      of its direct children (prompt 3_multi_step_repo = Multi-Step Reasoning
+#      Prompt + a Submodule Integration section). Optionally refine it (Sec. 3.4).
+#   3. RR Score: the oracle regenerates only the module's own RTL from the
+#      composite spec (children reused unchanged, prompt spec2rtl_repo) and
+#      RealBench's Verilator harness must elaborate with no errors or warnings.
+#
+# API key: export OPENROUTER_API_KEY=sk-or-...
+
+paths:
+  data_dir: data/
+
+# Rebuild the module DAG from RTL at run time (no pre-exported manifest needed).
+# E203_HAS_CSR_NICE enables e203_extend_csr, which is otherwise `ifdef`-ed out.
+repo:
+  rebuild_manifest: true
+  preprocess_defines_extra:
+    - E203_HAS_CSR_NICE
+
+api:
+  base_url: https://openrouter.ai/api/v1
+  judge_model: openai/gpt-5.3-codex
+
+rtl2spec:
+  mode: cloud
+  prompt: 3_multi_step_repo
+  cloud:
+    model: deepseek/deepseek-v4-pro
+    max_tokens: 32768
+
+spec2rtl:
+  prompt: spec2rtl_repo
+  mode: cloud
+  cloud:
+    model: openai/gpt-5.3-codex
+    max_tokens: 65536
+
+metric:
+  gpt_score:
+    mode: cloud
+    cloud:
+      model: openai/gpt-5.3-codex
+      max_tokens: 1024
+  gpt_rtl_score:
+    reference: golden_spec
+    mode: cloud
+    cloud:
+      model: openai/gpt-5.3-codex
+      max_tokens: 2048
+
+# Refiner + arbiter inherit the generator backend (no cloud: block here).
+spec_refinement:
+  prompt: spec_refinement
+  pick_best_via_llm: false
+  pick_best_prompt: spec_draft_vs_refined_judge
+
+rag:
+  dataset: wilyub/VeriThoughtsTrainSet
+  dataset_split: train
+  dataset_limit: null
+  embedder: intfloat/e5-base-v2
+  device: cuda
+  top_k: 1
+  query_source: generated_spec
+  top_n_pool: 30
+  mmr_lambda: 0.5
+  return_with_rtl: true
+  retrieval_mode: single
+  # Fixed pair used by the "Default" ablation on RealBench
+  default_example_stem: default_refinement_example
+  random_seed: 0
+  use_llm_rewrite: false

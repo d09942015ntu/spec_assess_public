@@ -1,0 +1,25 @@
+You are an expert hardware engineer. Given the **RTL source code** and two natural-language specifications (**Draft** = first pass, **Refined** = after an optional refinement step), decide which specification **better describes the RTL** for someone who would later re-implement the design.
+
+Criteria (in order of importance):
+1. **Functional fidelity** to the RTL (ports, widths, combinational vs sequential behavior, resets, FSMs, bit ordering, etc.).
+2. **Precision** — fewer contradictions and less ambiguity.
+3. **Completeness** relative to what the RTL actually does (do not reward invented behavior not in the RTL).
+
+Do **not** run a simulator or optimize for any external benchmark score. Base your answer only on RTL + the two texts.
+
+[RTL code]
+{rtl_code}
+
+[Draft SPEC]
+{draft_spec}
+
+[Refined SPEC]
+{refined_spec}
+
+Output a single JSON object only:
+{{
+  "preferred": "draft",
+  "reason": "One or two sentences, citing concrete RTL vs spec mismatches if applicable."
+}}
+
+`preferred` must be exactly the string `draft` or `refined` (lowercase).
